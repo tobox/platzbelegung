@@ -17,7 +17,9 @@ export async function loginAction(formData: FormData) {
   const ok = user ? await verifyPassword(user.passwordHash, password) : (await hashPassword(password), false);
   if (!user || !ok) back(`/login?next=${encodeURIComponent(next)}`, "fehler", "E-Mail oder Passwort falsch.");
   await createSession(user.id);
-  redirect(user.mustChangePassword ? "/konto?erstanmeldung=1" : next);
+  // Admins landen standardmäßig in der Verwaltung
+  const target = user.role === "ADMIN" && next === "/trainer" ? "/admin" : next;
+  redirect(user.mustChangePassword ? "/konto?erstanmeldung=1" : target);
 }
 
 export async function logoutAction() {

@@ -12,8 +12,8 @@ export default async function LoginPage({ searchParams }: { searchParams: SP }) 
   return (
     <div className="mx-auto mt-10 max-w-sm">
       <div className="card p-6">
-        <h1 className="mb-1 text-lg font-semibold">Trainer-Login</h1>
-        <p className="mb-4 text-sm text-slate-500">Zugangsdaten erhältst du von der Platzverwaltung.</p>
+        <h1 className="mb-1 text-lg font-semibold">Anmelden</h1>
+        <p className="mb-4 text-sm text-slate-500">Für Trainer und Platzverwaltung. Zugangsdaten erhältst du von der Platzverwaltung.</p>
         <Flash fehler={get("fehler")} ok={get("ok")} />
         <form action={loginAction} className="space-y-3">
           <input type="hidden" name="next" value={get("next") ?? "/trainer"} />

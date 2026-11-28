@@ -43,7 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </>
               ) : (
                 <Link href="/login" className="rounded bg-brand-700 px-3 py-1.5 font-medium text-white hover:bg-brand-800">
-                  Trainer-Login
+                  Anmelden
                 </Link>
               )}
             </div>
