@@ -104,7 +104,7 @@ export const TRAINING_SLOTS_2026_27: SeedSlot[] = [
   S(1, "ITALIA_KR", "H2", "16:30", "18:30", "FSG E2", "FSG"),
   S(1, "ITALIA_KR", "H2", "18:30", "20:00", "FSG B1/2", "FSG"),
   S(1, "ITALIA_KR", "H2", "20:00", "21:30", "Schwanheim", "GAST", W),
-  S(1, "FC07_KSF", "full", "15:30", "18:00", "FC07 G", "FC07"),
+  S(1, "FC07_KSF", "full", "15:30", "18:00", "FC07 G1", "FC07"),
   S(1, "TSV_KSF", "full", "15:30", "17:00", "TSV G2", "TSV"),
   S(1, "TSV_KSF", "full", "17:00", "18:30", "TSV F4", "TSV", { ...SH, note: "PDF: „F4 / Fehlh.“" }),
   S(1, "TSV_KSF", "full", "17:00", "18:30", "Fehlheim", "GAST", { ...W, ...SH, note: "PDF: „F4 / Fehlh.“" }),
@@ -195,7 +195,7 @@ export const TRAINING_SLOTS_2026_27: SeedSlot[] = [
   S(4, "ITALIA_KR", "H1", "19:00", "21:00", "Fehlheim", "GAST", W),
   S(4, "ITALIA_KR", "H2", "17:00", "18:30", "TSV F2/3", "TSV"),
   S(4, "ITALIA_KR", "H2", "19:00", "21:00", "FSG Senioren", "FSG"),
-  S(4, "FC07_KSF", "full", "15:30", "18:00", "FC07 G", "FC07"),
+  S(4, "FC07_KSF", "full", "15:30", "18:00", "FC07 G1", "FC07"),
   S(4, "FC07_KSF", "full", "18:30", "20:00", "TSV Mä B", "TSV"),
   S(4, "TSV_KSF", "full", "16:00", "17:00", "TSV G2", "TSV"),
   S(4, "TSV_KSF", "full", "17:00", "18:30", "TSV F1", "TSV"),
@@ -241,7 +241,7 @@ export const TRAINING_SLOTS_2026_27: SeedSlot[] = [
   S(6, "ITALIA_KR", "H2", "10:00", "11:00", "Fehlheim U8", "GAST", W),
   S(6, "ITALIA_KR", "H2", "13:00", "17:00", "FC Italia", "ITALIA"),
   S(6, "ITALIA_KR", "H1", "13:30", "16:00", "FC Italia", "ITALIA", { uncertain: "PDF-Text in der Zelle: „Bei Heimspielen von FC Italia – meist sonntags“" }),
-  S(6, "FC07_KSF", "full", "10:00", "12:00", "FC07 G", "FC07"),
+  S(6, "FC07_KSF", "full", "10:00", "12:00", "FC07 G1", "FC07"),
   S(6, "FSG_KR", "H1", "09:00", "17:30", "FSG", "FSG", { ...MW, uncertain: "PDF: „Bis 10:00“, Beginn 09:00 angenommen" }),
 
   // ───────────────────────── Sonntag ─────────────────────────

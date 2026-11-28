@@ -15,6 +15,13 @@
       "when": 1795885308654,
       "tag": "0001_einheitliche_teamnamen",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795885472693,
+      "tag": "0002_fc07_g1",
+      "breakpoints": true
     }
   ]
 }
