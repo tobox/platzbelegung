@@ -21,11 +21,11 @@ const CLUB_NAMES: Record<Exclude<ClubKey, "GAST" | "SONST">, string> = {
 
 /** Teams laut Vereinsangabe (zusätzlich zu den im PDF genannten). */
 export const KNOWN_TEAMS: Partial<Record<ClubKey, string[]>> = {
-  JFV: ["A1", "B1", "B2", "JFV C1", "JFV C2", "D1", "D2", "D3", "Torwarttraining B/C", "Torwarttraining D"],
+  JFV: ["JFV A1", "JFV B1", "JFV B2", "JFV C1", "JFV C2", "JFV D1", "JFV D2", "JFV D3", "JFV Torwarttraining B/C", "JFV Torwarttraining D"],
   TSV: [
     "Aktive TSV1", "Aktive TSV2", "Soma TSV", "AH-Spezial", "AH-Royal",
-    "TSV C1", "TSV C2", "E1", "E2", "F1", "F2/3", "F4", "G1", "G2", "Bambini",
-    "Mä B", "Mä C/D", "Mä D/E", "F-Mäd", "Torwarttraining E",
+    "TSV C1", "TSV C2", "TSV E1", "TSV E2", "TSV F1", "TSV F2/3", "TSV F4", "TSV G1", "TSV G2", "TSV Bambini",
+    "TSV Mä B", "TSV Mä C/D", "TSV Mä D/E", "TSV Mä F", "TSV Torwarttraining E",
   ],
 };
 

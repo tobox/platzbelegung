@@ -1,6 +1,7 @@
+import fs from "node:fs";
 import path from "node:path";
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { createDb } from "@/db";
 import { seedBaseData } from "@/db/seed";
@@ -35,7 +36,23 @@ describe("Startbelegung aus dem PDF", () => {
       const t = db.select().from(teams).where(eq(teams.name, name)).get()!;
       return db.select().from(clubs).where(eq(clubs.id, t.clubId)).get()!.shortName;
     };
-    for (const t of ["A1", "B1", "B2", "JFV C1", "JFV C2", "D1", "D2", "D3"]) expect(clubOf(t)).toBe("JFV");
-    for (const t of ["TSV C1", "TSV C2", "E1", "E2", "F1", "F2/3", "F4", "G1", "G2", "Bambini", "Mä B", "F-Mäd", "Aktive TSV1"]) expect(clubOf(t)).toBe("TSV");
+    for (const t of ["JFV A1", "JFV B1", "JFV B2", "JFV C1", "JFV C2", "JFV D1", "JFV D2", "JFV D3"]) expect(clubOf(t)).toBe("JFV");
+    for (const t of ["TSV C1", "TSV C2", "TSV E1", "TSV E2", "TSV F1", "TSV F2/3", "TSV F4", "TSV G1", "TSV G2", "TSV Bambini", "TSV Mä B", "TSV Mä F", "Aktive TSV1"]) expect(clubOf(t)).toBe("TSV");
+  });
+
+  it("benennt bestehende Teams per Migration einheitlich um", () => {
+    // Datenbank mit altem Stand (nur erste Migration), dann alte Namen anlegen und weiter migrieren
+    const db = createDb(":memory:");
+    migrate(db, { migrationsFolder: path.join(__dirname, "../drizzle") });
+    seedBaseData(db);
+    const jfv = db.select().from(clubs).where(eq(clubs.shortName, "JFV")).get()!;
+    const fsg = db.select().from(clubs).where(eq(clubs.shortName, "FSG")).get()!;
+    db.insert(teams).values([{ clubId: jfv.id, name: "D1" }, { clubId: fsg.id, name: "FSG_C_1" }]).run();
+    const sqlText = fs.readFileSync(path.join(__dirname, "../drizzle/0001_einheitliche_teamnamen.sql"), "utf8");
+    for (const stmt of sqlText.split("--> statement-breakpoint")) if (stmt.trim()) db.run(sql.raw(stmt));
+    const names = db.select().from(teams).all().map((t) => t.name);
+    expect(names).toContain("JFV D1");
+    expect(names).toContain("FSG C1");
+    expect(names).not.toContain("D1");
   });
 });
