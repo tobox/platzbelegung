@@ -3,6 +3,7 @@ import { Empty, PageHeader, TabLink } from "@/components/ui";
 import { db } from "@/db";
 import { matches } from "@/db/schema";
 import { getMasterData } from "@/lib/data";
+import { ageGroupLabel } from "@/lib/ageGroup";
 import { maskLabel } from "@/lib/fieldParts";
 import { matchEndTime } from "@/lib/occupancy";
 import { readParams, type SP } from "@/lib/searchParams";
@@ -60,10 +61,11 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
                     </span>
                     <span className="size-2.5 shrink-0 rounded-full" style={{ background: club?.color ?? "#94a3b8" }} />
                     <span className={`min-w-60 flex-1 font-medium ${off ? "line-through" : ""}`}>
+                      {ageGroupLabel(m.ageGroup) && (
+                        <span className="mr-1.5 rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-semibold text-white">{ageGroupLabel(m.ageGroup)}</span>
+                      )}
                       {m.homeTeamName} – {m.awayTeamName}
-                      <span className="ml-2 text-xs font-normal text-slate-500">
-                        {m.ageGroup} · {m.competition}
-                      </span>
+                      <span className="ml-2 text-xs font-normal text-slate-500">{m.competition}</span>
                     </span>
                     <span className="text-xs text-slate-500">
                       {field ? `${field.name} · ${maskLabel(m.quarterMask)}` : m.venueText ?? "Spielort offen"}

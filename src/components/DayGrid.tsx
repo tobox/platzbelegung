@@ -174,7 +174,7 @@ export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closu
               borderLeftColor: color,
             };
             const tooltip = [
-              e.title,
+              e.ageLabel ? `${e.ageLabel}: ${e.title}` : e.title,
               `${e.startTime}–${e.endTime} · ${f.name} · ${maskLabel(e.quarterMask)}`,
               e.subtitle,
               club?.name,
@@ -197,8 +197,11 @@ export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closu
             if (conflict) cls += " ring-2 ring-red-500 ring-inset";
             return (
               <div key={e.key} style={style} className={cls} title={tooltip}>
+                {isMatch && e.ageLabel && (
+                  <div className="truncate text-[11px] font-bold">⚽ {e.ageLabel}</div>
+                )}
                 <div className={`truncate font-semibold ${e.cancelled ? "line-through" : ""}`}>
-                  {isMatch && "⚽ "}
+                  {isMatch && !e.ageLabel && "⚽ "}
                   {e.title}
                 </div>
                 <div className={`truncate text-[10px] ${isMatch ? "text-white/85" : "text-slate-500"}`}>

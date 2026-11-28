@@ -43,3 +43,5 @@ next-env.d.ts
 # lokale Datenbank
 /data
 !.env.example
+
+/.next-check

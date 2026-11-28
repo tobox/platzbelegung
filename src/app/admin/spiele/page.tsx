@@ -3,6 +3,7 @@ import { Card, Empty, Flash, PageHeader, ReturnTo, TabLink } from "@/components/
 import { db } from "@/db";
 import { importRuns, matches, venueMappings } from "@/db/schema";
 import { getMasterData } from "@/lib/data";
+import { ageGroupLabel } from "@/lib/ageGroup";
 import { maskLabel, PART_OPTIONS } from "@/lib/fieldParts";
 import { readParams, type SP } from "@/lib/searchParams";
 import { addDays, formatDate, today } from "@/lib/time";
@@ -139,7 +140,7 @@ export default async function MatchAdminPage({ searchParams }: { searchParams: S
                   <td>
                     <span className="mr-1.5 inline-block size-2 rounded-full" style={{ background: clubById.get(m.homeClubId ?? m.awayClubId ?? -1)?.color ?? "#999" }} />
                     {m.homeTeamName} – {m.awayTeamName}
-                    <div className="text-xs text-slate-500">{m.ageGroup} · {m.competition}</div>
+                    <div className="text-xs text-slate-500">{ageGroupLabel(m.ageGroup) ?? "–"} · {m.competition}</div>
                   </td>
                   <td className="text-xs">{m.fieldId ? `${fieldById.get(m.fieldId)?.name} · ${maskLabel(m.quarterMask)}` : m.venueText ?? "–"}</td>
                   <td className="text-xs">

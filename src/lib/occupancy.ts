@@ -1,3 +1,4 @@
+import { ageGroupLabel } from "./ageGroup";
 import { conflicts } from "./conflicts";
 import { eachDay, fromMinutes, isoWeekday, toMinutes } from "./time";
 
@@ -23,6 +24,8 @@ export interface OccupancyEntry {
   cancellationId?: number;
   cancelReason?: string | null;
   matchStatus?: string;
+  /** Altersklasse bei Spielen, z. B. "D-Jugend", "Senioren" */
+  ageLabel?: string | null;
   /** Für Heimspiele reserviertes Zeitfenster (kein Training) */
   reserved?: boolean;
   /** Ein abgesagtes Training, dessen Zeitraum inzwischen (teilweise) neu gebucht wurde */
@@ -68,6 +71,7 @@ export interface OccupancyInput {
     homeTeamName: string;
     awayTeamName: string;
     competition: string | null;
+    ageGroup?: string | null;
     teamId: number | null;
     homeClubId: number | null;
     awayClubId: number | null;
@@ -172,6 +176,7 @@ export function computeOccupancy(input: OccupancyInput, from: string, to: string
       subtitle: m.competition ?? "Spiel",
       matchId: m.id,
       matchStatus: m.status,
+      ageLabel: ageGroupLabel(m.ageGroup),
     });
   }
 

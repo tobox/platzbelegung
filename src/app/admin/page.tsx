@@ -60,6 +60,7 @@ export default async function AdminHome() {
                       <td key={e.key}>
                         <span className="mr-1.5 inline-block size-2 rounded-full" style={{ background: clubById.get(e.clubId ?? -1)?.color ?? "#999" }} />
                         {e.kind === "match" && "⚽ "}
+                        {e.ageLabel && <b>{e.ageLabel}: </b>}
                         {e.title}
                         <div className="text-xs text-slate-500">{e.startTime}–{e.endTime} · {maskLabel(e.quarterMask)}</div>
                       </td>
