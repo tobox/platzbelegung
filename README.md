@@ -1,0 +1,93 @@
+# Platzbelegung Bensheim
+
+Webanwendung für die gemeinsame Platzbelegung von JFV Bensheim/Auerbach, TSV Auerbach, FC 07 Bensheim, FC Italia/SKV Amed Bensheim und FSG Bensheim.
+
+- **Öffentlich (ohne Login):** Wochen- und Tagesansicht aller Plätze (Training, Spiele, Absagen), Spielliste, Teamseiten
+- **Trainer (Login):** Trainings der eigenen Teams absagen und freigeben, freigegebene Plätze übernehmen, Zusatztermine buchen
+- **Admin:** Trainer, Teams, Plätze, Saisons, Sperrzeiten und Wochenplan pflegen; Spielimport und Spielort-Zuordnung
+- **Spiele** kommen automatisch von fussball.de (Vereinsspielpläne). Ein Spiel belegt einen Platz, wenn sein Spielort einem Platz zugeordnet ist.
+
+Technik: Next.js 15 (App Router, Server Actions), SQLite mit Drizzle ORM, Tailwind CSS.
+
+## Installation mit Docker (Server)
+
+```bash
+cp .env.example .env          # ggf. COOKIE_SECURE=true setzen, wenn per HTTPS erreichbar
+docker compose build
+docker compose up -d
+docker compose exec app npx tsx scripts/create-admin.ts admin@verein.de "Vorname Nachname"
+```
+
+- Die App läuft auf Port 3000. Für HTTPS einen Reverse Proxy (z. B. Caddy, Traefik oder nginx) davorschalten.
+- Beim ersten Start werden automatisch angelegt:
+  - die Vereine,
+  - die Plätze mit den fussball.de-Spielorten,
+  - die Saison 2026/27,
+  - der Wochenplan aus dem PDF „Trainingszeiten Fußball TSV/JFV Saison 2026/27“ (Stand 19.11.2026).
+- Der Dienst `cron` lädt die Spiele alle 2 Stunden zwischen 6 und 22 Uhr. Die Uhrzeiten legt `IMPORT_HOURS` fest.
+- **Backup:** Es genügt die Datei `app.db` im Volume `data`, zum Beispiel so:
+  ```bash
+  docker compose exec app sh -c 'sqlite3 /data/app.db ".backup /data/backup.db"'
+  ```
+  Alternativ das Volume kopieren, während die App gestoppt ist.
+
+## Entwicklung
+
+```bash
+npm install
+npm run setup                 # Migration + Stammdaten + Wochenplan (Datenbank in ./data/app.db)
+npm run create-admin -- admin@example.org "Admin" geheim123
+npm run import                # Spiele von fussball.de laden
+npm run dev                   # http://localhost:3000
+```
+
+Weitere Befehle:
+
+| Befehl | Zweck |
+|---|---|
+| `npm test` | Unit-Tests (Vitest) |
+| `npm run check-conflicts -- 2026-12-01` | Überschneidungen einer Woche auflisten |
+| `npm run db:generate` | Migration nach Schemaänderung erzeugen |
+
+## Begriffe und Datenmodell
+
+- **Platzteile:** Ein Platz ist ganz, in Hälften oder in Vierteln teilbar (Feld `division` 1/2/4). Belegungen speichern die Viertel als Bitmaske:
+  - 1a = 1, 1b = 2, 2a = 4, 2b = 8
+  - 1. Hälfte = 3, 2. Hälfte = 12, ganzer Platz = 15
+
+  Eine Überschneidung liegt vor, wenn gleicher Platz, gleiche Zeit und gemeinsame Viertel zusammenkommen.
+- **Wochenplan:** Feste Trainingszeiten je Saison. Einträge können befristet sein, z. B. auf die Winterzeit 01.11.–31.03. Die Art „reserviert für Heimspiele“ ist für die Spieltags-Blöcke am Samstag gedacht.
+- **Absage:** Ein abgesagtes Training gibt seinen Platzteil frei. Andere Trainer sehen den Termin unter „Freie Plätze“ und können ihn übernehmen. Danach kann die Absage nicht mehr zurückgenommen werden.
+- **Sperrzeiten:** Ferien, Frost oder Platzsperren, für alle Plätze oder einen einzelnen. Trainings entfallen in dieser Zeit.
+- **Spiele:**
+  - Importiert über `ajax.club.matchplan` von fussball.de. Das ist ein inoffizieller Endpunkt, ändert fussball.de das HTML, muss `src/lib/fussballde/parse.ts` angepasst werden. Die Tests in `tests/fussballde.test.ts` nutzen gespeicherte echte Antworten.
+  - Spiele zwischen zwei der Vereine werden über die Spielkennung nur einmal gespeichert.
+  - Verlegte Spiele bekommen den neuen Termin, nicht mehr gelistete Spiele werden als „abgesetzt“ markiert.
+  - Manuell angepasste Spiele überschreibt der Import nicht.
+  - Unbekannte Spielorte erscheinen unter *Verwaltung → Spiele & Import* und müssen dort einem Platz zugeordnet oder als fremder Platz markiert werden.
+- **Kabinen:** sind vorgesehen, aber noch nicht umgesetzt.
+
+## Impressum, Datenschutz und Design
+
+- Die Angaben für Impressum und Datenschutz stehen zentral in `src/lib/legal.ts`. Übernommen sind sie von tsv-auerbach.org, Stand 28.11.2026.
+- Das Farbschema nutzt das Vereinsrot `#cc0001` (siehe `src/app/globals.css`). Das Logo liegt unter `public/logo-tsv-auerbach.png`.
+- Die Vereinsfarben im Belegungsraster folgen der Legende des Trainingszeiten-PDFs und lassen sich unter *Verwaltung → Vereine* ändern.
+
+## Wochenplan aus dem PDF
+
+Die Übertragung steht in `src/db/seed-data/training-2026-27.ts` und läuft nur, solange die Saison noch keinen Wochenplan hat.
+
+**Zuordnungen:**
+- Teams nach Verein:
+  - JFV: A1, B1, B2, JFV C1/C2, D1–D3
+  - TSV: TSV C1/C2, E1, E2, F1, F2/3, F4, G1, G2, Bambini (im PDF „G3“), Mädchenteams und Senioren
+- Torwarttrainings belegen jeweils ein Viertel.
+- Weitere Belegungen außerhalb der fünf Vereine:
+  - Gastvereine in der Winterzeit (Fehlheim, Gronau, Schwanheim, Schönberg) laufen unter „Gastvereine (Winterzeit)“.
+  - Schulen und Talentförderung laufen unter „Schulen & Talentförderung“.
+
+**Noch zu prüfen:**
+- „???“ am Mittwoch auf der 2. Hälfte des Kunstrasens FC 07 (Platzhalter-Team „FC07 (unbekannt)“)
+- „F + TW-BC“ am Donnerstag (als F4 angenommen)
+- Beginn der Goethe-Schule (14:00 angenommen)
+- „Bis 10:00“ am Samstag (ab 09:00 angenommen)

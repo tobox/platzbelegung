@@ -1,0 +1,132 @@
+import { PageHeader } from "@/components/ui";
+import { OPERATOR, PRIVACY_DATE, SUPERVISORY_AUTHORITY } from "@/lib/legal";
+
+export const metadata = { title: "Datenschutz" };
+
+export default function PrivacyPage() {
+  return (
+    <div className="mx-auto max-w-3xl">
+      <PageHeader title="Datenschutzerklärung" subtitle={`für die Webanwendung „Platzbelegung“ · Stand ${PRIVACY_DATE}`} />
+      <div className="card prose-legal p-6">
+        <h2 className="!mt-0">1. Verantwortlicher</h2>
+        <p>
+          {OPERATOR.name}
+          <br />
+          {OPERATOR.street}, {OPERATOR.place}
+          <br />
+          Telefon: {OPERATOR.phone} · E-Mail: <a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>
+        </p>
+        <p>
+          Datenschutzbeauftragter des Vereins: erreichbar unter der oben genannten Anschrift oder per E-Mail an{" "}
+          <a href={`mailto:${OPERATOR.privacyEmail}`}>{OPERATOR.privacyEmail}</a>.
+        </p>
+        <p>
+          Für die übrigen Angebote des Vereins gilt die Datenschutzerklärung unter{" "}
+          <a href={`${OPERATOR.website}/datenschutz/`} target="_blank" rel="noopener noreferrer">{OPERATOR.website.replace("https://", "")}/datenschutz</a>.
+        </p>
+
+        <h2>2. Zweck dieser Anwendung</h2>
+        <p>
+          Die Anwendung zeigt die Belegung der Sportplätze in Bensheim durch Training und Spiele und ermöglicht den
+          Trainerinnen und Trainern der beteiligten Vereine (JFV Bensheim/Auerbach, TSV Auerbach, FC 07 Bensheim,
+          FC Italia/SKV Amed Bensheim, FSG Bensheim), Trainings abzusagen, freie Zeiten zu übernehmen und Plätze zu buchen.
+        </p>
+
+        <h2>3. Aufruf der Seiten (ohne Anmeldung)</h2>
+        <p>
+          Die Belegungsübersicht ist ohne Anmeldung nutzbar. Beim Aufruf verarbeitet der Webserver technisch notwendige
+          Daten (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, übertragene Datenmenge, Browser-Kennung), um die Seite
+          auszuliefern und den sicheren Betrieb zu gewährleisten. Die Anwendung selbst legt diese Daten nicht in ihrer
+          Datenbank ab; Protokolldateien des Servers werden spätestens nach 14 Tagen gelöscht.
+        </p>
+        <p>Rechtsgrundlage ist unser berechtigtes Interesse an einem stabilen und sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</p>
+        <p>
+          Es werden keine Analyse- oder Tracking-Werkzeuge, keine Werbung und keine eingebundenen Inhalte Dritter
+          (z. B. Schriftarten, Karten, Videos oder Social-Media-Plugins) verwendet. Beim Aufruf werden daher keine Daten an
+          Dritte übermittelt.
+        </p>
+
+        <h2>4. Cookies</h2>
+        <p>
+          Erst nach der Anmeldung wird ein einziges, technisch notwendiges Cookie („session“) gesetzt. Es enthält eine
+          zufällige Sitzungskennung, damit Sie angemeldet bleiben, und wird nach 30 Tagen oder beim Abmelden gelöscht.
+          Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG sowie Art. 6 Abs. 1 lit. b und f DSGVO. Eine Einwilligung ist
+          hierfür nicht erforderlich.
+        </p>
+
+        <h2>5. Zugänge für Trainerinnen und Trainer</h2>
+        <p>Zugänge werden ausschließlich von der Platzverwaltung angelegt. Dabei verarbeiten wir:</p>
+        <ul>
+          <li>Name, E-Mail-Adresse (zugleich Benutzername), optional Telefonnummer</li>
+          <li>Vereinszugehörigkeit und betreute Mannschaften</li>
+          <li>Passwort – ausschließlich als nicht umkehrbarer Hashwert (Argon2) gespeichert</li>
+          <li>Zeitpunkt der letzten Anmeldung</li>
+          <li>
+            von Ihnen vorgenommene Absagen und Buchungen einschließlich Zeitpunkt und optional angegebenem Grund
+          </li>
+        </ul>
+        <p>
+          Zweck ist die Organisation des Trainings- und Spielbetriebs. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO
+          (Tätigkeit als Trainerin oder Trainer im Rahmen der Vereinsmitgliedschaft bzw. des Ehrenamts) sowie unser
+          berechtigtes Interesse an einer geordneten Platzvergabe (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
+        <p>
+          Namen und Kontaktdaten der Trainerinnen und Trainer sind nur für angemeldete Nutzer sichtbar. Öffentlich
+          angezeigt werden lediglich Mannschaftsnamen, Belegungszeiten und – bei Absagen – der optional angegebene Grund.
+          Bitte geben Sie dort keine personenbezogenen Angaben (z. B. Krankheiten) an.
+        </p>
+
+        <h2>6. Spieltermine von fussball.de</h2>
+        <p>
+          Spieltermine, Mannschaftsnamen und Spielorte werden aus den öffentlich zugänglichen Vereinsspielplänen auf
+          fussball.de (DFBnet) übernommen. Personenbezogene Daten von Spielerinnen und Spielern werden dabei nicht
+          verarbeitet.
+        </p>
+
+        <h2>7. Speicherort und Empfänger</h2>
+        <p>
+          Die Daten werden in einer Datenbank auf einem vom Verein betriebenen Server gespeichert und nicht an Dritte
+          weitergegeben. Zugriff haben nur die Administratoren der Platzverwaltung. Eine Übermittlung in Drittländer
+          findet nicht statt.
+        </p>
+
+        <h2>8. Speicherdauer</h2>
+        <p>
+          Zugangsdaten werden gelöscht, sobald die Trainertätigkeit endet und der Zugang durch die Platzverwaltung
+          entfernt wird. Absagen und Buchungen bleiben zur Nachvollziehbarkeit der Platzbelegung erhalten; der Bezug zur
+          Person wird mit dem Löschen des Zugangs entfernt.
+        </p>
+
+        <h2>9. Ihre Rechte</h2>
+        <p>Sie haben gegenüber dem Verein folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
+        <ul>
+          <li>Auskunft (Art. 15 DSGVO)</li>
+          <li>Berichtigung (Art. 16 DSGVO)</li>
+          <li>Löschung (Art. 17 DSGVO)</li>
+          <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+          <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+          <li>Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO)</li>
+        </ul>
+        <p>
+          Wenden Sie sich dazu an <a href={`mailto:${OPERATOR.privacyEmail}`}>{OPERATOR.privacyEmail}</a>.
+        </p>
+        <p>
+          Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist:
+          <br />
+          {SUPERVISORY_AUTHORITY.name}
+          <br />
+          {SUPERVISORY_AUTHORITY.address} ({SUPERVISORY_AUTHORITY.postal})
+          <br />
+          Telefon: {SUPERVISORY_AUTHORITY.phone} ·{" "}
+          <a href={SUPERVISORY_AUTHORITY.website} target="_blank" rel="noopener noreferrer">{SUPERVISORY_AUTHORITY.website.replace("https://", "")}</a>
+        </p>
+
+        <h2>10. Datensicherheit</h2>
+        <p>
+          Die Übertragung erfolgt verschlüsselt (HTTPS). Passwörter werden nur als Hashwert gespeichert. Wir passen
+          unsere technischen und organisatorischen Maßnahmen fortlaufend dem Stand der Technik an.
+        </p>
+      </div>
+    </div>
+  );
+}

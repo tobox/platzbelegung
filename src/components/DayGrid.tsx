@@ -1,0 +1,215 @@
+import type { Club, Field, Venue } from "@/db/schema";
+import { conflicts } from "@/lib/conflicts";
+import { columnsFor, maskColumns, maskLabel } from "@/lib/fieldParts";
+
+/** Rasterspalten je Platz: ungeteilte Plätze bekommen zwei Spalten Breite, damit Namen lesbar bleiben. */
+const gridCols = (division: number) => Math.max(2, columnsFor(division));
+import { isExpectedOverlap, type OccupancyEntry } from "@/lib/occupancy";
+import { fromMinutes, toMinutes } from "@/lib/time";
+
+const SLOT_MIN = 15;
+const ROW_PX = 13;
+
+interface Props {
+  entries: OccupancyEntry[];
+  fields: Field[];
+  venues: Venue[];
+  clubs: Club[];
+  /** Vereins-ID für Hervorhebung (andere werden blass) */
+  highlightClubId?: number;
+  closures?: { fieldId: number | null; reason: string }[];
+  /** Nur diese Plätze anzeigen */
+  fieldFilter?: number[];
+  large?: boolean;
+}
+
+interface Placed {
+  e: OccupancyEntry;
+  lane: number;
+  lanes: number;
+  conflict: boolean;
+}
+
+/** Weist überlappenden Einträgen eines Platzes nebeneinanderliegende Spuren zu. */
+function placeEntries(entries: OccupancyEntry[]): Placed[] {
+  const active = entries.filter((e) => !e.cancelled);
+  const placed = new Map<string, Placed>();
+  // Cluster über Konflikte bilden
+  const visited = new Set<string>();
+  for (const start of active) {
+    if (visited.has(start.key)) continue;
+    const cluster: OccupancyEntry[] = [];
+    const stack = [start];
+    visited.add(start.key);
+    while (stack.length) {
+      const cur = stack.pop()!;
+      cluster.push(cur);
+      for (const o of active) {
+        if (!visited.has(o.key) && conflicts(cur, o)) {
+          visited.add(o.key);
+          stack.push(o);
+        }
+      }
+    }
+    cluster.sort((a, b) => a.startTime.localeCompare(b.startTime));
+    const laneOf = new Map<string, number>();
+    for (const e of cluster) {
+      let lane = 0;
+      while (cluster.some((o) => laneOf.get(o.key) === lane && conflicts(o, e))) lane++;
+      laneOf.set(e.key, lane);
+    }
+    const lanes = Math.max(...laneOf.values()) + 1;
+    for (const e of cluster) {
+      const conflict = cluster.some((o) => o !== e && conflicts(o, e) && !isExpectedOverlap(o, e));
+      placed.set(e.key, { e, lane: laneOf.get(e.key)!, lanes, conflict });
+    }
+  }
+  const cancelled = entries
+    .filter((e) => e.cancelled)
+    .map((e) => ({ e, lane: 0, lanes: 1, conflict: false }));
+  return [...cancelled, ...placed.values()];
+}
+
+export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closures = [], fieldFilter, large }: Props) {
+  const shown = fields.filter((f) => f.active && (!fieldFilter?.length || fieldFilter.includes(f.id)));
+  const clubById = new Map(clubs.map((c) => [c.id, c]));
+  const venueById = new Map(venues.map((v) => [v.id, v]));
+
+  // Zeitbereich
+  let startMin = 15 * 60 + 30;
+  let endMin = 21 * 60 + 30;
+  for (const e of entries) {
+    startMin = Math.min(startMin, toMinutes(e.startTime));
+    endMin = Math.max(endMin, toMinutes(e.endTime));
+  }
+  startMin = Math.floor(startMin / 30) * 30;
+  endMin = Math.ceil(endMin / 30) * 30;
+  const rows = (endMin - startMin) / SLOT_MIN;
+  const rowPx = large ? ROW_PX + 4 : ROW_PX;
+
+  // Spalten: Zeitspalte + je Platz 1/2/4 Teilspalten
+  const colStart = new Map<number, number>();
+  let col = 2;
+  for (const f of shown) {
+    colStart.set(f.id, col);
+    col += gridCols(f.division);
+  }
+  const totalCols = col - 2;
+  const HEADER_ROWS = 2;
+
+  const rowOf = (t: string) => HEADER_ROWS + 1 + Math.round((toMinutes(t) - startMin) / SLOT_MIN);
+
+  return (
+    <div className="card overflow-x-auto">
+      <div
+        className="relative grid text-xs"
+        style={{
+          minWidth: `${3.5 + totalCols * (large ? 4.5 : 3.25)}rem`,
+          gridTemplateColumns: `3.5rem repeat(${totalCols}, minmax(0, 1fr))`,
+          gridTemplateRows: `auto auto repeat(${rows}, ${rowPx}px)`,
+        }}
+      >
+        {/* Kopfzeilen */}
+        <div className="sticky left-0 z-30 row-span-2 border-r border-b border-slate-200 bg-white" style={{ gridColumn: 1, gridRow: "1 / 3" }} />
+        {shown.map((f) => {
+          const cols = gridCols(f.division);
+          const c = colStart.get(f.id)!;
+          const closed = closures.find((cl) => cl.fieldId === null || cl.fieldId === f.id);
+          return (
+            <div key={`h-${f.id}`} style={{ gridColumn: `${c} / span ${cols}`, gridRow: 1 }} className="border-b border-l border-slate-200 bg-slate-50 px-1.5 py-1.5 text-center">
+              <div className="font-semibold text-slate-800">{f.name}</div>
+              <div className="text-[10px] text-slate-500">{venueById.get(f.venueId)?.name}</div>
+              {closed && <div className="mt-0.5 rounded bg-red-100 px-1 text-[10px] font-medium text-red-700">gesperrt: {closed.reason}</div>}
+            </div>
+          );
+        })}
+        {shown.map((f) => {
+          const cols = columnsFor(f.division);
+          const c = colStart.get(f.id)!;
+          const labels = cols === 4 ? ["1a", "1b", "2a", "2b"] : cols === 2 ? ["1. H", "2. H"] : ["ganz"];
+          return labels.map((l, i) => (
+            <div key={`p-${f.id}-${i}`} style={{ gridColumn: cols === 1 ? `${c} / span 2` : c + i, gridRow: 2 }} className={`border-b border-slate-200 bg-slate-50 py-0.5 text-center text-[10px] text-slate-400 ${i === 0 ? "border-l" : cols === 4 && i === 2 ? "border-l border-l-slate-300" : "border-l border-l-slate-100"}`}>
+              {l}
+            </div>
+          ));
+        })}
+
+        {/* Zeitachse und Hintergrundlinien */}
+        {Array.from({ length: rows }, (_, r) => {
+          const min = startMin + r * SLOT_MIN;
+          const full = min % 60 === 0;
+          const half = min % 30 === 0;
+          return (
+            <div key={`t-${r}`} style={{ gridColumn: 1, gridRow: HEADER_ROWS + 1 + r }} className={`sticky left-0 z-20 border-r border-slate-200 bg-white pr-1.5 text-right text-[10px] leading-none text-slate-500 ${half ? "border-t border-t-slate-200" : ""}`}>
+              {half && <span className={`relative ${r === 0 ? "top-0.5" : "-top-1.5"} ${full ? "font-semibold text-slate-700" : ""}`}>{fromMinutes(min)}</span>}
+            </div>
+          );
+        })}
+        {Array.from({ length: rows }, (_, r) =>
+          (startMin + r * SLOT_MIN) % 30 === 0 ? (
+            <div key={`l-${r}`} style={{ gridColumn: `2 / span ${totalCols}`, gridRow: HEADER_ROWS + 1 + r }} className="pointer-events-none border-t border-slate-100" />
+          ) : null,
+        )}
+        {shown.map((f) => (
+          <div key={`v-${f.id}`} style={{ gridColumn: colStart.get(f.id), gridRow: `${HEADER_ROWS + 1} / span ${rows}` }} className="pointer-events-none border-l border-slate-200" />
+        ))}
+
+        {/* Einträge */}
+        {shown.flatMap((f) => {
+          const cols = gridCols(f.division);
+          const c = colStart.get(f.id)!;
+          return placeEntries(entries.filter((e) => e.fieldId === f.id)).map(({ e, lane, lanes, conflict }) => {
+            const [c0, c1] = maskColumns(e.quarterMask, cols);
+            const club = e.clubId ? clubById.get(e.clubId) : undefined;
+            const color = club?.color ?? "#64748b";
+            const dim = highlightClubId && e.clubId !== highlightClubId;
+            const isMatch = e.kind === "match";
+            const style: React.CSSProperties = {
+              gridColumn: `${c + c0} / ${c + c1}`,
+              gridRow: `${rowOf(e.startTime)} / ${rowOf(e.endTime)}`,
+              width: lanes > 1 ? `calc(${100 / lanes}% - 2px)` : undefined,
+              marginLeft: lanes > 1 ? `calc(${(100 * lane) / lanes}% + 1px)` : undefined,
+              justifySelf: lanes > 1 ? "start" : undefined,
+              opacity: dim ? 0.3 : undefined,
+              borderLeftColor: color,
+            };
+            const tooltip = [
+              e.title,
+              `${e.startTime}–${e.endTime} · ${f.name} · ${maskLabel(e.quarterMask)}`,
+              e.subtitle,
+              club?.name,
+              e.cancelled ? `ABGESAGT${e.cancelReason ? `: ${e.cancelReason}` : ""} – Platz frei` : null,
+              conflict ? "⚠ Überschneidung" : null,
+            ]
+              .filter(Boolean)
+              .join("\n");
+            let cls = "relative z-10 m-px overflow-hidden rounded-[3px] border-l-[3px] px-1 py-0.5 leading-tight shadow-sm";
+            if (e.cancelled) {
+              cls += " striped z-0 border border-dashed border-slate-300 text-slate-400 shadow-none";
+            } else if (isMatch) {
+              cls += " z-20 text-white";
+              style.background = color;
+              style.borderLeftColor = "#0f172a";
+            } else {
+              style.background = `color-mix(in srgb, ${color} 16%, white)`;
+              if (e.reserved) cls += " border border-dashed";
+            }
+            if (conflict) cls += " ring-2 ring-red-500 ring-inset";
+            return (
+              <div key={e.key} style={style} className={cls} title={tooltip}>
+                <div className={`truncate font-semibold ${e.cancelled ? "line-through" : ""}`}>
+                  {isMatch && "⚽ "}
+                  {e.title}
+                </div>
+                <div className={`truncate text-[10px] ${isMatch ? "text-white/85" : "text-slate-500"}`}>
+                  {e.cancelled ? (e.takenOver ? "abgesagt · neu vergeben" : "abgesagt · frei") : `${e.startTime}–${e.endTime}`}
+                  {!e.cancelled && e.reserved && " · Heimspiele"}
+                </div>
+              </div>
+            );
+          });
+        })}
+      </div>
+    </div>
+  );
+}

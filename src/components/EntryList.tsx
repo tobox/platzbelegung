@@ -1,0 +1,66 @@
+import type { Club, Field } from "@/db/schema";
+import { maskLabel } from "@/lib/fieldParts";
+import type { OccupancyEntry } from "@/lib/occupancy";
+import { formatDate } from "@/lib/time";
+
+export function EntryList({
+  entries,
+  fields,
+  clubs,
+  showDate = true,
+  actions,
+}: {
+  entries: OccupancyEntry[];
+  fields: Field[];
+  clubs: Club[];
+  showDate?: boolean;
+  actions?: (e: OccupancyEntry) => React.ReactNode;
+}) {
+  const fieldById = new Map(fields.map((f) => [f.id, f]));
+  const clubById = new Map(clubs.map((c) => [c.id, c]));
+  const byDate = new Map<string, OccupancyEntry[]>();
+  for (const e of entries) byDate.set(e.date, [...(byDate.get(e.date) ?? []), e]);
+
+  return (
+    <div className="space-y-4">
+      {[...byDate].map(([date, list]) => (
+        <div key={date} className="card overflow-hidden">
+          {showDate && (
+            <div className="border-b border-slate-100 bg-slate-50 px-3 py-1.5 text-sm font-semibold">
+              {formatDate(date, { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" })}
+            </div>
+          )}
+          <ul className="divide-y divide-slate-100">
+            {list.map((e) => {
+              const club = e.clubId ? clubById.get(e.clubId) : undefined;
+              const field = fieldById.get(e.fieldId);
+              return (
+                <li key={e.key} className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm ${e.cancelled ? "text-slate-400" : ""}`}>
+                  <span className="w-24 shrink-0 font-mono text-xs tabular-nums">
+                    {e.startTime}–{e.endTime}
+                  </span>
+                  <span className="size-2.5 shrink-0 rounded-full" style={{ background: club?.color ?? "#94a3b8" }} />
+                  <span className={`min-w-40 flex-1 ${e.cancelled ? "line-through" : "font-medium"}`}>
+                    {e.kind === "match" && "⚽ "}
+                    {e.title}
+                    <span className="ml-2 text-xs font-normal text-slate-500">{e.subtitle}</span>
+                  </span>
+                  <span className="text-xs text-slate-500">
+                    {field?.name} · {maskLabel(e.quarterMask)}
+                  </span>
+                  {e.cancelled && (
+                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800">
+                      abgesagt{e.cancelReason ? `: ${e.cancelReason}` : ""}
+                      {e.takenOver ? " · neu vergeben" : " · frei"}
+                    </span>
+                  )}
+                  {actions?.(e)}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}

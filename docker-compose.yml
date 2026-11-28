@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    image: platzbelegung:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file: .env
+    volumes:
+      - data:/data
+
+  # Lädt die Spiele regelmäßig von fussball.de
+  cron:
+    image: platzbelegung:latest
+    restart: unless-stopped
+    depends_on:
+      - app
+    env_file: .env
+    volumes:
+      - data:/data
+    command: ["npx", "tsx", "scripts/cron.ts"]
+
+volumes:
+  data:

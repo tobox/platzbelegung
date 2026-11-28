@@ -1,0 +1,44 @@
+"use server";
+
+import { eq } from "drizzle-orm";
+import { redirect } from "next/navigation";
+import { db } from "@/db";
+import { users } from "@/db/schema";
+import { createSession, destroySession, invalidateUserSessions, requireUser } from "@/lib/auth";
+import { back, safeReturnTo } from "@/lib/flash";
+import { hashPassword, verifyPassword } from "@/lib/password";
+
+export async function loginAction(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const password = String(formData.get("password") ?? "");
+  const next = safeReturnTo(formData.get("next"), "/trainer");
+  const user = db.select().from(users).where(eq(users.email, email)).get();
+  // Konstante Laufzeit auch bei unbekannter E-Mail
+  const ok = user ? await verifyPassword(user.passwordHash, password) : (await hashPassword(password), false);
+  if (!user || !ok) back(`/login?next=${encodeURIComponent(next)}`, "fehler", "E-Mail oder Passwort falsch.");
+  await createSession(user.id);
+  redirect(user.mustChangePassword ? "/konto?erstanmeldung=1" : next);
+}
+
+export async function logoutAction() {
+  await destroySession();
+  redirect("/");
+}
+
+export async function changePasswordAction(formData: FormData) {
+  const user = await requireUser();
+  const current = String(formData.get("current") ?? "");
+  const next = String(formData.get("password") ?? "");
+  const repeat = String(formData.get("repeat") ?? "");
+  const row = db.select().from(users).where(eq(users.id, user.id)).get()!;
+  if (!(await verifyPassword(row.passwordHash, current))) back("/konto", "fehler", "Das aktuelle Passwort ist falsch.");
+  if (next.length < 8) back("/konto", "fehler", "Das neue Passwort muss mindestens 8 Zeichen haben.");
+  if (next !== repeat) back("/konto", "fehler", "Die Passwörter stimmen nicht überein.");
+  db.update(users)
+    .set({ passwordHash: await hashPassword(next), mustChangePassword: false })
+    .where(eq(users.id, user.id))
+    .run();
+  invalidateUserSessions(user.id);
+  await createSession(user.id);
+  back("/konto", "ok", "Passwort geändert.");
+}

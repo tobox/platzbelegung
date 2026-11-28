@@ -1,0 +1,131 @@
+import { and, asc, desc, eq } from "drizzle-orm";
+import { SlotForm } from "@/components/SlotForm";
+import { Card, Empty, Flash, PageHeader, ReturnTo, TabLink } from "@/components/ui";
+import { db } from "@/db";
+import { seasons, trainingSlots } from "@/db/schema";
+import { conflicts } from "@/lib/conflicts";
+import { getCurrentSeason, getMasterData } from "@/lib/data";
+import { maskLabel } from "@/lib/fieldParts";
+import { readParams, type SP } from "@/lib/searchParams";
+import { formatDate, today, WEEKDAYS } from "@/lib/time";
+import { deleteSlotAction, saveSlotAction } from "../../actions/admin";
+
+export const metadata = { title: "Wochenplan" };
+
+export default async function WeeklyPlanPage({ searchParams }: { searchParams: SP }) {
+  const { get } = await readParams(searchParams);
+  const allSeasons = db.select().from(seasons).orderBy(desc(seasons.startDate)).all();
+  const seasonId = Number(get("saison")) || getCurrentSeason(today())?.id || allSeasons[0]?.id;
+  const fieldFilter = Number(get("platz")) || undefined;
+  const dayFilter = Number(get("tag")) || undefined;
+  const editId = Number(get("bearbeiten")) || undefined;
+  const { clubs, fields, teams } = getMasterData();
+  const clubById = new Map(clubs.map((c) => [c.id, c]));
+  const teamById = new Map(teams.map((t) => [t.id, t]));
+  const fieldById = new Map(fields.map((f) => [f.id, f]));
+
+  if (!seasonId) {
+    return <Empty>Bitte zuerst unter „Saisons“ eine Saison anlegen.</Empty>;
+  }
+
+  const qs = (p: Record<string, number | undefined>) => {
+    const q = new URLSearchParams({ saison: String(seasonId) });
+    const merged = { platz: fieldFilter, tag: dayFilter, ...p };
+    for (const [k, v] of Object.entries(merged)) if (v) q.set(k, String(v));
+    return `/admin/wochenplan?${q}`;
+  };
+  const returnTo = qs({});
+
+  const slots = db
+    .select()
+    .from(trainingSlots)
+    .where(and(eq(trainingSlots.seasonId, seasonId), fieldFilter ? eq(trainingSlots.fieldId, fieldFilter) : undefined, dayFilter ? eq(trainingSlots.weekday, dayFilter) : undefined))
+    .orderBy(asc(trainingSlots.weekday), asc(trainingSlots.fieldId), asc(trainingSlots.startTime))
+    .all();
+
+  const overlapping = (s: (typeof slots)[number]) =>
+    slots.some(
+      (o) =>
+        o.id !== s.id &&
+        o.weekday === s.weekday &&
+        (o.validFrom ?? "0000") <= (s.validTo ?? "9999") &&
+        (s.validFrom ?? "0000") <= (o.validTo ?? "9999") &&
+        conflicts({ ...o, date: "x" }, { ...s, date: "x" }),
+    );
+
+  const teamOptions = clubs.flatMap((c) =>
+    teams.filter((t) => t.clubId === c.id).map((t) => ({ id: t.id, label: `${c.shortName} · ${t.name}` })),
+  );
+  const fieldOptions = fields.map((f) => ({ id: f.id, name: f.name, division: f.division }));
+
+  return (
+    <div className="space-y-4">
+      <PageHeader title="Wochenplan" subtitle="Feste Trainingszeiten je Saison" />
+      <Flash ok={get("ok")} fehler={get("fehler")} />
+      <div className="flex flex-wrap items-center gap-1">
+        {allSeasons.map((s) => <TabLink key={s.id} href={`/admin/wochenplan?saison=${s.id}`} active={s.id === seasonId}>{s.name}</TabLink>)}
+      </div>
+      <div className="flex flex-wrap items-center gap-1">
+        <TabLink href={qs({ tag: undefined })} active={!dayFilter}>Alle Tage</TabLink>
+        {WEEKDAYS.map((d, i) => <TabLink key={d} href={qs({ tag: i + 1 })} active={dayFilter === i + 1}>{d.slice(0, 2)}</TabLink>)}
+        <span className="mx-1 h-5 w-px bg-slate-300" />
+        <TabLink href={qs({ platz: undefined })} active={!fieldFilter}>Alle Plätze</TabLink>
+        {fields.map((f) => <TabLink key={f.id} href={qs({ platz: f.id })} active={fieldFilter === f.id}>{f.name.replace(/\s*\(.*\)/, "")}</TabLink>)}
+      </div>
+
+      <Card title="Neuer Eintrag">
+        <SlotForm action={saveSlotAction} seasonId={seasonId} returnTo={returnTo} fields={fieldOptions} teams={teamOptions} defaults={{ fieldId: fieldFilter, weekday: dayFilter }} />
+      </Card>
+
+      <div className="card overflow-x-auto">
+        <table className="table">
+          <thead><tr><th>Tag</th><th>Zeit</th><th>Platz</th><th>Team</th><th>Hinweise</th><th /></tr></thead>
+          <tbody>
+            {slots.length === 0 && <tr><td colSpan={6}><Empty>Keine Einträge.</Empty></td></tr>}
+            {slots.map((s) => {
+              const team = teamById.get(s.teamId);
+              const club = team ? clubById.get(team.clubId) : undefined;
+              if (editId === s.id)
+                return (
+                  <tr key={s.id} className="bg-slate-50">
+                    <td colSpan={6}>
+                      <SlotForm action={saveSlotAction} seasonId={seasonId} returnTo={returnTo} fields={fieldOptions} teams={teamOptions} slot={s} cancelHref={returnTo} />
+                    </td>
+                  </tr>
+                );
+              const clash = overlapping(s);
+              return (
+                <tr key={s.id} className={clash ? "bg-amber-50/60" : ""}>
+                  <td>{WEEKDAYS[s.weekday - 1]}</td>
+                  <td className="font-mono text-xs whitespace-nowrap">{s.startTime}–{s.endTime}</td>
+                  <td>{fieldById.get(s.fieldId)?.name}<div className="text-xs text-slate-500">{maskLabel(s.quarterMask)}</div></td>
+                  <td>
+                    <span className="mr-1.5 inline-block size-2.5 rounded-full" style={{ background: club?.color }} />
+                    {club?.shortName} {team?.name}
+                  </td>
+                  <td className="text-xs text-slate-600">
+                    {[
+                      s.kind === "spielbetrieb" ? "reserviert für Heimspiele" : null,
+                      s.validFrom ? `ab ${formatDate(s.validFrom, { weekday: undefined, year: "2-digit" })}` : null,
+                      s.validTo ? `bis ${formatDate(s.validTo, { weekday: undefined, year: "2-digit" })}` : null,
+                      s.note,
+                      clash ? "⚠ Überschneidung" : null,
+                    ].filter(Boolean).join(" · ")}
+                  </td>
+                  <td className="whitespace-nowrap text-right">
+                    <a className="btn-secondary btn-sm" href={`${returnTo}&bearbeiten=${s.id}`}>Bearbeiten</a>{" "}
+                    <form action={deleteSlotAction} className="inline">
+                      <ReturnTo path={returnTo} />
+                      <input type="hidden" name="id" value={s.id} />
+                      <button className="btn-danger btn-sm">Löschen</button>
+                    </form>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

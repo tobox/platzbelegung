@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Vereinsrot TSV Rot-Weiß Auerbach (tsv-auerbach.org) */
+  --color-brand-50: #fff5f5;
+  --color-brand-100: #ffe1e1;
+  --color-brand-600: #e00a0c;
+  --color-brand-700: #cc0001;
+  --color-brand-800: #a30001;
+  --color-brand-900: #7a0001;
+  --color-ink: #2b2b2b;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-neutral-50 text-ink antialiased;
+}
+
+a {
+  text-underline-offset: 2px;
+}
+
+/* Fließtext auf Rechtsseiten */
+.prose-legal h2 {
+  @apply mt-6 mb-2 text-base font-semibold text-ink;
+}
+.prose-legal h3 {
+  @apply mt-4 mb-1 text-sm font-semibold text-ink;
+}
+.prose-legal p,
+.prose-legal li {
+  @apply text-sm leading-relaxed text-neutral-700;
+}
+.prose-legal p {
+  @apply mb-2;
+}
+.prose-legal ul {
+  @apply mb-2 list-disc pl-5;
+}
+.prose-legal a {
+  @apply text-brand-700 underline;
+}
+
+/* Formular-Grundstil */
+@layer components {
+  .input {
+    @apply block w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm shadow-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-slate-600;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-brand-700 px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:bg-brand-800 disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-red-200 bg-white px-3 py-1.5 text-sm font-medium text-red-700 shadow-sm hover:bg-red-50;
+  }
+  .btn-sm {
+    @apply px-2 py-1 text-xs;
+  }
+  .card {
+    @apply rounded-lg border border-slate-200 bg-white shadow-sm;
+  }
+  .table {
+    @apply w-full text-left text-sm;
+  }
+  .table th {
+    @apply border-b border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold tracking-wide text-slate-500 uppercase;
+  }
+  .table td {
+    @apply border-b border-slate-100 px-3 py-2 align-top;
+  }
+}
+
+/* Abgesagte Trainings: schraffiert */
+.striped {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.85) 0 6px,
+    rgb(241 245 249 / 0.85) 6px 12px
+  );
+}
+
+@media print {
+  header nav, .no-print { display: none !important; }
+}

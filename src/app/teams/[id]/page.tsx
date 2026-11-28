@@ -1,0 +1,120 @@
+import { and, asc, eq } from "drizzle-orm";
+import { notFound } from "next/navigation";
+import { EntryList } from "@/components/EntryList";
+import { Card, Empty, Flash, PageHeader, ReturnTo } from "@/components/ui";
+import { db } from "@/db";
+import { teams, teamTrainers, trainingSlots, users } from "@/db/schema";
+import { getCurrentUser } from "@/lib/auth";
+import { getCurrentSeason, getMasterData, getOccupancy } from "@/lib/data";
+import { maskLabel } from "@/lib/fieldParts";
+import { canManageTeam } from "@/lib/permissions";
+import { readParams, type SP } from "@/lib/searchParams";
+import { addDays, formatDate, today, WEEKDAYS } from "@/lib/time";
+import { cancelTrainingAction, undoCancelAction } from "../../actions/trainer";
+
+export default async function TeamPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {
+  const id = Number((await params).id);
+  const { get } = await readParams(searchParams);
+  const team = db.select().from(teams).where(eq(teams.id, id)).get();
+  if (!team) notFound();
+  const user = await getCurrentUser();
+  const { clubs, fields } = getMasterData();
+  const club = clubs.find((c) => c.id === team.clubId);
+  const fieldById = new Map(fields.map((f) => [f.id, f]));
+  const season = getCurrentSeason(today());
+  const slots = season
+    ? db
+        .select()
+        .from(trainingSlots)
+        .where(and(eq(trainingSlots.teamId, id), eq(trainingSlots.seasonId, season.id)))
+        .orderBy(asc(trainingSlots.weekday), asc(trainingSlots.startTime))
+        .all()
+    : [];
+  const trainers = db
+    .select({ name: users.name })
+    .from(teamTrainers)
+    .innerJoin(users, eq(users.id, teamTrainers.userId))
+    .where(eq(teamTrainers.teamId, id))
+    .all();
+
+  const from = today();
+  const occ = (await getOccupancy(from, addDays(from, 28))).filter((e) => e.teamId === id);
+  const manage = canManageTeam(user, id);
+  const returnTo = `/teams/${id}`;
+
+  return (
+    <div className="space-y-5">
+      <PageHeader
+        title={
+          <span className="flex items-center gap-2">
+            <span className="size-3.5 rounded-full" style={{ background: club?.color }} />
+            {club?.shortName} {team.name}
+          </span>
+        }
+        subtitle={[club?.name, team.ageGroup, user && trainers.length ? `Trainer: ${trainers.map((t) => t.name).join(", ")}` : null].filter(Boolean).join(" · ")}
+      />
+      <Flash ok={get("ok")} fehler={get("fehler")} />
+      <Card title={`Wochenplan ${season?.name ?? ""}`}>
+        {slots.length === 0 ? (
+          <Empty>Keine festen Trainingszeiten.</Empty>
+        ) : (
+          <table className="table">
+            <thead>
+              <tr><th>Tag</th><th>Zeit</th><th>Platz</th><th>Hinweis</th></tr>
+            </thead>
+            <tbody>
+              {slots.map((s) => (
+                <tr key={s.id}>
+                  <td>{WEEKDAYS[s.weekday - 1]}</td>
+                  <td className="font-mono text-xs">{s.startTime}–{s.endTime}</td>
+                  <td>{fieldById.get(s.fieldId)?.name} · {maskLabel(s.quarterMask)}</td>
+                  <td className="text-xs text-slate-500">
+                    {[s.kind === "spielbetrieb" ? "reserviert für Heimspiele" : null,
+                      s.validFrom || s.validTo ? `gilt ${s.validFrom ? `ab ${formatDate(s.validFrom, { weekday: undefined, year: "2-digit" })}` : ""} ${s.validTo ? `bis ${formatDate(s.validTo, { weekday: undefined, year: "2-digit" })}` : ""}` : null,
+                      s.note].filter(Boolean).join(" · ")}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </Card>
+      <div>
+        <h2 className="mb-2 text-sm font-semibold">Nächste 4 Wochen</h2>
+        {occ.length ? (
+          <EntryList
+            entries={occ}
+            fields={fields}
+            clubs={clubs}
+            actions={
+              manage
+                ? (e) =>
+                    e.kind === "training" && !e.reserved ? (
+                      e.cancelled ? (
+                        !e.takenOver && (
+                          <form action={undoCancelAction}>
+                            <ReturnTo path={returnTo} />
+                            <input type="hidden" name="cancellationId" value={e.cancellationId} />
+                            <button className="btn-secondary btn-sm">Zurücknehmen</button>
+                          </form>
+                        )
+                      ) : (
+                        <form action={cancelTrainingAction} className="flex gap-1">
+                          <ReturnTo path={returnTo} />
+                          <input type="hidden" name="slotId" value={e.slotId} />
+                          <input type="hidden" name="date" value={e.date} />
+                          <input className="input w-36" name="reason" placeholder="Grund" maxLength={200} />
+                          <button className="btn-danger btn-sm">Absagen</button>
+                        </form>
+                      )
+                    ) : null
+                : undefined
+            }
+          />
+        ) : (
+          <Empty>Keine Termine.</Empty>
+        )}
+      </div>
+    </div>
+  );
+}
