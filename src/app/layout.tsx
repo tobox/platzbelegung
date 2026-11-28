@@ -19,7 +19,8 @@ export const dynamic = "force-dynamic";
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
   return (
-    <html lang="de">
+    // suppressHydrationWarning: Browser-Erweiterungen setzen oft eigene Klassen auf <html>
+    <html lang="de" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <header className="border-t-4 border-brand-700 bg-white shadow-sm">
           <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2">
