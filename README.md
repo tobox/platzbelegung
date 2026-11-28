@@ -62,6 +62,8 @@ Ablauf: Ein Push auf `main` startet GitHub Actions. Dort laufen Tests, Typprüfu
   - Unter *Settings → Secrets and variables → Actions* folgende Werte anlegen:
     - die Variable `DEPLOY_ENABLED=true`
     - die Secrets `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY` (ein eigener SSH-Schlüssel nur für Deployments) und `DEPLOY_KNOWN_HOSTS` (Ausgabe von `ssh-keyscan SERVER`)
+  - Den öffentlichen Deploy-Schlüssel auf dem Server in `~/.ssh/authorized_keys` des Deploy-Benutzers eintragen, beschränkt auf das Deploy-Skript:
+    `restrict,command="/opt/platzbelegung/deploy.sh" ssh-ed25519 AAAA… github-actions-deploy@platzbelegung`
 - **Zurück auf eine ältere Version:** In der `.env` `TAG=<commit-sha>` setzen und `./deploy.sh` ausführen.
 
 ### Backups
