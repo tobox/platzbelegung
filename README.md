@@ -31,6 +31,43 @@ docker compose exec app npx tsx scripts/create-admin.ts admin@verein.de "Vorname
   ```
   Alternativ das Volume kopieren, während die App gestoppt ist.
 
+## Deployment auf den eigenen Server (platzbelegung.tobox.de)
+
+Ablauf: Ein Push auf `main` startet GitHub Actions. Dort laufen Tests, Typprüfung und Linter, danach wird das Docker-Image gebaut und in die GitHub Container Registry (ghcr.io) geschoben. Der Server lädt nur das fertige Image, gebaut wird dort nichts. Die App lauscht auf `127.0.0.1:3000`, und der vorhandene Webserver leitet die Domain dorthin weiter.
+
+### Einmalige Einrichtung
+
+1. **GitHub:** Ein Repository anlegen und den Code nach `main` pushen. Die Action baut das Image `ghcr.io/<benutzer>/<repo>`.
+   Unter *GitHub → Packages → Paket → Package settings* die Sichtbarkeit auf *Public* stellen.
+   Alternativ: Auf dem Server mit einem Token anmelden, das das Recht `read:packages` hat: `docker login ghcr.io`.
+2. **DNS:** Einen A- bzw. AAAA-Eintrag `platzbelegung.tobox.de` anlegen, der auf die IP des Servers zeigt.
+3. **Server vorbereiten** (als root, `<user>` ist der Benutzer für Deployments):
+   ```bash
+   scp deploy/setup-server.sh root@SERVER:/tmp/ && ssh root@SERVER sh /tmp/setup-server.sh <user>
+   scp deploy/docker-compose.yml deploy/deploy.sh deploy/backup.sh deploy/.env.example <user>@SERVER:/opt/platzbelegung/
+   ssh <user>@SERVER
+   cd /opt/platzbelegung && cp .env.example .env && nano .env     # IMAGE=ghcr.io/<benutzer>/<repo>
+   ./deploy.sh
+   docker compose exec app npx tsx scripts/create-admin.ts deine@mail.de "Dein Name"
+   ```
+4. **Webserver:** Die passende Vorlage einrichten, `deploy/nginx.conf` oder `deploy/apache.conf`. Danach das HTTPS-Zertifikat holen:
+   ```bash
+   certbot --nginx -d platzbelegung.tobox.de      # bzw. --apache
+   ```
+
+### Updates
+
+- **Von Hand:** Nach dem Push und erfolgreicher Action `ssh <user>@SERVER /opt/platzbelegung/deploy.sh` ausführen. Das Skript sichert zuerst die Datenbank, lädt dann das neue Image und startet neu. Migrationen laufen beim Start automatisch.
+- **Automatisch nach jedem Push:**
+  - Unter *Settings → Secrets and variables → Actions* folgende Werte anlegen:
+    - die Variable `DEPLOY_ENABLED=true`
+    - die Secrets `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY` (ein eigener SSH-Schlüssel nur für Deployments) und `DEPLOY_KNOWN_HOSTS` (Ausgabe von `ssh-keyscan SERVER`)
+- **Zurück auf eine ältere Version:** In der `.env` `TAG=<commit-sha>` setzen und `./deploy.sh` ausführen.
+
+### Backups
+
+`backup.sh` läuft täglich um 3:30 Uhr (über `/etc/cron.d`) und vor jedem Deploy. Die Sicherungen liegen in `/opt/platzbelegung/backups` und werden 14 Tage aufbewahrt. Am besten zusätzlich extern sichern.
+
 ## Entwicklung
 
 ```bash
