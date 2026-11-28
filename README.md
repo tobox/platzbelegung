@@ -37,7 +37,7 @@ Ablauf: Ein Push auf `main` startet GitHub Actions. Dort laufen Tests, Typprüfu
 
 ### Einmalige Einrichtung
 
-1. **GitHub:** Ein Repository anlegen und den Code nach `main` pushen. Die Action baut das Image `ghcr.io/<benutzer>/<repo>`.
+1. **GitHub:** Ein Repository anlegen und den Code nach `main` pushen. Die Action baut das Image `ghcr.io/tobox/platzbelegung`.
    Unter *GitHub → Packages → Paket → Package settings* die Sichtbarkeit auf *Public* stellen.
    Alternativ: Auf dem Server mit einem Token anmelden, das das Recht `read:packages` hat: `docker login ghcr.io`.
 2. **DNS:** Einen A- bzw. AAAA-Eintrag `platzbelegung.tobox.de` anlegen, der auf die IP des Servers zeigt.
@@ -46,7 +46,7 @@ Ablauf: Ein Push auf `main` startet GitHub Actions. Dort laufen Tests, Typprüfu
    scp deploy/setup-server.sh root@SERVER:/tmp/ && ssh root@SERVER sh /tmp/setup-server.sh <user>
    scp deploy/docker-compose.yml deploy/deploy.sh deploy/backup.sh deploy/.env.example <user>@SERVER:/opt/platzbelegung/
    ssh <user>@SERVER
-   cd /opt/platzbelegung && cp .env.example .env && nano .env     # IMAGE=ghcr.io/<benutzer>/<repo>
+   cd /opt/platzbelegung && cp .env.example .env && nano .env     # IMAGE=ghcr.io/tobox/platzbelegung (bereits voreingestellt)
    ./deploy.sh
    docker compose exec app npx tsx scripts/create-admin.ts deine@mail.de "Dein Name"
    ```
