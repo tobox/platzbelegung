@@ -4,6 +4,7 @@ import { EntryList } from "@/components/EntryList";
 import { Legend } from "@/components/Legend";
 import { Empty, TabLink } from "@/components/ui";
 import { getClosuresBetween, getMasterData, getOccupancy } from "@/lib/data";
+import { publicHoliday, schoolHoliday } from "@/lib/calendar";
 import { readParams, type SP } from "@/lib/searchParams";
 import { addDays, formatDate, isoWeekNumber, isValidDate, startOfWeek, today, WEEKDAYS_SHORT } from "@/lib/time";
 
@@ -83,6 +84,11 @@ export default async function WeekPage({ searchParams }: { searchParams: SP }) {
                   {d === now && " •"}
                 </span>
                 <span className={`text-[10px] ${d === date ? "text-white/80" : "text-slate-400"}`}>{count} Belegungen</span>
+                {(publicHoliday(d) || schoolHoliday(d)) && (
+                  <span className={`mt-0.5 rounded px-1 text-[10px] font-medium ${publicHoliday(d) ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>
+                    {publicHoliday(d) ?? "Ferien"}
+                  </span>
+                )}
               </Link>
             );
           })}
@@ -93,6 +99,7 @@ export default async function WeekPage({ searchParams }: { searchParams: SP }) {
 
       {view === "raster" ? (
         <DayGrid
+          date={date}
           entries={dayEntries}
           fields={fields}
           venues={venues}

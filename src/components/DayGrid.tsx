@@ -1,4 +1,5 @@
 import type { Club, Field, Venue } from "@/db/schema";
+import { openingHours, publicHoliday, schoolHoliday } from "@/lib/calendar";
 import { conflicts } from "@/lib/conflicts";
 import { columnsFor, maskColumns, maskLabel } from "@/lib/fieldParts";
 
@@ -14,6 +15,8 @@ const SLOT_MIN = 15;
 const ROW_PX = 13;
 
 interface Props {
+  /** angezeigter Tag (für Ferien, Feiertage und Öffnungszeiten) */
+  date?: string;
   entries: OccupancyEntry[];
   fields: Field[];
   venues: Venue[];
@@ -73,7 +76,7 @@ function placeEntries(entries: OccupancyEntry[]): Placed[] {
   return [...cancelled, ...placed.values()];
 }
 
-export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closures = [], fieldFilter, large }: Props) {
+export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId, closures = [], fieldFilter, large }: Props) {
   const used = new Set(entries.map((e) => e.fieldId));
   const shown = fields.filter(
     (f) =>
@@ -104,7 +107,10 @@ export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closu
     col += gridCols(f.division);
   }
   const totalCols = col - 2;
-  const HEADER_ROWS = 2;
+  const holiday = date ? publicHoliday(date) : null;
+  const ferien = date ? schoolHoliday(date) : null;
+  const banner = [holiday ? `Feiertag: ${holiday}` : null, ferien ? `Schulferien Hessen: ${ferien.name}` : null].filter(Boolean);
+  const HEADER_ROWS = banner.length ? 3 : 2;
 
   const rowOf = (t: string) => HEADER_ROWS + 1 + Math.round((toMinutes(t) - startMin) / SLOT_MIN);
 
@@ -115,9 +121,18 @@ export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closu
         style={{
           minWidth: `${3.5 + totalCols * (large ? 4.5 : 3.25)}rem`,
           gridTemplateColumns: `3.5rem repeat(${totalCols}, minmax(0, 1fr))`,
-          gridTemplateRows: `auto auto repeat(${rows}, ${rowPx}px)`,
+          gridTemplateRows: `auto auto ${banner.length ? "auto " : ""}repeat(${rows}, ${rowPx}px)`,
         }}
       >
+        {/* Ferien / Feiertag */}
+        {banner.length > 0 && (
+          <div
+            style={{ gridColumn: `1 / span ${totalCols + 1}`, gridRow: 3 }}
+            className={`border-b px-2 py-1 text-center text-[11px] font-semibold ${holiday ? "border-red-200 bg-red-50 text-red-800" : "border-amber-200 bg-amber-50 text-amber-900"}`}
+          >
+            {banner.join(" · ")}
+          </div>
+        )}
         {/* Kopfzeilen */}
         <div className="sticky left-0 z-30 row-span-2 border-r border-b border-slate-200 bg-white" style={{ gridColumn: 1, gridRow: "1 / 3" }} />
         {shown.map((f) => {
@@ -159,6 +174,30 @@ export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closu
             <div key={`l-${r}`} style={{ gridColumn: `2 / span ${totalCols}`, gridRow: HEADER_ROWS + 1 + r }} className="pointer-events-none border-t border-slate-100" />
           ) : null,
         )}
+        {/* Schließzeiten der Sportstätte */}
+        {date &&
+          shown.flatMap((f) => {
+            const oh = openingHours(venueById.get(f.venueId)?.name ?? "", date);
+            if (!oh) return [];
+            const open = Math.max(toMinutes(oh.open), startMin);
+            const close = Math.min(toMinutes(oh.close), endMin);
+            const spans: [number, number][] = [];
+            if (open > startMin) spans.push([startMin, Math.min(open, endMin)]);
+            if (close < endMin) spans.push([Math.max(close, startMin), endMin]);
+            return spans.map(([a, b]) => (
+              <div
+                key={`cl-${f.id}-${a}`}
+                style={{
+                  gridColumn: `${colStart.get(f.id)} / span ${gridCols(f.division)}`,
+                  gridRow: `${rowOf(fromMinutes(a))} / ${rowOf(fromMinutes(b))}`,
+                }}
+                className="pointer-events-none z-0 flex items-start justify-center overflow-hidden bg-slate-300/60 px-1 pt-0.5 text-center text-[10px] leading-tight font-medium text-slate-600"
+                title={`${oh.label} (geöffnet ${oh.open}–${oh.close})`}
+              >
+                {oh.label}
+              </div>
+            ));
+          })}
         {shown.map((f) => (
           <div key={`v-${f.id}`} style={{ gridColumn: colStart.get(f.id), gridRow: `${HEADER_ROWS + 1} / span ${rows}` }} className="pointer-events-none border-l border-slate-200" />
         ))}

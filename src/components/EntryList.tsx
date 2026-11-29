@@ -1,3 +1,4 @@
+import { publicHoliday, schoolHoliday } from "@/lib/calendar";
 import type { Club, Field } from "@/db/schema";
 import { maskLabel } from "@/lib/fieldParts";
 import type { OccupancyEntry } from "@/lib/occupancy";
@@ -28,6 +29,8 @@ export function EntryList({
           {showDate && (
             <div className="border-b border-slate-100 bg-slate-50 px-3 py-1.5 text-sm font-semibold">
               {formatDate(date, { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" })}
+              {publicHoliday(date) && <span className="ml-2 rounded bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-800">{publicHoliday(date)}</span>}
+              {schoolHoliday(date) && <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-900">{schoolHoliday(date)!.name}</span>}
             </div>
           )}
           <ul className="divide-y divide-slate-100">

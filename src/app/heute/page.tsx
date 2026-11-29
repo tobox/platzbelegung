@@ -20,7 +20,7 @@ export default async function TodayPage() {
         <span className="text-sm text-slate-500">Stand {nowTime()} Uhr · aktualisiert sich alle 5 Minuten</span>
       </div>
       <Legend clubs={clubs} hrefFor={() => "/heute"} />
-      <DayGrid entries={entries} fields={fields} venues={venues} clubs={clubs} closures={closures} large />
+      <DayGrid date={date} entries={entries} fields={fields} venues={venues} clubs={clubs} closures={closures} large />
     </div>
   );
 }
