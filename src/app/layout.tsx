@@ -36,8 +36,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div className="ml-auto flex items-center gap-2 text-sm">
               {user ? (
                 <>
-                  <Link href="/konto" className="rounded px-2 py-1 text-neutral-700 hover:bg-neutral-100">
-                    {user.name}
+                  <Link
+                    href="/konto"
+                    title="Mein Konto: Benachrichtigungen, Telefonnummer, Passwort"
+                    className="flex items-center gap-2 rounded-full border border-neutral-300 py-0.5 pr-3 pl-0.5 text-neutral-800 hover:border-brand-700 hover:bg-neutral-50"
+                  >
+                    <span className="flex size-7 items-center justify-center rounded-full bg-brand-700 text-xs font-bold text-white" aria-hidden>
+                      {user.name.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase()}
+                    </span>
+                    <span className="leading-tight">
+                      <span className="block max-w-24 truncate font-medium sm:max-w-40">{user.name}</span>
+                      <span className="block text-[10px] text-neutral-500">Mein Konto ⚙</span>
+                    </span>
                   </Link>
                   <form action={logoutAction}>
                     <button className="rounded border border-neutral-300 px-2 py-1 text-neutral-700 hover:bg-neutral-100">Abmelden</button>
