@@ -28,7 +28,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Image src="/logo-tsv-auerbach.png" alt="TSV Rot-Weiß Auerbach 1881" width={44} height={50} priority unoptimized className="h-12 w-auto" />
               <span className="leading-tight">
                 <span className="block text-lg font-bold tracking-tight text-brand-700 uppercase">Platzbelegung</span>
-                <span className="block text-xs text-neutral-500">Weiherhaus · Berliner Ring</span>
               </span>
             </Link>
             <div className="ml-auto flex items-center gap-2 text-sm">
