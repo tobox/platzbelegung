@@ -30,12 +30,8 @@ export const VENUES: { name: string; address: string | null; fields: FieldSeed[]
       { key: "TSV_KR", name: "Kunstrasen TSV (KR2)", surface: "Kunstrasen", division: 4, venues: ["Kunstrasenplatz, KR2 Bensheim (Weiherhaus), Saarstr. 56, 64625 Bensheim"] },
       { key: "TSV_KSF", name: "Kleinspielfeld TSV (F5KR)", surface: "Kunstrasen", division: 1, venues: ["Kunstrasenplatz, F5KR Bensheim (Weiherhaus), Saarstr. 56, 64625 Bensheim"] },
       { key: "FC07_KSF", name: "Kleinspielfeld FC07", surface: "Kunstrasen", division: 1, venues: [] },
+      { key: "UEBUNGSWIESE", name: "Übungswiese", surface: "Rasen", division: 4, venues: [] },
     ],
-  },
-  {
-    name: "Übungswiese",
-    address: null,
-    fields: [{ key: "UEBUNGSWIESE", name: "Übungswiese", surface: "Rasen", division: 4, venues: [] }],
   },
   {
     name: "Berliner Ring",

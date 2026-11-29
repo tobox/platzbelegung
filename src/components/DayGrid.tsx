@@ -4,6 +4,9 @@ import { columnsFor, maskColumns, maskLabel } from "@/lib/fieldParts";
 
 /** Rasterspalten je Platz: ungeteilte Plätze bekommen zwei Spalten Breite, damit Namen lesbar bleiben. */
 const gridCols = (division: number) => Math.max(2, columnsFor(division));
+
+/** Plätze, die nur angezeigt werden, wenn an dem Tag etwas für sie eingetragen ist. */
+const SHOW_ONLY_WHEN_USED = new Set(["Stadion", "Übungswiese"]);
 import { isExpectedOverlap, type OccupancyEntry } from "@/lib/occupancy";
 import { fromMinutes, toMinutes } from "@/lib/time";
 
@@ -71,7 +74,13 @@ function placeEntries(entries: OccupancyEntry[]): Placed[] {
 }
 
 export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closures = [], fieldFilter, large }: Props) {
-  const shown = fields.filter((f) => f.active && (!fieldFilter?.length || fieldFilter.includes(f.id)));
+  const used = new Set(entries.map((e) => e.fieldId));
+  const shown = fields.filter(
+    (f) =>
+      f.active &&
+      (!fieldFilter?.length || fieldFilter.includes(f.id)) &&
+      (!SHOW_ONLY_WHEN_USED.has(f.name) || used.has(f.id)),
+  );
   const clubById = new Map(clubs.map((c) => [c.id, c]));
   const venueById = new Map(venues.map((v) => [v.id, v]));
 
