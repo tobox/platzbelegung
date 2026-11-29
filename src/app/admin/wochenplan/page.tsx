@@ -67,6 +67,7 @@ export default async function WeeklyPlanPage({ searchParams }: { searchParams: S
           <>
             <a className="btn-secondary btn-sm" href={`/admin/wochenplan/export?saison=${seasonId}&vereine=TSV,JFV`}>⬇ Excel (RWI-Liste TSV + JFV)</a>
             <a className="btn-secondary btn-sm" href={`/admin/wochenplan/export?saison=${seasonId}&vereine=${clubs.map((c) => c.shortName).join(",")}`}>⬇ Excel (alle Vereine)</a>
+            <a className="btn-secondary btn-sm" href="/admin/wochenplan/trainer-export">⬇ Trainerliste (Excel)</a>
           </>
         }
       />
