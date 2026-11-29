@@ -41,6 +41,8 @@ export const users = sqliteTable(
     pushOwnTeam: integer("push_own_team", { mode: "boolean" }).notNull().default(true),
     /** Push: jeder frei gewordene Platz */
     pushFreeSlots: integer("push_free_slots", { mode: "boolean" }).notNull().default(false),
+    /** Berechtigung „Reservierungen“: darf Anfragen für Bus/Räume zusagen oder ablehnen */
+    canApproveReservations: integer("can_approve_reservations", { mode: "boolean" }).notNull().default(false),
     ...timestamps,
   },
   (t) => [uniqueIndex("users_email_idx").on(t.email)],
@@ -277,3 +279,36 @@ export type Season = typeof seasons.$inferSelect;
 export type TrainingSlot = typeof trainingSlots.$inferSelect;
 export type Booking = typeof bookings.$inferSelect;
 export type Match = typeof matches.$inferSelect;
+
+/** Reservierbare Ressourcen außerhalb der Plätze (Fußballbus, Räume …) */
+export const resources = sqliteTable("resources", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  name: text("name").notNull(),
+  color: text("color").notNull().default("#64748b"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+export const reservations = sqliteTable(
+  "reservations",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    resourceId: integer("resource_id")
+      .notNull()
+      .references(() => resources.id, { onDelete: "cascade" }),
+    requestedBy: integer("requested_by").references(() => users.id, { onDelete: "set null" }),
+    teamId: integer("team_id").references(() => teams.id, { onDelete: "set null" }),
+    purpose: text("purpose").notNull(),
+    /** lokale Zeit „YYYY-MM-DDTHH:MM“ */
+    start: text("start").notNull(),
+    end: text("end").notNull(),
+    status: text("status", { enum: ["angefragt", "bestaetigt", "abgelehnt", "storniert"] }).notNull().default("angefragt"),
+    decidedBy: integer("decided_by").references(() => users.id, { onDelete: "set null" }),
+    decidedAt: text("decided_at"),
+    decisionNote: text("decision_note"),
+    ...timestamps,
+  },
+  (t) => [index("reservations_start_idx").on(t.start)],
+);
+
+export type Resource = typeof resources.$inferSelect;
+export type Reservation = typeof reservations.$inferSelect;

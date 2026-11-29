@@ -64,7 +64,7 @@ export async function updateUserAction(f: FormData) {
   const email = str(f, "email").toLowerCase();
   if (db.select().from(users).where(and(eq(users.email, email), ne(users.id, id))).get()) back(r, "fehler", "E-Mail bereits vergeben.");
   db.update(users)
-    .set({ name: str(f, "name"), email, phone: optStr(f, "phone"), role, clubId: num(f, "clubId") || null })
+    .set({ name: str(f, "name"), email, phone: optStr(f, "phone"), role, clubId: num(f, "clubId") || null, canApproveReservations: f.get("canApproveReservations") === "on" })
     .where(eq(users.id, id))
     .run();
   const teamIds = f.getAll("teamIds").map(Number).filter(Boolean);

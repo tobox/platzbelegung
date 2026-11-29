@@ -1,0 +1,50 @@
+import { and, eq, inArray, lt, gt } from "drizzle-orm";
+import type { DB } from "@/db";
+import { reservations, users, type Reservation } from "@/db/schema";
+
+export const ACTIVE_STATUSES = ["angefragt", "bestaetigt"] as const;
+
+export const STATUS_LABEL: Record<Reservation["status"], string> = {
+  angefragt: "angefragt",
+  bestaetigt: "bestätigt",
+  abgelehnt: "abgelehnt",
+  storniert: "storniert",
+};
+
+export const isValidDateTime = (s: string) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s);
+
+export function canApprove(user: { role: string; canApproveReservations?: boolean } | null | undefined) {
+  return !!user && (user.role === "ADMIN" || !!user.canApproveReservations);
+}
+
+/** Aktive (angefragte oder bestätigte) Reservierungen derselben Ressource, die sich zeitlich überschneiden. */
+export function overlappingWith(db: DB, r: { resourceId: number; start: string; end: string; id?: number }): Reservation[] {
+  return db
+    .select()
+    .from(reservations)
+    .where(
+      and(
+        eq(reservations.resourceId, r.resourceId),
+        inArray(reservations.status, [...ACTIVE_STATUSES]),
+        lt(reservations.start, r.end),
+        gt(reservations.end, r.start),
+      ),
+    )
+    .all()
+    .filter((x) => x.id !== r.id);
+}
+
+/** Empfänger für neue Anfragen: alle mit Berechtigung „Reservierungen“; gibt es niemanden, die Admins. */
+export function approverIdsWith(db: DB, exceptUserId: number): number[] {
+  const all = db.select({ id: users.id, role: users.role, can: users.canApproveReservations }).from(users).all();
+  const approvers = all.filter((u) => u.can);
+  return (approvers.length ? approvers : all.filter((u) => u.role === "ADMIN")).map((u) => u.id).filter((id) => id !== exceptUserId);
+}
+
+export function formatRange(start: string, end: string): string {
+  const d = (s: string) =>
+    new Date(`${s.slice(0, 10)}T12:00:00Z`).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "UTC" });
+  const [sd, st] = start.split("T");
+  const [ed, et] = end.split("T");
+  return sd === ed ? `${d(start)} ${st}–${et}` : `${d(start)} ${st} – ${d(end)} ${et}`;
+}

@@ -97,3 +97,6 @@ a {
 @keyframes flash-row-error { from { background-color: rgb(254 202 202); } to { background-color: transparent; } }
 .flash-row-ok { animation: flash-row-ok 2.5s ease-out; }
 .flash-row-error { animation: flash-row-error 2.5s ease-out; }
+
+/* angefragte Reservierungen schraffiert */
+.res-pending { background-image: repeating-linear-gradient(135deg, rgb(241 245 249) 0 6px, white 6px 12px); }
