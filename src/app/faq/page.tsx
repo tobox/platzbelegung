@@ -102,6 +102,32 @@ export default function FaqPage() {
       <h2 id="neue-spieler" className="scroll-mt-4 border-b-2 border-brand-700 pb-1 text-lg font-bold">Neue Spieler im Verein</h2>
 
       <section className="card p-5">
+        <h3 className="mb-3 font-semibold">Schritt 1 – für alle Fälle: Vereinseintritt</h3>
+        <ul className="space-y-3 text-sm leading-relaxed">
+          <li>
+            Der Eintritt ist nur noch online möglich: <Ext href={LINKS.eintritt}>Eintritt TSV Auerbach</Ext>. Nur im Notfall – etwa wenn
+            die Geschäftsstelle wegen eines Antrags „Neue Wege“ darum bittet – das <Ext href={LINKS.eintrittPdf}>Eintrittsformular (PDF)</Ext> verwenden.
+          </li>
+          <li>
+            <strong>Abteilung Fußball</strong> ankreuzen und möglichst alle weiteren Kästchen der Einwilligungserklärung – das macht den
+            Papierkram wesentlich einfacher.
+          </li>
+          <li>
+            Auch bei einer Familienmitgliedschaft der Eltern muss <strong>jedes Kind einzeln</strong> Mitglied werden. Wer schon Mitglied ist,
+            braucht kein neues Eintrittsformular.
+          </li>
+          <li>
+            Der Spieler sollte (nicht muss) Mitglied der Abteilung mit dem höchsten Beitrag sein: <Ext href={LINKS.abteilung}>Formular Abteilungswechsel</Ext>
+          </li>
+          <li className="rounded-md bg-slate-50 p-3">
+            <strong>Finanzschwache Familien</strong> können den Mitgliedsbeitrag über „Neue Wege“ beantragen. Diesen Antrag stellen die
+            Familien selbst bei der Geschäftsstelle des TSV Auerbach (Saarstr. 56). Der normale Mitgliedsantrag wird trotzdem ausgefüllt,
+            nur der SEPA-Teil bleibt frei.
+          </li>
+        </ul>
+      </section>
+
+      <section className="card p-5">
         <h3 className="mb-3 font-semibold">Welcher Fall liegt vor?</h3>
         <p className="mb-3 text-sm text-slate-600">
           Entscheidend sind zwei Fragen: Hatte der Spieler schon eine Spielberechtigung im DFBnet (Wechsel) oder ist es die erste
@@ -138,6 +164,9 @@ export default function FaqPage() {
         <p className="mt-3 text-sm text-slate-600">Bei der JFV (D- bis A-Jugend) ist der Stammverein immer der TSV Auerbach.</p>
       </section>
 
+      <h3 className="pt-2 font-semibold">Schritt 2 – Unterlagen je nach Fall</h3>
+      {CASES.map((c) => <CaseCard key={c.id} c={c} />)}
+
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <div className="mb-1 font-semibold">⚡ Soll es schnell gehen?</div>
@@ -148,35 +177,6 @@ export default function FaqPage() {
           Alles beim Trainer oder Jugendleiter abgeben – <strong>nichts</strong> bei der Geschäftsstelle einwerfen.
         </div>
       </div>
-
-      <section className="card p-5">
-        <h3 className="mb-3 font-semibold">Schritt 1 – für alle Fälle: Vereinseintritt</h3>
-        <ul className="space-y-3 text-sm leading-relaxed">
-          <li>
-            Der Eintritt ist nur noch online möglich: <Ext href={LINKS.eintritt}>Eintritt TSV Auerbach</Ext>. Nur im Notfall – etwa wenn
-            die Geschäftsstelle wegen eines Antrags „Neue Wege“ darum bittet – das <Ext href={LINKS.eintrittPdf}>Eintrittsformular (PDF)</Ext> verwenden.
-          </li>
-          <li>
-            <strong>Abteilung Fußball</strong> ankreuzen und möglichst alle weiteren Kästchen der Einwilligungserklärung – das macht den
-            Papierkram wesentlich einfacher.
-          </li>
-          <li>
-            Auch bei einer Familienmitgliedschaft der Eltern muss <strong>jedes Kind einzeln</strong> Mitglied werden. Wer schon Mitglied ist,
-            braucht kein neues Eintrittsformular.
-          </li>
-          <li>
-            Der Spieler sollte (nicht muss) Mitglied der Abteilung mit dem höchsten Beitrag sein: <Ext href={LINKS.abteilung}>Formular Abteilungswechsel</Ext>
-          </li>
-          <li className="rounded-md bg-slate-50 p-3">
-            <strong>Finanzschwache Familien</strong> können den Mitgliedsbeitrag über „Neue Wege“ beantragen. Diesen Antrag stellen die
-            Familien selbst bei der Geschäftsstelle des TSV Auerbach (Saarstr. 56). Der normale Mitgliedsantrag wird trotzdem ausgefüllt,
-            nur der SEPA-Teil bleibt frei.
-          </li>
-        </ul>
-      </section>
-
-      <h3 className="pt-2 font-semibold">Schritt 2 – Unterlagen je nach Fall</h3>
-      {CASES.map((c) => <CaseCard key={c.id} c={c} />)}
 
       <section className="card p-5">
         <h3 className="mb-2 font-semibold">Weitere Infos zum Passwesen</h3>
