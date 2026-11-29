@@ -5,7 +5,7 @@ import { matches } from "@/db/schema";
 import { getMasterData } from "@/lib/data";
 import { ageGroupLabel } from "@/lib/ageGroup";
 import { maskLabel } from "@/lib/fieldParts";
-import { matchEndTime } from "@/lib/occupancy";
+import { matchEndTime, matchStartTime } from "@/lib/occupancy";
 import { readParams, type SP } from "@/lib/searchParams";
 import { addDays, formatDate, today } from "@/lib/time";
 
@@ -73,8 +73,9 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
                 const off = m.status === "abgesetzt";
                 return (
                   <li key={m.id} className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm ${off ? "text-slate-400" : ""}`}>
-                    <span className="w-24 shrink-0 font-mono text-xs tabular-nums">
-                      {m.kickoffTime}–{matchEndTime(m.kickoffTime, m.durationMin)}
+                    <span className="w-28 shrink-0 text-xs tabular-nums" title="Anstoß · Platzbelegung">
+                      <span className="font-mono text-sm font-semibold">{m.kickoffTime}</span>
+                      <span className="block font-mono text-[10px] text-slate-400">Platz {matchStartTime(m.kickoffTime)}–{matchEndTime(m.kickoffTime, m.durationMin)}</span>
                     </span>
                     <span className="size-2.5 shrink-0 rounded-full" style={{ background: club?.color ?? "#94a3b8" }} />
                     <span className={`min-w-60 flex-1 font-medium ${off ? "line-through" : ""}`}>
@@ -95,6 +96,11 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
                     <span className="text-xs text-slate-500">
                       {field ? `${field.name} · ${maskLabel(m.quarterMask)}` : m.venueText ?? "Spielort offen"}
                     </span>
+                    {m.url && (
+                      <a href={m.url} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-[#cc0001] hover:underline">
+                        fussball.de ↗
+                      </a>
+                    )}
                     {off && <span className="rounded bg-red-100 px-1.5 py-0.5 text-xs text-red-700">abgesetzt</span>}
                     {m.manualOverride && <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-600">manuell angepasst</span>}
                   </li>

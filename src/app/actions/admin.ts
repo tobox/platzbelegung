@@ -133,7 +133,7 @@ export async function saveTeamAction(f: FormData) {
     name: str(f, "name"),
     ageGroup: optStr(f, "ageGroup"),
     fussballDeTeamId: optStr(f, "fussballDeTeamId"),
-    matchDurationMin: Math.min(Math.max(num(f, "matchDurationMin") || 120, 30), 600),
+    matchDurationMin: num(f, "matchDurationMin") ? Math.min(Math.max(num(f, "matchDurationMin"), 30), 600) : 0,
     sortOrder: num(f, "sortOrder") || 0,
   };
   if (!values.name || !values.clubId) back(r, "fehler", "Name und Verein sind Pflicht.");

@@ -41,7 +41,7 @@ function TeamForm({ team, clubId, clubs, fdTeams, returnTo }: { team?: Team; clu
           {fdTeams.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
         </select>
       </div>
-      <div><label className="label">Spieldauer (Min.)</label><input className="input" name="matchDurationMin" type="number" min={30} max={600} defaultValue={team?.matchDurationMin ?? 120} /></div>
+      <div><label className="label">Belegung je Spiel (Min.)</label><input className="input" name="matchDurationMin" type="number" min={30} max={600} placeholder="automatisch" title="Inkl. 30 Min. vor Anpfiff. Leer = automatisch nach Altersklasse." defaultValue={team?.matchDurationMin || ""} /></div>
       <div className="flex gap-2 sm:col-span-6">
         <button className="btn">{team ? "Speichern" : "Team anlegen"}</button>
         {team && <a href={returnTo} className="btn-secondary">Abbrechen</a>}

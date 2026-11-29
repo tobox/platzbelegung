@@ -16,14 +16,6 @@ export default function PrivacyPage() {
           <br />
           Telefon: {OPERATOR.phone} · E-Mail: <a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>
         </p>
-        <p>
-          Datenschutzbeauftragter des Vereins: erreichbar unter der oben genannten Anschrift oder per E-Mail an{" "}
-          <a href={`mailto:${OPERATOR.privacyEmail}`}>{OPERATOR.privacyEmail}</a>.
-        </p>
-        <p>
-          Für die übrigen Angebote des Vereins gilt die Datenschutzerklärung unter{" "}
-          <a href={`${OPERATOR.website}/datenschutz/`} target="_blank" rel="noopener noreferrer">{OPERATOR.website.replace("https://", "")}/datenschutz</a>.
-        </p>
 
         <h2>2. Zweck dieser Anwendung</h2>
         <p>
@@ -85,7 +77,7 @@ export default function PrivacyPage() {
 
         <h2>7. Speicherort und Empfänger</h2>
         <p>
-          Die Daten werden in einer Datenbank auf einem vom Verein betriebenen Server gespeichert und nicht an Dritte
+          Die Daten werden in einer Datenbank auf einem vom Betreiber betriebenen Server gespeichert und nicht an Dritte
           weitergegeben. Zugriff haben nur die Administratoren der Platzverwaltung. Eine Übermittlung in Drittländer
           findet nicht statt.
         </p>
@@ -98,7 +90,7 @@ export default function PrivacyPage() {
         </p>
 
         <h2>9. Ihre Rechte</h2>
-        <p>Sie haben gegenüber dem Verein folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
+        <p>Sie haben gegenüber dem Betreiber folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
         <ul>
           <li>Auskunft (Art. 15 DSGVO)</li>
           <li>Berichtigung (Art. 16 DSGVO)</li>
@@ -108,7 +100,7 @@ export default function PrivacyPage() {
           <li>Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO)</li>
         </ul>
         <p>
-          Wenden Sie sich dazu an <a href={`mailto:${OPERATOR.privacyEmail}`}>{OPERATOR.privacyEmail}</a>.
+          Wenden Sie sich dazu an <a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>.
         </p>
         <p>
           Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist:

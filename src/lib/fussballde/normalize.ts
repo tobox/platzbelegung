@@ -13,13 +13,28 @@ export function normalizeVenue(text: string): string {
     .toLowerCase();
 }
 
-/** Standard-Spieldauer (inkl. Auf-/Abbau) in Minuten nach Altersklasse. */
-export function defaultDuration(ageGroup: string | null, matchNumber: string): number {
-  if (matchNumber.startsWith("TU")) return 240;
+/** Minuten, die ein Spiel den Platz vor dem Anpfiff belegt (Aufwärmen, Aufbau). */
+export const PRE_KICKOFF_MIN = 30;
+
+/** Spielzeit (beide Halbzeiten) im Jugendbereich. */
+const YOUTH_PLAY: Record<string, number> = { e: 50, d: 60, c: 70, b: 80, a: 90 };
+
+/**
+ * Gesamte Platzbelegung eines Spiels in Minuten, ab 30 Minuten vor dem Anpfiff:
+ * - Spielfeste (Kinderfußball G/F/E): 30 + 90
+ * - Jugend: 30 + Spielzeit + 10 Halbzeit + 10 Nachspielzeit (E 50, D 60, C 70, B 80, A 90)
+ * - Senioren/Frauen: 30 + 90 + 15 Halbzeit + 10 Nachspielzeit
+ * - Turniere: 30 + 240
+ * - Pokalspiele: zusätzlich 15 Minuten Puffer
+ */
+export function defaultDuration(ageGroup: string | null, matchNumber: string, competition: string | null = null): number {
+  const comp = (competition ?? "").toLowerCase();
   const a = (ageGroup ?? "").toLowerCase();
-  if (/^(g|f)-/.test(a)) return 90;
-  if (/^e-/.test(a)) return 90;
-  if (/^d-/.test(a)) return 105;
-  if (/^c-/.test(a)) return 120;
-  return 135; // B-/A-Junioren, Herren, Frauen, Alte Herren
+  const kind = matchNumber.slice(0, 2);
+  if (kind === "TU" || kind === "HM") return PRE_KICKOFF_MIN + 240;
+  if (comp.includes("kinderfußball") || comp.includes("spielfest") || /^[gf]-/.test(a)) return PRE_KICKOFF_MIN + 90;
+  const cup = kind === "PO" || comp.includes("pokal") ? 15 : 0;
+  const youth = a.match(/^([a-e])-/)?.[1];
+  const game = youth ? YOUTH_PLAY[youth] + 10 + 10 : 90 + 15 + 10;
+  return PRE_KICKOFF_MIN + game + cup;
 }

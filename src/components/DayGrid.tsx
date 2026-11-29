@@ -175,7 +175,8 @@ export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closu
             };
             const tooltip = [
               e.ageLabel ? `${e.ageLabel}: ${e.title}` : e.title,
-              `${e.startTime}–${e.endTime} · ${f.name} · ${maskLabel(e.quarterMask)}`,
+              isMatch && e.kickoffTime ? `Anstoß ${e.kickoffTime} · Platz belegt ${e.startTime}–${e.endTime}` : null,
+      `${isMatch ? "" : `${e.startTime}–${e.endTime} · `}${f.name} · ${maskLabel(e.quarterMask)}`,
               e.subtitle,
               club?.name,
               e.cancelled ? `ABGESAGT${e.cancelReason ? `: ${e.cancelReason}` : ""} – Platz frei` : null,
@@ -195,8 +196,9 @@ export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closu
               if (e.reserved) cls += " border border-dashed";
             }
             if (conflict) cls += " ring-2 ring-red-500 ring-inset";
+            const Tag = isMatch && e.url ? "a" : "div";
             return (
-              <div key={e.key} style={style} className={cls} title={tooltip}>
+              <Tag key={e.key} style={style} className={`${cls} ${Tag === "a" ? "block hover:brightness-110" : ""}`} title={tooltip} {...(Tag === "a" ? { href: e.url!, target: "_blank", rel: "noopener noreferrer" } : {})}>
                 {isMatch && e.ageLabel && (
                   <div className="truncate text-[11px] font-bold">⚽ {e.ageLabel}</div>
                 )}
@@ -205,10 +207,12 @@ export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closu
                   {e.title}
                 </div>
                 <div className={`truncate text-[10px] ${isMatch ? "text-white/85" : "text-slate-500"}`}>
-                  {e.cancelled ? (e.takenOver ? "abgesagt · neu vergeben" : "abgesagt · frei") : `${e.startTime}–${e.endTime}`}
+                  {e.cancelled
+                    ? e.takenOver ? "abgesagt · neu vergeben" : "abgesagt · frei"
+                    : isMatch && e.kickoffTime ? `Anstoß ${e.kickoffTime}` : `${e.startTime}–${e.endTime}`}
                   {!e.cancelled && e.reserved && " · Heimspiele"}
                 </div>
-              </div>
+              </Tag>
             );
           });
         })}

@@ -58,7 +58,8 @@ export const teams = sqliteTable("teams", {
   name: text("name").notNull(),
   ageGroup: text("age_group"),
   fussballDeTeamId: text("fussball_de_team_id"),
-  matchDurationMin: integer("match_duration_min").notNull().default(120),
+  /** eigene Belegungsdauer für Spiele (inkl. 30 Min. vor Anpfiff); 0 = automatisch nach Altersklasse */
+  matchDurationMin: integer("match_duration_min").notNull().default(0).$defaultFn(() => 0),
   sortOrder: integer("sort_order").notNull().default(0),
 });
 
@@ -211,6 +212,8 @@ export const matches = sqliteTable(
     quarterMask: integer("quarter_mask").notNull().default(15),
     manualOverride: integer("manual_override", { mode: "boolean" }).notNull().default(false),
     /** Ergebnis laut fussball.de */
+    /** Link zum Spiel auf fussball.de */
+    url: text("url"),
     homeScore: integer("home_score"),
     awayScore: integer("away_score"),
     lastSeenAt: text("last_seen_at"),

@@ -10,37 +10,24 @@ export default function ImpressumPage() {
       <div className="card prose-legal p-6">
         <h2 className="!mt-0">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</h2>
         <p>
-          {OPERATOR.longName}
-          <br />
-          {OPERATOR.locationNote}
+          {OPERATOR.name}
           <br />
           {OPERATOR.street}
           <br />
           {OPERATOR.place}
         </p>
 
-        <h3>Vertreten durch</h3>
-        <p>
-          {OPERATOR.board.join(", ")}
-          <br />
-          {OPERATOR.boardNote}
-        </p>
-
         <h3>Kontakt</h3>
         <p>
           Telefon: {OPERATOR.phone}
-          <br />
-          Telefax: {OPERATOR.fax}
+
           <br />
           E-Mail: <a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>
         </p>
 
-        <h3>Registereintrag</h3>
-        <p>{OPERATOR.register}</p>
-
         <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
         <p>
-          Das Präsidium der {OPERATOR.name}, Anschrift wie oben.
+          {OPERATOR.name}, Anschrift wie oben.
         </p>
 
         <h2>Über dieses Angebot</h2>
@@ -70,7 +57,7 @@ export default function ImpressumPage() {
         <h2>Urheberrecht</h2>
         <p>
           Die durch den Betreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht.
-          Das Vereinslogo der {OPERATOR.name} ist urheberrechtlich geschützt.
+          Vereinslogos und -namen sind Eigentum der jeweiligen Vereine.
         </p>
 
         <h2>Verbraucherstreitbeilegung</h2>

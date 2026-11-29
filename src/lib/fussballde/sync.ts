@@ -95,7 +95,7 @@ export async function syncMatches(
         (m.homeTeamId && teamByFdId.get(m.homeTeamId)) ||
         (m.awayTeamId && teamByFdId.get(m.awayTeamId)) ||
         null;
-      const durationMin = team?.matchDurationMin ?? defaultDuration(m.ageGroup, m.matchNumber);
+      const durationMin = team?.matchDurationMin || defaultDuration(m.ageGroup, m.matchNumber, m.competition);
       const homeClubId = (m.homeClubId && clubByFdId.get(m.homeClubId)) || null;
       const awayClubId = (m.awayClubId && clubByFdId.get(m.awayClubId)) || null;
       const status = m.cancelled ? ("abgesetzt" as const) : ("geplant" as const);
@@ -113,6 +113,7 @@ export async function syncMatches(
         venueText: m.venueText,
         venueKey,
         status,
+        url: m.url,
         homeScore: m.homeScore,
         awayScore: m.awayScore,
         lastSeenAt: seenAt,

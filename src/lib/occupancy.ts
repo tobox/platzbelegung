@@ -1,4 +1,5 @@
 import { ageGroupLabel } from "./ageGroup";
+import { PRE_KICKOFF_MIN } from "./fussballde/normalize";
 import { conflicts } from "./conflicts";
 import { eachDay, fromMinutes, isoWeekday, toMinutes } from "./time";
 
@@ -26,6 +27,10 @@ export interface OccupancyEntry {
   matchStatus?: string;
   /** Altersklasse bei Spielen, z. B. "D-Jugend", "Senioren" */
   ageLabel?: string | null;
+  /** nur Spiele: Anpfiff (Belegung beginnt 30 Min. früher) */
+  kickoffTime?: string;
+  /** nur Spiele: Link zu fussball.de */
+  url?: string | null;
   /** Für Heimspiele reserviertes Zeitfenster (kein Training) */
   reserved?: boolean;
   /** Ein abgesagtes Training, dessen Zeitraum inzwischen (teilweise) neu gebucht wurde */
@@ -70,6 +75,7 @@ export interface OccupancyInput {
     status: string;
     homeTeamName: string;
     awayTeamName: string;
+    url?: string | null;
     homeScore?: number | null;
     awayScore?: number | null;
     competition: string | null;
@@ -91,8 +97,14 @@ export function isClosed(
   );
 }
 
+/** Beginn der Platzbelegung: 30 Minuten vor dem Anpfiff. */
+export function matchStartTime(kickoff: string): string {
+  return fromMinutes(Math.max(toMinutes(kickoff) - PRE_KICKOFF_MIN, 0));
+}
+
+/** Ende der Platzbelegung; `durationMin` zählt ab Beginn der Belegung (inkl. 30 Min. vor Anpfiff). */
 export function matchEndTime(kickoff: string, durationMin: number): string {
-  return fromMinutes(Math.min(toMinutes(kickoff) + durationMin, 23 * 60 + 59));
+  return fromMinutes(Math.min(toMinutes(kickoff) - PRE_KICKOFF_MIN + durationMin, 23 * 60 + 59));
 }
 
 /**
@@ -168,7 +180,9 @@ export function computeOccupancy(input: OccupancyInput, from: string, to: string
       kind: "match",
       cancelled: false,
       date: m.date,
-      startTime: m.kickoffTime,
+      startTime: matchStartTime(m.kickoffTime),
+      kickoffTime: m.kickoffTime,
+      url: m.url ?? null,
       endTime: matchEndTime(m.kickoffTime, m.durationMin),
       fieldId: m.fieldId,
       quarterMask: m.quarterMask,

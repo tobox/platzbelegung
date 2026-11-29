@@ -6,6 +6,8 @@ export interface ParsedMatch {
   matchNumber: string;
   /** fussball.de-interne Spiel-ID aus dem Link, falls vorhanden */
   matchId: string | null;
+  /** Link zum Spiel auf fussball.de */
+  url: string | null;
   date: string; // YYYY-MM-DD
   /** HH:MM oder null, wenn noch keine Anstoßzeit veröffentlicht ist */
   kickoffTime: string | null;
@@ -84,6 +86,7 @@ export function parseClubMatchplan(html: string): ParseResult {
       ) as Partial<ParsedMatch>;
       const parsed: ParsedMatch = {
         matchId: null,
+        url: null,
         kickoffTime: null,
         ageGroup: null,
         competition: null,
@@ -179,6 +182,7 @@ export function parseClubMatchplan(html: string): ParseResult {
 
       const score = tr.find("td.column-score");
       const link = score.find("a").attr("href") ?? tr.find("td.column-detail a").attr("href");
+      current.url = link && /^https:\/\/www\.fussball\.de\//.test(link.trim()) ? link.trim() : null;
       current.matchId = link?.match(/\/spiel\/([A-Z0-9]+)\s*$/)?.[1] ?? null;
 
       const left = score.find(".score-left");

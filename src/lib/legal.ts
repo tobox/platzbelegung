@@ -1,22 +1,13 @@
 /**
- * Angaben für Impressum und Datenschutz.
- * Quelle: https://tsv-auerbach.org/impressum/ und /datenschutz/ (abgerufen am 28.11.2026).
- * Bei Änderungen im Verein hier anpassen.
+ * Angaben für Impressum und Datenschutz (Betreiber dieser Webanwendung).
+ * Quelle: https://www.tobox.de/impressum/ (abgerufen am 29.11.2026).
  */
 export const OPERATOR = {
-  name: "TSV Rot-Weiß Auerbach 1881 e.V.",
-  longName: "Turn- und Sportvereinigung Rot-Weiß Auerbach 1881 e.V.",
-  street: "Saarstraße 56",
+  name: "Thomas Herrmann",
+  street: "Im Bangert 7a",
   place: "64625 Bensheim",
-  locationNote: "GGEW Sportzentrum der TSV Rot-Weiß Auerbach",
-  phone: "06251 935 550",
-  fax: "06251 935 551",
-  email: "geschaeftsstelle@tsv-auerbach.org",
-  register: "Vereinsregister Amtsgericht Darmstadt, VR 20247",
-  board: ["Dr. Joachim Vogt", "Rainer Hintze", "Michael Kärchner", "Rolf Schulz", "Kamil Ülker", "Irene Wimmer", "Wakil Wassiri"],
-  boardNote: "Präsidium gemäß § 26 BGB; jeweils zwei Präsidiumsmitglieder vertreten gemeinsam.",
-  website: "https://tsv-auerbach.org",
-  privacyEmail: "datenschutz@tsv-auerbach.org",
+  phone: "+49 6251 9368354",
+  email: "blog@tobox.de",
 };
 
 export const SUPERVISORY_AUTHORITY = {
@@ -28,4 +19,4 @@ export const SUPERVISORY_AUTHORITY = {
 };
 
 /** Stand der Datenschutzerklärung */
-export const PRIVACY_DATE = "28.11.2026";
+export const PRIVACY_DATE = "29.11.2026";

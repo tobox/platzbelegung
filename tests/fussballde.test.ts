@@ -135,3 +135,17 @@ describe("Import (Sync)", () => {
     expect(r.messages.join()).toContain("FSG: Fehler");
   });
 });
+
+import { defaultDuration as dur } from "../src/lib/fussballde/normalize";
+describe("Belegungsdauer von Spielen (inkl. 30 Min. vor Anpfiff)", () => {
+  it("rechnet nach Altersklasse, Spielfest und Pokal", () => {
+    expect(dur("F-Junioren", "ME 1", "Kinderfußball")).toBe(120);
+    expect(dur("E-Junioren", "ME 1", "Kinderfußball")).toBe(120);
+    expect(dur("E-Junioren", "FS 1", "Kreisfreundschaftsspiele")).toBe(30 + 50 + 20);
+    expect(dur("D-Junioren", "ME 1", "Gruppenliga")).toBe(110);
+    expect(dur("C-Juniorinnen", "ME 1", "A-Liga (Region)")).toBe(120);
+    expect(dur("B-Junioren", "ME 1", "Kreisliga A")).toBe(130);
+    expect(dur("A-Junioren", "PO 1", "Kreispokal")).toBe(30 + 90 + 20 + 15);
+    expect(dur("Herren", "ME 1", "Kreisoberliga")).toBe(145);
+  });
+});

@@ -77,7 +77,7 @@ describe("Belegung", () => {
     );
     const m = r.filter((e) => e.kind === "match");
     expect(m).toHaveLength(1);
-    expect(m[0]).toMatchObject({ endTime: "20:30", clubId: 1 });
+    expect(m[0]).toMatchObject({ startTime: "18:00", kickoffTime: "18:30", endTime: "20:00", clubId: 1 });
     // Training kollidiert mit dem Spiel
     expect(activeConflicts(r, r.find((e) => e.kind === "training")!, r.find((e) => e.kind === "training")!.key)).toHaveLength(1);
   });

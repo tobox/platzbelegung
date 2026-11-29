@@ -109,7 +109,7 @@ Weitere Befehle:
 
 ## Impressum, Datenschutz und Design
 
-- Die Angaben für Impressum und Datenschutz stehen zentral in `src/lib/legal.ts`. Übernommen sind sie von tsv-auerbach.org, Stand 28.11.2026.
+- Die Angaben für Impressum und Datenschutz stehen zentral in `src/lib/legal.ts` (Betreiber: Angaben von tobox.de/impressum, Stand 29.11.2026).
 - Das Farbschema nutzt das Vereinsrot `#cc0001` (siehe `src/app/globals.css`). Das Logo liegt unter `public/logo-tsv-auerbach.png`.
 - Die Vereinsfarben im Belegungsraster folgen der Legende des Trainingszeiten-PDFs und lassen sich unter *Verwaltung → Vereine* ändern.
 

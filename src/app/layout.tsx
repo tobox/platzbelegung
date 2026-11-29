@@ -68,7 +68,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <nav className="flex gap-4">
               <Link href="/impressum" className="hover:text-white hover:underline">Impressum</Link>
               <Link href="/datenschutz" className="hover:text-white hover:underline">Datenschutz</Link>
-              <a href={OPERATOR.website} className="hover:text-white hover:underline" target="_blank" rel="noopener noreferrer">tsv-auerbach.org</a>
             </nav>
           </div>
         </footer>

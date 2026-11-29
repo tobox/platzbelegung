@@ -38,6 +38,7 @@ export function EntryList({
                 <li key={e.key} className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm ${e.cancelled ? "text-slate-400" : ""}`}>
                   <span className="w-24 shrink-0 font-mono text-xs tabular-nums">
                     {e.startTime}–{e.endTime}
+                    {e.kickoffTime && <span className="block text-[10px] text-slate-500">Anstoß {e.kickoffTime}</span>}
                   </span>
                   <span className="size-2.5 shrink-0 rounded-full" style={{ background: club?.color ?? "#94a3b8" }} />
                   <span className={`min-w-40 flex-1 ${e.cancelled ? "line-through" : "font-medium"}`}>
@@ -49,6 +50,11 @@ export function EntryList({
                   <span className="text-xs text-slate-500">
                     {field?.name} · {maskLabel(e.quarterMask)}
                   </span>
+                  {e.url && (
+                    <a href={e.url} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-[#cc0001] hover:underline">
+                      fussball.de ↗
+                    </a>
+                  )}
                   {e.cancelled && (
                     <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800">
                       abgesagt{e.cancelReason ? `: ${e.cancelReason}` : ""}

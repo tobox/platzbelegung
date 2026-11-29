@@ -112,7 +112,7 @@ export default async function MatchAdminPage({ searchParams }: { searchParams: S
                       <input type="hidden" name="id" value={m.id} />
                       <div><label className="label">Datum</label><input className="input" type="date" name="date" defaultValue={m.date} /></div>
                       <div><label className="label">Anstoß</label><input className="input" type="time" name="kickoffTime" defaultValue={m.kickoffTime} /></div>
-                      <div className="w-24"><label className="label">Dauer (Min.)</label><input className="input" type="number" name="durationMin" defaultValue={m.durationMin} /></div>
+                      <div className="w-24"><label className="label" title="Gesamte Platzbelegung inkl. 30 Min. vor Anpfiff">Belegung (Min.)</label><input className="input" type="number" name="durationMin" defaultValue={m.durationMin} /></div>
                       <div>
                         <label className="label">Platz</label>
                         <select className="input w-52" name="fieldId" defaultValue={m.fieldId ?? ""}>
