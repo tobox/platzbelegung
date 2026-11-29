@@ -37,6 +37,10 @@ export const users = sqliteTable(
       .notNull()
       .default(true),
     lastLoginAt: text("last_login_at"),
+    /** Push: Absagen/Zurücknahmen und Übernahmen bei eigenen Teams */
+    pushOwnTeam: integer("push_own_team", { mode: "boolean" }).notNull().default(true),
+    /** Push: jeder frei gewordene Platz */
+    pushFreeSlots: integer("push_free_slots", { mode: "boolean" }).notNull().default(false),
     ...timestamps,
   },
   (t) => [uniqueIndex("users_email_idx").on(t.email)],
@@ -223,6 +227,23 @@ export const matches = sqliteTable(
     uniqueIndex("matches_number_idx").on(t.matchNumber),
     index("matches_date_idx").on(t.date),
   ],
+);
+
+/** Web-Push-Anmeldungen (eine pro Gerät/Browser) */
+export const pushSubscriptions = sqliteTable(
+  "push_subscriptions",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    endpoint: text("endpoint").notNull(),
+    p256dh: text("p256dh").notNull(),
+    auth: text("auth").notNull(),
+    userAgent: text("user_agent"),
+    createdAt: text("created_at").notNull().$defaultFn(() => new Date().toISOString()),
+  },
+  (t) => [uniqueIndex("push_endpoint_idx").on(t.endpoint)],
 );
 
 export const venueMappings = sqliteTable("venue_mappings", {

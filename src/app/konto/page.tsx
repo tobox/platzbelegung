@@ -1,7 +1,9 @@
 import { Card, Flash, PageHeader } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { readParams, type SP } from "@/lib/searchParams";
-import { changePasswordAction, updatePhoneAction } from "../actions/auth";
+import { PushToggle } from "@/components/PushToggle";
+import { pushEnabled, vapidPublicKey } from "@/lib/push";
+import { changePasswordAction, sendTestPushAction, updatePhoneAction, updatePushPrefsAction } from "../actions/auth";
 
 export const metadata = { title: "Konto" };
 
@@ -17,6 +19,31 @@ export default async function AccountPage({ searchParams }: { searchParams: SP }
           Bitte ändere dein Startpasswort.
         </div>
       )}
+      <div className="mb-4">
+        <Card title="Benachrichtigungen">
+          {pushEnabled() ? (
+            <div className="space-y-4">
+              <PushToggle publicKey={vapidPublicKey()} />
+              <form action={updatePushPrefsAction} className="space-y-2 text-sm">
+                <label className="flex items-start gap-2">
+                  <input type="checkbox" name="pushOwnTeam" defaultChecked={user.pushOwnTeam} className="mt-0.5" />
+                  <span>Meine Teams: Training abgesagt bzw. wieder angesetzt, freigegebener Platz übernommen</span>
+                </label>
+                <label className="flex items-start gap-2">
+                  <input type="checkbox" name="pushFreeSlots" defaultChecked={user.pushFreeSlots} className="mt-0.5" />
+                  <span>Jeder frei gewordene Platz (abgesagte Trainings anderer Teams)</span>
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  <button className="btn-secondary btn-sm">Auswahl speichern</button>
+                  <button className="btn-secondary btn-sm" formAction={sendTestPushAction}>Test senden</button>
+                </div>
+              </form>
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">Push-Benachrichtigungen sind auf diesem Server noch nicht eingerichtet.</p>
+          )}
+        </Card>
+      </div>
       <div className="mb-4">
         <Card title="Telefonnummer">
           <form action={updatePhoneAction} className="space-y-3">

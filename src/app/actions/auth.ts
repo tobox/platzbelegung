@@ -52,3 +52,19 @@ export async function updatePhoneAction(formData: FormData) {
   db.update(users).set({ phone }).where(eq(users.id, user.id)).run();
   back("/konto", "ok", "Telefonnummer gespeichert.");
 }
+
+export async function updatePushPrefsAction(formData: FormData) {
+  const user = await requireUser();
+  db.update(users)
+    .set({ pushOwnTeam: formData.get("pushOwnTeam") === "on", pushFreeSlots: formData.get("pushFreeSlots") === "on" })
+    .where(eq(users.id, user.id))
+    .run();
+  back("/konto", "ok", "Benachrichtigungen gespeichert.");
+}
+
+export async function sendTestPushAction() {
+  const user = await requireUser();
+  const { sendPush } = await import("@/lib/push");
+  const n = await sendPush([user.id], { title: "Platzbelegung", body: "Test: Benachrichtigungen funktionieren ✓", url: "/konto", tag: "test" });
+  back("/konto", n ? "ok" : "fehler", n ? `Test an ${n} Gerät(e) gesendet.` : "Kein Gerät für Benachrichtigungen angemeldet.");
+}

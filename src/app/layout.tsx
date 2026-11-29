@@ -4,12 +4,14 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { OPERATOR } from "@/lib/legal";
 import { logoutAction } from "./actions/auth";
+import { RegisterSW } from "@/components/RegisterSW";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Platzbelegung Bensheim", template: "%s · Platzbelegung" },
   description: "Platzbelegung für Training und Spiele – JFV, TSV Auerbach, FC 07, FC Italia, FSG Bensheim",
-  icons: { icon: "/logo-tsv-auerbach.png" },
+  icons: { icon: "/logo-tsv-auerbach.png", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Platzbelegung", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#cc0001" };
@@ -22,6 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     // suppressHydrationWarning: Browser-Erweiterungen setzen oft eigene Klassen auf <html>
     <html lang="de" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
+        <RegisterSW />
         <header className="border-t-4 border-brand-700 bg-white shadow-sm">
           <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2">
             <Link href="/" className="flex items-center gap-3">

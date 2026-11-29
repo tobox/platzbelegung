@@ -3,16 +3,21 @@
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
-import { bookings, fields, slotCancellations, trainingSlots } from "@/db/schema";
+import { bookings, fields, slotCancellations, teams, trainingSlots } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
 import { getClosuresBetween, getOccupancy } from "@/lib/data";
 import { isMaskAllowed, maskLabel } from "@/lib/fieldParts";
 import { back, safeReturnTo } from "@/lib/flash";
 import { activeConflicts, isClosed } from "@/lib/occupancy";
 import { canManageTeam } from "@/lib/permissions";
-import { isValidDate, isValidTime, toMinutes, today } from "@/lib/time";
+import { freeSlotRecipients, notify, teamRecipients } from "@/lib/push";
+import { formatDate, isValidDate, isValidTime, toMinutes, today } from "@/lib/time";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+
+const teamName = (id: number) => db.select({ name: teams.name }).from(teams).where(eq(teams.id, id)).get()?.name ?? "Team";
+const fieldName = (id: number) => db.select({ name: fields.name }).from(fields).where(eq(fields.id, id)).get()?.name ?? "Platz";
+const day = (d: string) => formatDate(d, { weekday: "short", day: "2-digit", month: "2-digit" });
 
 export async function cancelTrainingAction(formData: FormData) {
   const user = await requireUser();
@@ -33,6 +38,22 @@ export async function cancelTrainingAction(formData: FormData) {
     .onConflictDoNothing()
     .run();
   revalidatePath("/", "layout");
+
+  const team = teamName(slot.teamId);
+  const where = `${fieldName(slot.fieldId)} (${maskLabel(slot.quarterMask)})`;
+  const own = teamRecipients(slot.teamId, user.id);
+  notify(own, {
+    title: `${team}: Training abgesagt`,
+    body: `${day(date)} ${slot.startTime}–${slot.endTime}, ${where}${reason ? ` – ${reason}` : ""}`,
+    url: `/teams/${slot.teamId}`,
+    tag: `slot-${slotId}-${date}`,
+  });
+  notify(freeSlotRecipients([user.id, ...own]), {
+    title: "Platz frei geworden",
+    body: `${where} am ${day(date)} ${slot.startTime}–${slot.endTime} (bisher ${team})`,
+    url: "/trainer",
+    tag: `frei-${slotId}-${date}`,
+  });
   back(returnTo, "ok", "Training abgesagt – der Platz ist jetzt für andere Teams frei.");
 }
 
@@ -53,6 +74,12 @@ export async function undoCancelAction(formData: FormData) {
   }
   db.delete(slotCancellations).where(eq(slotCancellations.id, id)).run();
   revalidatePath("/", "layout");
+  notify(teamRecipients(slot.teamId, user.id), {
+    title: `${teamName(slot.teamId)}: Training findet doch statt`,
+    body: `${day(c.date)} ${slot.startTime}–${slot.endTime}, ${fieldName(slot.fieldId)} – Absage zurückgenommen`,
+    url: `/teams/${slot.teamId}`,
+    tag: `slot-${slot.id}-${c.date}`,
+  });
   back(returnTo, "ok", "Absage zurückgenommen – das Training findet statt.");
 }
 
@@ -90,6 +117,20 @@ export async function createBookingAction(formData: FormData) {
     .values({ date, startTime, endTime, fieldId, quarterMask, teamId, note, createdBy: user.id, sourceCancellationId })
     .run();
   revalidatePath("/", "layout");
+
+  // Freigegebener Platz übernommen → Trainer des absagenden Teams informieren
+  if (sourceCancellationId) {
+    const c = db.select().from(slotCancellations).where(eq(slotCancellations.id, sourceCancellationId)).get();
+    const src = c && db.select().from(trainingSlots).where(eq(trainingSlots.id, c.slotId)).get();
+    if (src && src.teamId !== teamId) {
+      notify(teamRecipients(src.teamId, user.id), {
+        title: `${teamName(src.teamId)}: Platz übernommen`,
+        body: `${teamName(teamId)} nutzt euren freigegebenen Platz ${field.name} am ${day(date)} ${startTime}–${endTime}.`,
+        url: `/teams/${src.teamId}`,
+        tag: `slot-${src.id}-${date}`,
+      });
+    }
+  }
   back(returnTo, "ok", `${field.name} (${maskLabel(quarterMask)}) am ${date.split("-").reverse().join(".")} von ${startTime} bis ${endTime} gebucht.`);
 }
 

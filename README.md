@@ -88,6 +88,15 @@ Weitere Befehle:
 | `npm run check-conflicts -- 2026-12-01` | Überschneidungen einer Woche auflisten |
 | `npm run db:generate` | Migration nach Schemaänderung erzeugen |
 
+## Web-App und Push-Benachrichtigungen
+
+- Die Seite ist als Web-App installierbar: Android/Chrome „App installieren“, iPhone „Teilen → Zum Home-Bildschirm“. Manifest: `src/app/manifest.ts`, Service Worker: `public/sw.js`, Symbole: `public/icons/`.
+- Push braucht einmalig VAPID-Schlüssel in der `.env` (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`). Erzeugen mit `npx tsx scripts/vapid-keys.ts` (im Container: `docker compose exec app npx tsx scripts/vapid-keys.ts`). Danach `./deploy.sh`. Ohne Schlüssel ist Push einfach ausgeschaltet.
+- Trainer aktivieren Push unter *Mein Konto* je Gerät. Auf dem iPhone geht das erst ab iOS 16.4 und nur, wenn die Seite auf dem Home-Bildschirm liegt.
+- Benachrichtigt wird (`src/lib/push.ts`, ausgelöst in `src/app/actions/trainer.ts`):
+  - Trainer des Teams: Training abgesagt bzw. Absage zurückgenommen, freigegebener Platz von einem anderen Team übernommen
+  - auf Wunsch: jeder frei gewordene Platz
+
 ## Begriffe und Datenmodell
 
 - **Platzteile:** Ein Platz ist ganz, in Hälften oder in Vierteln teilbar (Feld `division` 1/2/4). Belegungen speichern die Viertel als Bitmaske:
