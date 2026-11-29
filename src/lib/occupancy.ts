@@ -205,6 +205,30 @@ export function computeOccupancy(input: OccupancyInput, from: string, to: string
     });
   }
 
+  // Trainings ausblenden, wenn das Team zur selben Zeit ein Heimspiel (auf unseren Plätzen) hat
+  const homeGames = input.matches.filter((m) => m.fieldId != null && m.status !== "abgesetzt");
+  if (homeGames.length) {
+    const hidden = new Set<string>();
+    for (const e of out) {
+      if (e.kind !== "training" || e.reserved || e.teamId == null) continue;
+      const team = input.teams.get(e.teamId);
+      if (!team) continue;
+      const clash = homeGames.some((m) => {
+        if (m.date !== e.date) return false;
+        const start = matchStartTime(m.kickoffTime);
+        const end = matchEndTime(m.kickoffTime, m.durationMin);
+        if (!(start < e.endTime && e.startTime < end)) return false;
+        return (
+          m.teamId === e.teamId ||
+          teamPlays(team, { clubId: m.homeClubId, teamName: m.homeTeamName, fdTeamId: m.homeFdTeamId ?? null }, m.ageGroup ?? null) ||
+          teamPlays(team, { clubId: m.awayClubId, teamName: m.awayTeamName, fdTeamId: m.awayFdTeamId ?? null }, m.ageGroup ?? null)
+        );
+      });
+      if (clash) hidden.add(e.key);
+    }
+    for (let i = out.length - 1; i >= 0; i--) if (hidden.has(out[i].key)) out.splice(i, 1);
+  }
+
   // Trainings von Teams, die an dem Tag auswärts spielen (Spielort nicht auf unseren Plätzen)
   const awayGames = input.matches.filter((m) => m.fieldId == null && m.status !== "abgesetzt");
   if (awayGames.length) {

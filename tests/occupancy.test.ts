@@ -130,3 +130,20 @@ describe("Auswärtsspiele bei Trainings", () => {
     expect(teamPlays({ clubId: 2, name: "egal", fussballDeTeamId: "X" }, side, null)).toBe(true);
   });
 });
+
+describe("Heimspiel während der Trainingszeit", () => {
+  it("blendet das Training des spielenden Teams aus", () => {
+    const r = computeOccupancy(
+      input({
+        matches: [
+          { id: 9, date: "2026-12-01", kickoffTime: "18:30", durationMin: 120, fieldId: 2, quarterMask: 15, status: "geplant",
+            homeTeamName: "TSV Auerbach 1", awayTeamName: "Gast 1", ageGroup: "D-Junioren", competition: null, teamId: null, homeClubId: 2, awayClubId: null },
+        ],
+      }),
+      "2026-12-01",
+      "2026-12-01",
+    );
+    expect(r.filter((e) => e.kind === "training")).toHaveLength(0);
+    expect(r.filter((e) => e.kind === "match")).toHaveLength(1);
+  });
+});
