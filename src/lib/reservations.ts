@@ -46,5 +46,6 @@ export function formatRange(start: string, end: string): string {
     new Date(`${s.slice(0, 10)}T12:00:00Z`).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "UTC" });
   const [sd, st] = start.split("T");
   const [ed, et] = end.split("T");
-  return sd === ed ? `${d(start)} ${st}–${et}` : `${d(start)} ${st} – ${d(end)} ${et}`;
+  if (sd === ed) return st === "00:00" && et === "23:59" ? `${d(start)} ganztägig` : `${d(start)} ${st}–${et}`;
+  return `${d(start)} ${st} – ${d(end)} ${et}`;
 }

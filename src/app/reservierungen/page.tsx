@@ -47,13 +47,14 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
     .all()
     .filter((r) => r.requestedBy === user.id);
 
-  const label = (r: (typeof inWeek)[number]) => (r.teamId ? teamById.get(r.teamId)?.name : undefined) ?? userById.get(r.requestedBy ?? 0) ?? "–";
+  const label = (r: (typeof inWeek)[number]) => (r.teamId ? teamById.get(r.teamId)?.name : undefined) ?? userById.get(r.requestedBy ?? 0) ?? r.purpose;
   const cellEntries = (resourceId: number, day: string) =>
     inWeek.filter((r) => r.resourceId === resourceId && r.start < `${addDays(day, 1)}T00:00` && r.end > `${day}T00:00`);
   const time = (r: (typeof inWeek)[number], day: string) => {
-    const s = r.start.startsWith(day) ? r.start.slice(11) : "…";
-    const e = r.end.startsWith(day) ? r.end.slice(11) : "…";
-    return `${s}–${e}`;
+    const s = r.start.startsWith(day) ? r.start.slice(11) : "00:00";
+    const e = r.end.startsWith(day) ? r.end.slice(11) : "23:59";
+    if (s === "00:00" && e === "23:59") return "ganztägig";
+    return `${s === "00:00" && !r.start.startsWith(day) ? "…" : s}–${e === "23:59" && !r.end.startsWith(day) ? "…" : e}`;
   };
 
   return (
@@ -100,7 +101,7 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
                           style={r.status === "bestaetigt" ? { background: res.color } : { borderColor: res.color }}
                         >
                           <span className="font-mono">{time(r, d)}</span> <strong>{label(r)}</strong>
-                          <span className="block truncate opacity-90">{r.purpose}{r.status === "angefragt" ? " · wartet auf Zusage" : ""}</span>
+                          <span className="block truncate opacity-90">{label(r) === r.purpose ? "" : r.purpose}{r.status === "angefragt" ? " · wartet auf Zusage" : ""}</span>
                         </a>
                       ))}
                     </div>
