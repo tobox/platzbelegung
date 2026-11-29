@@ -182,8 +182,9 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
             const open = Math.max(toMinutes(oh.open), startMin);
             const close = Math.min(toMinutes(oh.close), endMin);
             const spans: [number, number][] = [];
-            if (open > startMin) spans.push([startMin, Math.min(open, endMin)]);
-            if (close < endMin) spans.push([Math.max(close, startMin), endMin]);
+            if (oh.closedAllDay) spans.push([startMin, endMin]);
+            else if (open > startMin) spans.push([startMin, Math.min(open, endMin)]);
+            if (!oh.closedAllDay && close < endMin) spans.push([Math.max(close, startMin), endMin]);
             return spans.map(([a, b]) => (
               <div
                 key={`cl-${f.id}-${a}`}
@@ -192,7 +193,7 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
                   gridRow: `${rowOf(fromMinutes(a))} / ${rowOf(fromMinutes(b))}`,
                 }}
                 className="pointer-events-none z-0 flex items-start justify-center overflow-hidden bg-slate-300/60 px-1 pt-0.5 text-center text-[10px] leading-tight font-medium text-slate-600"
-                title={`${oh.label} (geöffnet ${oh.open}–${oh.close})`}
+                title={oh.closedAllDay ? `${oh.label} (ganztägig)` : `${oh.label} (geöffnet ${oh.open}–${oh.close})`}
               >
                 {oh.label}
               </div>

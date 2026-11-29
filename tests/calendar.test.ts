@@ -18,7 +18,10 @@ describe("Kalender Hessen", () => {
   it("Öffnungszeiten Weiherhaus", () => {
     expect(openingHours("Weiherhaus", "2026-12-01")).toMatchObject({ open: "07:30", close: "21:00" }); // Di
     expect(openingHours("Weiherhaus", "2026-12-05")).toMatchObject({ open: "08:00", close: "20:00" }); // Sa
-    expect(openingHours("Weiherhaus", "2026-12-25")).toMatchObject({ open: "09:00", close: "18:00" });
+    expect(openingHours("Weiherhaus", "2026-10-03")).toMatchObject({ open: "09:00", close: "18:00" }); // Feiertag
+    for (const d of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"])
+      expect(openingHours("Weiherhaus", d)?.closedAllDay).toBe(true);
+    expect(openingHours("Weiherhaus", "2026-12-27")?.closedAllDay).toBe(false);
     expect(openingHours("Berliner Ring", "2026-12-01")).toBeNull();
   });
 });

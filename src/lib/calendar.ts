@@ -68,12 +68,17 @@ export function publicHoliday(date: string): string | null {
  * Öffnungszeiten je Sportstätte (Schild „Öffnungszeiten Stadion“, Magistrat der Stadt Bensheim).
  * Gilt für alle Plätze der Sportstätte.
  */
-export const OPENING_HOURS: Record<string, { label: string; weekday: [string, string]; weekend: [string, string]; holiday: [string, string] }> = {
+export const OPENING_HOURS: Record<
+  string,
+  { label: string; weekday: [string, string]; weekend: [string, string]; holiday: [string, string]; closedDays: string[] }
+> = {
   Weiherhaus: {
     label: "Weiherhausstadion geschlossen",
     weekday: ["07:30", "21:00"],
     weekend: ["08:00", "20:00"],
     holiday: ["09:00", "18:00"],
+    /** ganztägig geschlossen (MM-TT): 24.–26.12., 31.12., 01.01. */
+    closedDays: ["12-24", "12-25", "12-26", "12-31", "01-01"],
   },
 };
 
@@ -81,7 +86,8 @@ export const OPENING_HOURS: Record<string, { label: string; weekday: [string, st
 export function openingHours(venueName: string, date: string) {
   const r = OPENING_HOURS[venueName];
   if (!r) return null;
+  if (r.closedDays.includes(date.slice(5))) return { open: "00:00", close: "00:00", closedAllDay: true, label: r.label };
   const wd = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 = So
   const [open, close] = publicHoliday(date) ? r.holiday : wd === 0 || wd === 6 ? r.weekend : r.weekday;
-  return { open, close, label: r.label };
+  return { open, close, closedAllDay: false, label: r.label };
 }
