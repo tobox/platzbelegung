@@ -34,7 +34,7 @@ export default async function AccountPage({ searchParams }: { searchParams: SP }
               <form action={updatePushPrefsAction} className="space-y-2 text-sm">
                 <label className="flex items-start gap-2">
                   <input type="checkbox" name="pushOwnTeam" defaultChecked={user.pushOwnTeam} className="mt-0.5" />
-                  <span>Meine Teams: Training abgesagt bzw. wieder angesetzt, freigegebener Platz übernommen</span>
+                  <span>Meine Teams: Training abgesagt bzw. wieder angesetzt, freigegebener Platz übernommen, Heimspiel neu, verlegt oder abgesetzt</span>
                 </label>
                 <label className="flex items-start gap-2">
                   <input type="checkbox" name="pushFreeSlots" defaultChecked={user.pushFreeSlots} className="mt-0.5" />
