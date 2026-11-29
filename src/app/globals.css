@@ -91,3 +91,9 @@ a {
 @media print {
   header nav, .no-print { display: none !important; }
 }
+
+/* kurzes Aufleuchten der gerade gespeicherten Zeile */
+@keyframes flash-row-ok { from { background-color: rgb(187 247 208); } to { background-color: transparent; } }
+@keyframes flash-row-error { from { background-color: rgb(254 202 202); } to { background-color: transparent; } }
+.flash-row-ok { animation: flash-row-ok 2.5s ease-out; }
+.flash-row-error { animation: flash-row-error 2.5s ease-out; }

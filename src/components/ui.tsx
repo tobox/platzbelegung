@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FlashMessage } from "./FlashMessage";
 
 export function PageHeader({
   title,
@@ -22,16 +23,7 @@ export function PageHeader({
 
 export function Flash({ ok, fehler }: { ok?: string; fehler?: string }) {
   if (!ok && !fehler) return null;
-  return (
-    <div
-      role="status"
-      className={`mb-4 rounded-md border px-3 py-2 text-sm ${
-        fehler ? "border-red-200 bg-red-50 text-red-800" : "border-green-200 bg-green-50 text-green-800"
-      }`}
-    >
-      {fehler ?? ok}
-    </div>
-  );
+  return <FlashMessage ok={ok} fehler={fehler} />;
 }
 
 export function ClubBadge({ name, color }: { name: string; color: string }) {
