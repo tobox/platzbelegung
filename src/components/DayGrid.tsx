@@ -61,7 +61,8 @@ function placeEntries(entries: OccupancyEntry[]): Placed[] {
     const laneOf = new Map<string, number>();
     for (const e of cluster) {
       let lane = 0;
-      while (cluster.some((o) => laneOf.get(o.key) === lane && conflicts(o, e))) lane++;
+      // Spuren nach Uhrzeit vergeben: im Konfliktfall teilen sich alle Einträge die ganze Platzbreite
+      while (cluster.some((o) => laneOf.get(o.key) === lane && o.startTime < e.endTime && e.startTime < o.endTime)) lane++;
       laneOf.set(e.key, lane);
     }
     const lanes = Math.max(...laneOf.values()) + 1;
@@ -224,7 +225,8 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
             const dim = (highlightClubId && e.clubId !== highlightClubId) || offDay;
             const isMatch = e.kind === "match";
             const style: React.CSSProperties = {
-              gridColumn: `${c + c0} / ${c + c1}`,
+              // Überlappende Einträge teilen sich die ganze Platzbreite, damit keiner verdeckt wird
+              gridColumn: lanes > 1 ? `${c} / span ${cols}` : `${c + c0} / ${c + c1}`,
               gridRow: `${rowOf(e.startTime)} / ${rowOf(e.endTime)}`,
               width: lanes > 1 ? `calc(${100 / lanes}% - 2px)` : undefined,
               marginLeft: lanes > 1 ? `calc(${(100 * lane) / lanes}% + 1px)` : undefined,
@@ -278,6 +280,7 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
                     ? e.takenOver ? "abgesagt · neu vergeben" : "abgesagt · frei"
                     : isMatch && e.kickoffTime ? `Anstoß ${e.kickoffTime}` : `${e.startTime}–${e.endTime}`}
                   {!e.cancelled && e.reserved && " · Heimspiele"}
+                  {!e.cancelled && lanes > 1 && ` · ${maskLabel(e.quarterMask)}`}
                 </div>
                 {e.awayMatch && !e.cancelled && (
                   <div className="truncate text-[10px] font-semibold text-slate-700">🚌 auswärts {e.awayMatch.kickoffTime} · Platz evtl. frei</div>
