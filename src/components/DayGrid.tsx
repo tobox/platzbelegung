@@ -111,6 +111,10 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
   const ferien = date ? schoolHoliday(date) : null;
   const banner = [holiday ? `Feiertag: ${holiday}` : null, ferien ? `Schulferien Hessen: ${ferien.name}` : null].filter(Boolean);
   const HEADER_ROWS = banner.length ? 3 : 2;
+  /** Plätze, deren Sportstätte an diesem Tag ganztägig geschlossen ist */
+  const closedAllDay = new Set(
+    date ? shown.filter((f) => openingHours(venueById.get(f.venueId)?.name ?? "", date)?.closedAllDay).map((f) => f.id) : [],
+  );
 
   const rowOf = (t: string) => HEADER_ROWS + 1 + Math.round((toMinutes(t) - startMin) / SLOT_MIN);
 
@@ -143,6 +147,7 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
             <div key={`h-${f.id}`} style={{ gridColumn: `${c} / span ${cols}`, gridRow: 1 }} className="border-b border-l border-slate-200 bg-slate-50 px-1.5 py-1.5 text-center">
               <div className="font-semibold text-slate-800">{f.name}</div>
               <div className="text-[10px] text-slate-500">{venueById.get(f.venueId)?.name}</div>
+              {closedAllDay.has(f.id) && <div className="mt-0.5 rounded bg-slate-700 px-1 text-[10px] font-bold text-white">ganztägig geschlossen</div>}
               {closed && <div className="mt-0.5 rounded bg-red-100 px-1 text-[10px] font-medium text-red-700">gesperrt: {closed.reason}</div>}
             </div>
           );
@@ -192,7 +197,11 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
                   gridColumn: `${colStart.get(f.id)} / span ${gridCols(f.division)}`,
                   gridRow: `${rowOf(fromMinutes(a))} / ${rowOf(fromMinutes(b))}`,
                 }}
-                className="pointer-events-none z-0 flex items-start justify-center overflow-hidden bg-slate-300/60 px-1 pt-0.5 text-center text-[10px] leading-tight font-medium text-slate-600"
+                className={`pointer-events-none flex justify-center overflow-hidden px-1 text-center leading-tight ${
+                  oh.closedAllDay
+                    ? "z-30 items-center bg-slate-300/40 text-sm font-bold text-slate-800 [writing-mode:vertical-rl] rotate-180"
+                    : "z-0 items-start bg-slate-300/60 pt-0.5 text-[10px] font-medium text-slate-600"
+                }`}
                 title={oh.closedAllDay ? `${oh.label} (ganztägig)` : `${oh.label} (geöffnet ${oh.open}–${oh.close})`}
               >
                 {oh.label}
@@ -211,7 +220,8 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
             const [c0, c1] = maskColumns(e.quarterMask, cols);
             const club = e.clubId ? clubById.get(e.clubId) : undefined;
             const color = club?.color ?? "#64748b";
-            const dim = highlightClubId && e.clubId !== highlightClubId;
+            const offDay = closedAllDay.has(f.id);
+            const dim = (highlightClubId && e.clubId !== highlightClubId) || offDay;
             const isMatch = e.kind === "match";
             const style: React.CSSProperties = {
               gridColumn: `${c + c0} / ${c + c1}`,
@@ -219,7 +229,7 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
               width: lanes > 1 ? `calc(${100 / lanes}% - 2px)` : undefined,
               marginLeft: lanes > 1 ? `calc(${(100 * lane) / lanes}% + 1px)` : undefined,
               justifySelf: lanes > 1 ? "start" : undefined,
-              opacity: dim ? 0.3 : undefined,
+              opacity: offDay ? 0.18 : dim ? 0.3 : undefined,
               borderLeftColor: color,
             };
             const tooltip = [
@@ -230,6 +240,7 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
               club?.name,
               e.cancelled ? `ABGESAGT${e.cancelReason ? `: ${e.cancelReason}` : ""} – Platz frei` : null,
               conflict ? "⚠ Überschneidung" : null,
+              offDay ? "Findet nicht statt – Weiherhaus ganztägig geschlossen" : null,
             ]
               .filter(Boolean)
               .join("\n");

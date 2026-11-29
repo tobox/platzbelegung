@@ -70,10 +70,11 @@ export function publicHoliday(date: string): string | null {
  */
 export const OPENING_HOURS: Record<
   string,
-  { label: string; weekday: [string, string]; weekend: [string, string]; holiday: [string, string]; closedDays: string[] }
+  { label: string; labelAllDay: string; weekday: [string, string]; weekend: [string, string]; holiday: [string, string]; closedDays: string[] }
 > = {
   Weiherhaus: {
     label: "Weiherhausstadion geschlossen",
+    labelAllDay: "Weiherhaus ganztägig geschlossen",
     weekday: ["07:30", "21:00"],
     weekend: ["08:00", "20:00"],
     holiday: ["09:00", "18:00"],
@@ -86,7 +87,7 @@ export const OPENING_HOURS: Record<
 export function openingHours(venueName: string, date: string) {
   const r = OPENING_HOURS[venueName];
   if (!r) return null;
-  if (r.closedDays.includes(date.slice(5))) return { open: "00:00", close: "00:00", closedAllDay: true, label: r.label };
+  if (r.closedDays.includes(date.slice(5))) return { open: "00:00", close: "00:00", closedAllDay: true, label: r.labelAllDay };
   const wd = new Date(`${date}T12:00:00Z`).getUTCDay(); // 0 = So
   const [open, close] = publicHoliday(date) ? r.holiday : wd === 0 || wd === 6 ? r.weekend : r.weekday;
   return { open, close, closedAllDay: false, label: r.label };
