@@ -43,6 +43,13 @@
       "when": 1795939369079,
       "tag": "0005_uebungswiese_weiherhaus",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1795947388036,
+      "tag": "0006_fd_team_zuordnung",
+      "breakpoints": true
     }
   ]
 }
