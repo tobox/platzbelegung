@@ -1,4 +1,4 @@
-import { and, asc, gte, isNotNull, lte } from "drizzle-orm";
+import { and, asc, desc, gte, isNotNull, lt, lte } from "drizzle-orm";
 import { Empty, PageHeader, TabLink } from "@/components/ui";
 import { db } from "@/db";
 import { matches } from "@/db/schema";
@@ -14,8 +14,16 @@ export const metadata = { title: "Spiele" };
 export default async function MatchesPage({ searchParams }: { searchParams: SP }) {
   const { get } = await readParams(searchParams);
   const all = get("alle") === "1";
-  const from = today();
-  const to = addDays(from, 56);
+  const past = get("ergebnisse") === "1";
+  const seasonStart = `${Number(today().slice(0, 4)) - (Number(today().slice(5, 7)) < 7 ? 1 : 0)}-07-01`;
+  const from = past ? seasonStart : today();
+  const to = addDays(today(), 56);
+  const q = (p: Record<string, string>) => {
+    const sp = new URLSearchParams({ ...(all ? { alle: "1" } : {}), ...(past ? { ergebnisse: "1" } : {}), ...p });
+    for (const [k, v] of [...sp]) if (!v) sp.delete(k);
+    const s = sp.toString();
+    return `/spiele${s ? `?${s}` : ""}`;
+  };
   const { clubs, fields } = getMasterData();
   const clubById = new Map(clubs.map((c) => [c.id, c]));
   const fieldById = new Map(fields.map((f) => [f.id, f]));
@@ -23,8 +31,14 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
   const rows = db
     .select()
     .from(matches)
-    .where(and(gte(matches.date, from), lte(matches.date, to), all ? undefined : isNotNull(matches.fieldId)))
-    .orderBy(asc(matches.date), asc(matches.kickoffTime))
+    .where(
+      and(
+        gte(matches.date, from),
+        past ? lt(matches.date, today()) : lte(matches.date, to),
+        all ? undefined : isNotNull(matches.fieldId),
+      ),
+    )
+    .orderBy(past ? desc(matches.date) : asc(matches.date), asc(matches.kickoffTime))
     .all();
 
   const byDate = new Map<string, typeof rows>();
@@ -34,11 +48,14 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
     <div>
       <PageHeader
         title="Spiele"
-        subtitle="Quelle: fussball.de (DFBnet) · nächste 8 Wochen"
+        subtitle={`Quelle: fussball.de (DFBnet) · ${past ? `Ergebnisse seit ${formatDate(seasonStart)}` : "nächste 8 Wochen"}`}
         actions={
           <>
-            <TabLink href="/spiele" active={!all}>Auf unseren Plätzen</TabLink>
-            <TabLink href="/spiele?alle=1" active={all}>Alle Spiele der Vereine</TabLink>
+            <TabLink href={q({ ergebnisse: "" })} active={!past}>Kommende Spiele</TabLink>
+            <TabLink href={q({ ergebnisse: "1" })} active={past}>Ergebnisse</TabLink>
+            <span className="mx-1 text-slate-300">|</span>
+            <TabLink href={q({ alle: "" })} active={!all}>Auf unseren Plätzen</TabLink>
+            <TabLink href={q({ alle: "1" })} active={all}>Alle Spiele der Vereine</TabLink>
           </>
         }
       />
@@ -64,7 +81,15 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
                       {ageGroupLabel(m.ageGroup) && (
                         <span className="mr-1.5 rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-semibold text-white">{ageGroupLabel(m.ageGroup)}</span>
                       )}
-                      {m.homeTeamName} – {m.awayTeamName}
+                      {m.homeTeamName}
+                      {m.homeScore != null && m.awayScore != null ? (
+                        <span className="mx-1.5 rounded bg-[#cc0001] px-1.5 py-0.5 font-mono text-xs font-bold text-white tabular-nums">
+                          {m.homeScore}:{m.awayScore}
+                        </span>
+                      ) : (
+                        " – "
+                      )}
+                      {m.awayTeamName}
                       <span className="ml-2 text-xs font-normal text-slate-500">{m.competition}</span>
                     </span>
                     <span className="text-xs text-slate-500">

@@ -210,6 +210,9 @@ export const matches = sqliteTable(
     fieldId: integer("field_id").references(() => fields.id, { onDelete: "set null" }),
     quarterMask: integer("quarter_mask").notNull().default(15),
     manualOverride: integer("manual_override", { mode: "boolean" }).notNull().default(false),
+    /** Ergebnis laut fussball.de */
+    homeScore: integer("home_score"),
+    awayScore: integer("away_score"),
     lastSeenAt: text("last_seen_at"),
     ...timestamps,
   },

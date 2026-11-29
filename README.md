@@ -103,6 +103,7 @@ Weitere Befehle:
   - Spiele zwischen zwei der Vereine werden über die Spielkennung nur einmal gespeichert.
   - Verlegte Spiele bekommen den neuen Termin, nicht mehr gelistete Spiele werden als „abgesetzt“ markiert.
   - Manuell angepasste Spiele überschreibt der Import nicht.
+  - **Ergebnisse:** Der Import lädt standardmäßig auch die letzten 14 Tage (`IMPORT_PAST_DAYS`) und trägt Ergebnisse nach. fussball.de verschleiert die Ziffern mit einer eigenen Schriftart; `src/lib/fussballde/score.ts` liest die Zuordnung aus deren Glyphennamen. Ältere Spiele lädt man einmalig nach mit `npm run import -- 2026-07-01` (im Container: `docker compose exec app npx tsx scripts/import-matches.ts 2026-07-01`).
   - Unbekannte Spielorte erscheinen unter *Verwaltung → Spiele & Import* und müssen dort einem Platz zugeordnet oder als fremder Platz markiert werden.
 - **Kabinen:** sind vorgesehen, aber noch nicht umgesetzt.
 

@@ -23,6 +23,10 @@ export interface ParsedMatch {
   cancelled: boolean;
   /** Ursprünglicher Termin, falls das Spiel verlegt wurde */
   originalDate: string | null;
+  /** Ergebnis, verschleiert (Zeichen + Schlüssel der Schriftart) */
+  rawScore: { key: string; home: string; away: string } | null;
+  homeScore: number | null;
+  awayScore: number | null;
 }
 
 export interface ParseResult {
@@ -93,6 +97,9 @@ export function parseClubMatchplan(html: string): ParseResult {
         note: null,
         cancelled: false,
         originalDate: null,
+        rawScore: null,
+        homeScore: null,
+        awayScore: null,
         ...defined,
       } as ParsedMatch;
       // Verlegte Spiele tauchen doppelt auf (alter Termin mit Hinweis, neuer Termin mit Spielort).
@@ -173,6 +180,14 @@ export function parseClubMatchplan(html: string): ParseResult {
       const score = tr.find("td.column-score");
       const link = score.find("a").attr("href") ?? tr.find("td.column-detail a").attr("href");
       current.matchId = link?.match(/\/spiel\/([A-Z0-9]+)\s*$/)?.[1] ?? null;
+
+      const left = score.find(".score-left");
+      const right = score.find(".score-right");
+      const key = left.attr("data-obfuscation");
+      if (left.length && right.length && key) {
+        right.find("span").remove();
+        current.rawScore = { key, home: clean(left.text()), away: clean(right.text()) };
+      }
 
       const info = clean(score.find(".info-text").text());
       if (info) {

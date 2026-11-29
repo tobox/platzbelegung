@@ -24,8 +24,9 @@ export async function syncMatches(
   db: DB,
   opts: { from?: string; weeks?: number; fetcher?: Fetcher } = {},
 ): Promise<SyncResult> {
-  const from = opts.from ?? today();
-  const to = addDays(from, 7 * (opts.weeks ?? Number(process.env.IMPORT_WEEKS ?? 8)));
+  // Standard: zwei Wochen zurück, damit Ergebnisse nachträglich eingetragen werden
+  const from = opts.from ?? addDays(today(), -Number(process.env.IMPORT_PAST_DAYS ?? 14));
+  const to = addDays(opts.from && opts.from > today() ? opts.from : today(), 7 * (opts.weeks ?? Number(process.env.IMPORT_WEEKS ?? 8)));
   const fetcher = opts.fetcher ?? ((id, f, t) => fetchClubMatches(id, f, t));
   const startedAt = new Date().toISOString();
 
@@ -47,7 +48,7 @@ export async function syncMatches(
       const list = await fetcher(club.fussballDeClubId!, from, to);
       for (const m of list) {
         const prev = parsed.get(m.matchNumber);
-        if (!prev || (!prev.venueText && m.venueText)) parsed.set(m.matchNumber, m);
+        if (!prev || (!prev.venueText && m.venueText) || (prev.homeScore == null && m.homeScore != null)) parsed.set(m.matchNumber, m);
       }
       fetchedClubIds.push(club.id);
       result.messages.push(`${club.shortName}: ${list.length} Spiele`);
@@ -112,6 +113,8 @@ export async function syncMatches(
         venueText: m.venueText,
         venueKey,
         status,
+        homeScore: m.homeScore,
+        awayScore: m.awayScore,
         lastSeenAt: seenAt,
       };
       const schedule = { date: m.date, kickoffTime: m.kickoffTime, durationMin, fieldId, quarterMask };

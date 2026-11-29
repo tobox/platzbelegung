@@ -70,6 +70,8 @@ export interface OccupancyInput {
     status: string;
     homeTeamName: string;
     awayTeamName: string;
+    homeScore?: number | null;
+    awayScore?: number | null;
     competition: string | null;
     ageGroup?: string | null;
     teamId: number | null;
@@ -172,7 +174,10 @@ export function computeOccupancy(input: OccupancyInput, from: string, to: string
       quarterMask: m.quarterMask,
       teamId: m.teamId,
       clubId: t?.clubId ?? m.homeClubId ?? m.awayClubId ?? null,
-      title: `${m.homeTeamName} – ${m.awayTeamName}`,
+      title:
+        m.homeScore != null && m.awayScore != null
+          ? `${m.homeTeamName} ${m.homeScore}:${m.awayScore} ${m.awayTeamName}`
+          : `${m.homeTeamName} – ${m.awayTeamName}`,
       subtitle: m.competition ?? "Spiel",
       matchId: m.id,
       matchStatus: m.status,
