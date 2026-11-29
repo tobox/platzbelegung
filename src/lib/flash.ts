@@ -7,7 +7,7 @@ export function back(path: string, kind: "ok" | "fehler", message: string): neve
   url.searchParams.delete("ok");
   url.searchParams.delete("fehler");
   url.searchParams.set(kind, message);
-  redirect(url.pathname + url.search);
+  redirect(url.pathname + url.search + url.hash);
 }
 
 export function safeReturnTo(value: FormDataEntryValue | null, fallback: string): string {

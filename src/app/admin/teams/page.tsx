@@ -75,16 +75,16 @@ export default async function TeamsAdminPage({ searchParams }: { searchParams: S
           <tbody>
             {list.map((t) =>
               editId === t.id ? (
-                <tr key={t.id} className="bg-slate-50"><td colSpan={6}><TeamForm team={t} clubId={clubId} clubs={clubs} fdTeams={fdTeams} returnTo={returnTo} /></td></tr>
+                <tr key={t.id} id={`e${t.id}`} className="scroll-mt-4 bg-slate-50"><td colSpan={6}><TeamForm team={t} clubId={clubId} clubs={clubs} fdTeams={fdTeams} returnTo={`${returnTo}#e${t.id}`} /></td></tr>
               ) : (
-                <tr key={t.id}>
+                <tr key={t.id} id={`e${t.id}`} className="scroll-mt-4">
                   <td className="font-medium"><a className="hover:underline" href={`/teams/${t.id}`}>{t.name}</a></td>
                   <td>{t.ageGroup ?? "–"}</td>
                   <td className="text-xs">{t.fussballDeTeamId ? fdLabel.get(t.fussballDeTeamId) ?? "verknüpft" : <span className="text-slate-400">–</span>}</td>
                   <td>{slotCount.get(t.id) ?? 0}</td>
                   <td>{trainerCount.get(t.id) ?? 0}</td>
                   <td className="whitespace-nowrap text-right">
-                    <a className="btn-secondary btn-sm" href={`${returnTo}&bearbeiten=${t.id}`}>Bearbeiten</a>{" "}
+                    <a className="btn-secondary btn-sm" href={`${returnTo}&bearbeiten=${t.id}#e${t.id}`}>Bearbeiten</a>{" "}
                     <form action={deleteTeamAction} className="inline">
                       <ReturnTo path={returnTo} />
                       <input type="hidden" name="id" value={t.id} />

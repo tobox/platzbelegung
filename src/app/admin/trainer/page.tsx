@@ -51,10 +51,10 @@ export default async function TrainerAdminPage({ searchParams }: { searchParams:
               const club = u.clubId ? clubById.get(u.clubId) : undefined;
               const myTeams = teamsOf(u.id).map((id) => teamById.get(id)).filter(Boolean);
               return editId === u.id ? (
-                <tr key={u.id} className="bg-slate-50">
+                <tr key={u.id} id={`e${u.id}`} className="scroll-mt-4 bg-slate-50">
                   <td colSpan={7}>
                     <form action={updateUserAction} className="grid gap-3 py-2 md:grid-cols-4">
-                      <ReturnTo path={returnTo} />
+                      <ReturnTo path={`${returnTo}#e${u.id}`} />
                       <input type="hidden" name="id" value={u.id} />
                       <div><label className="label">Name</label><input className="input" name="name" defaultValue={u.name} required /></div>
                       <div><label className="label">E-Mail</label><input className="input" name="email" type="email" defaultValue={u.email} required /></div>
@@ -81,13 +81,13 @@ export default async function TrainerAdminPage({ searchParams }: { searchParams:
                       </div>
                       <div className="flex gap-2 md:col-span-4">
                         <button className="btn">Speichern</button>
-                        <a href={returnTo} className="btn-secondary">Abbrechen</a>
+                        <a href={`${returnTo}#e${u.id}`} className="btn-secondary">Abbrechen</a>
                       </div>
                     </form>
                   </td>
                 </tr>
               ) : (
-                <tr key={u.id}>
+                <tr key={u.id} id={`e${u.id}`} className="scroll-mt-4">
                   <td className="font-medium">{u.name}</td>
                   <td className="text-xs">{u.email}<div className="text-slate-500">{u.phone}</div></td>
                   <td>
@@ -104,7 +104,7 @@ export default async function TrainerAdminPage({ searchParams }: { searchParams:
                     {u.mustChangePassword && <div className="text-amber-700">Startpasswort</div>}
                   </td>
                   <td className="whitespace-nowrap text-right">
-                    <a href={`${returnTo}${returnTo.includes("?") ? "&" : "?"}bearbeiten=${u.id}`} className="btn-secondary btn-sm">Bearbeiten</a>{" "}
+                    <a href={`${returnTo}${returnTo.includes("?") ? "&" : "?"}bearbeiten=${u.id}#e${u.id}`} className="btn-secondary btn-sm">Bearbeiten</a>{" "}
                     <form action={resetPasswordAction} className="inline">
                       <ReturnTo path={returnTo} />
                       <input type="hidden" name="id" value={u.id} />

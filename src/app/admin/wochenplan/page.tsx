@@ -87,15 +87,15 @@ export default async function WeeklyPlanPage({ searchParams }: { searchParams: S
               const club = team ? clubById.get(team.clubId) : undefined;
               if (editId === s.id)
                 return (
-                  <tr key={s.id} className="bg-slate-50">
+                  <tr key={s.id} id={`e${s.id}`} className="scroll-mt-4 bg-slate-50">
                     <td colSpan={6}>
-                      <SlotForm action={saveSlotAction} seasonId={seasonId} returnTo={returnTo} fields={fieldOptions} teams={teamOptions} slot={s} cancelHref={returnTo} />
+                      <SlotForm action={saveSlotAction} seasonId={seasonId} returnTo={`${returnTo}#e${s.id}`} fields={fieldOptions} teams={teamOptions} slot={s} cancelHref={`${returnTo}#e${s.id}`} />
                     </td>
                   </tr>
                 );
               const clash = overlapping(s);
               return (
-                <tr key={s.id} className={clash ? "bg-amber-50/60" : ""}>
+                <tr key={s.id} id={`e${s.id}`} className={`scroll-mt-4 ${clash ? "bg-amber-50/60" : ""}`}>
                   <td>{WEEKDAYS[s.weekday - 1]}</td>
                   <td className="font-mono text-xs whitespace-nowrap">{s.startTime}–{s.endTime}</td>
                   <td>{fieldById.get(s.fieldId)?.name}<div className="text-xs text-slate-500">{maskLabel(s.quarterMask)}</div></td>
@@ -113,7 +113,7 @@ export default async function WeeklyPlanPage({ searchParams }: { searchParams: S
                     ].filter(Boolean).join(" · ")}
                   </td>
                   <td className="whitespace-nowrap text-right">
-                    <a className="btn-secondary btn-sm" href={`${returnTo}&bearbeiten=${s.id}`}>Bearbeiten</a>{" "}
+                    <a className="btn-secondary btn-sm" href={`${returnTo}&bearbeiten=${s.id}#e${s.id}`}>Bearbeiten</a>{" "}
                     <form action={deleteSlotAction} className="inline">
                       <ReturnTo path={returnTo} />
                       <input type="hidden" name="id" value={s.id} />
