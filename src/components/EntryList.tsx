@@ -57,6 +57,11 @@ export function EntryList({
                   <span className="text-xs text-slate-500">
                     {field?.name} · {maskLabel(e.quarterMask)}
                   </span>
+                  {e.awayMatch && !e.cancelled && (
+                    <span className="rounded bg-sky-100 px-1.5 py-0.5 text-xs text-sky-900" title={e.awayMatch.venue ?? undefined}>
+                      🚌 Auswärtsspiel {e.awayMatch.kickoffTime} gegen {e.awayMatch.opponent} · Platz wahrscheinlich frei
+                    </span>
+                  )}
                   {e.url && (
                     <a href={e.url} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-[#cc0001] hover:underline">
                       fussball.de ↗

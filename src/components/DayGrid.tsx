@@ -240,6 +240,7 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
               club?.name,
               e.cancelled ? `ABGESAGT${e.cancelReason ? `: ${e.cancelReason}` : ""} – Platz frei` : null,
               conflict ? "⚠ Überschneidung" : null,
+              e.awayMatch ? `🚌 Auswärtsspiel ${e.awayMatch.kickoffTime} gegen ${e.awayMatch.opponent}${e.awayMatch.venue ? ` (${e.awayMatch.venue})` : ""} – Platz wahrscheinlich frei` : null,
               offDay ? "Findet nicht statt – Weiherhaus ganztägig geschlossen" : null,
             ]
               .filter(Boolean)
@@ -254,6 +255,10 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
             } else {
               style.background = `color-mix(in srgb, ${color} 16%, white)`;
               if (e.reserved) cls += " border border-dashed";
+              if (e.awayMatch) {
+                cls += " border border-dashed border-slate-400";
+                style.background = `repeating-linear-gradient(135deg, color-mix(in srgb, ${color} 14%, white) 0 6px, white 6px 10px)`;
+              }
             }
             if (conflict) cls += " ring-2 ring-red-500 ring-inset";
             // Spiele → fussball.de, Trainings/Buchungen → Teamseite mit Trainern
@@ -274,6 +279,9 @@ export function DayGrid({ date, entries, fields, venues, clubs, highlightClubId,
                     : isMatch && e.kickoffTime ? `Anstoß ${e.kickoffTime}` : `${e.startTime}–${e.endTime}`}
                   {!e.cancelled && e.reserved && " · Heimspiele"}
                 </div>
+                {e.awayMatch && !e.cancelled && (
+                  <div className="truncate text-[10px] font-semibold text-slate-700">🚌 auswärts {e.awayMatch.kickoffTime} · Platz evtl. frei</div>
+                )}
               </Tag>
             );
           });

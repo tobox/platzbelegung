@@ -1,4 +1,5 @@
 import { ageGroupLabel } from "./ageGroup";
+import { teamPlays } from "./teamMatching";
 import { PRE_KICKOFF_MIN } from "./fussballde/normalize";
 import { conflicts } from "./conflicts";
 import { eachDay, fromMinutes, isoWeekday, toMinutes } from "./time";
@@ -27,6 +28,8 @@ export interface OccupancyEntry {
   matchStatus?: string;
   /** Altersklasse bei Spielen, z. B. "D-Jugend", "Senioren" */
   ageLabel?: string | null;
+  /** nur Trainings: Team spielt an diesem Tag auswärts (Platz wahrscheinlich frei) */
+  awayMatch?: { opponent: string; kickoffTime: string; venue: string | null };
   /** nur Spiele: Anpfiff (Belegung beginnt 30 Min. früher) */
   kickoffTime?: string;
   /** nur Spiele: Link zu fussball.de */
@@ -76,6 +79,9 @@ export interface OccupancyInput {
     homeTeamName: string;
     awayTeamName: string;
     url?: string | null;
+    homeFdTeamId?: string | null;
+    awayFdTeamId?: string | null;
+    venueText?: string | null;
     homeScore?: number | null;
     awayScore?: number | null;
     competition: string | null;
@@ -84,7 +90,7 @@ export interface OccupancyInput {
     homeClubId: number | null;
     awayClubId: number | null;
   }[];
-  teams: Map<number, { name: string; clubId: number }>;
+  teams: Map<number, { name: string; clubId: number; fussballDeTeamId?: string | null }>;
 }
 
 export function isClosed(
@@ -197,6 +203,25 @@ export function computeOccupancy(input: OccupancyInput, from: string, to: string
       matchStatus: m.status,
       ageLabel: ageGroupLabel(m.ageGroup),
     });
+  }
+
+  // Trainings von Teams, die an dem Tag auswärts spielen (Spielort nicht auf unseren Plätzen)
+  const awayGames = input.matches.filter((m) => m.fieldId == null && m.status !== "abgesetzt");
+  if (awayGames.length) {
+    for (const e of out) {
+      if (e.kind !== "training" || e.cancelled || e.reserved || e.teamId == null) continue;
+      const team = input.teams.get(e.teamId);
+      if (!team) continue;
+      for (const m of awayGames) {
+        if (m.date !== e.date) continue;
+        const home = teamPlays(team, { clubId: m.homeClubId, teamName: m.homeTeamName, fdTeamId: m.homeFdTeamId ?? null }, m.ageGroup ?? null);
+        const away = !home && teamPlays(team, { clubId: m.awayClubId, teamName: m.awayTeamName, fdTeamId: m.awayFdTeamId ?? null }, m.ageGroup ?? null);
+        if (home || away) {
+          e.awayMatch = { opponent: home ? m.awayTeamName : m.homeTeamName, kickoffTime: m.kickoffTime, venue: m.venueText ?? null };
+          break;
+        }
+      }
+    }
   }
 
   // Abgesagte Trainings, deren Zeitraum neu gebucht wurde (Buchung oder Spiel), kennzeichnen.

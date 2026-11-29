@@ -114,3 +114,19 @@ describe("Freigabe bei geteilten Plätzen", () => {
     expect(r.find((e) => e.slotId === 10)?.takenOver).toBe(false);
   });
 });
+
+import { fdTeamKey, teamKey, teamPlays } from "../src/lib/teamMatching";
+describe("Auswärtsspiele bei Trainings", () => {
+  it("ordnet Teams automatisch zu", () => {
+    expect(teamKey("TSV F2/3")).toEqual({ letter: "F", numbers: [2, 3] });
+    expect(teamKey("TSV Mä B")).toBeNull();
+    expect(fdTeamKey("TSV Auerbach 2 ( 9 )", "C-Junioren")).toEqual({ letter: "C", number: 2 });
+    expect(fdTeamKey("FSG Bensheim", "D-Junioren")).toEqual({ letter: "D", number: 1 });
+    expect(fdTeamKey("TSV Auerbach", "Herren")).toBeNull();
+    const side = { clubId: 2, teamName: "TSV Auerbach 3", fdTeamId: "X" };
+    expect(teamPlays({ clubId: 2, name: "TSV F2/3" }, side, "F-Junioren")).toBe(true);
+    expect(teamPlays({ clubId: 2, name: "TSV F4" }, side, "F-Junioren")).toBe(false);
+    expect(teamPlays({ clubId: 1, name: "JFV F3" }, side, "F-Junioren")).toBe(false);
+    expect(teamPlays({ clubId: 2, name: "egal", fussballDeTeamId: "X" }, side, null)).toBe(true);
+  });
+});

@@ -45,7 +45,7 @@ export async function loadOccupancyInput(from: string, to: string, d: DB = db): 
     closures: closureRows,
     bookings: bookingRows,
     matches: matchRows,
-    teams: new Map(teamRows.map((t) => [t.id, { name: t.name, clubId: t.clubId }])),
+    teams: new Map(teamRows.map((t) => [t.id, { name: t.name, clubId: t.clubId, fussballDeTeamId: t.fussballDeTeamId }])),
   };
 }
 
