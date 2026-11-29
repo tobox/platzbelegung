@@ -205,9 +205,11 @@ export function DayGrid({ entries, fields, venues, clubs, highlightClubId, closu
               if (e.reserved) cls += " border border-dashed";
             }
             if (conflict) cls += " ring-2 ring-red-500 ring-inset";
-            const Tag = isMatch && e.url ? "a" : "div";
+            // Spiele → fussball.de, Trainings/Buchungen → Teamseite mit Trainern
+            const link = isMatch ? (e.url ? { href: e.url, target: "_blank", rel: "noopener noreferrer" } : null) : e.teamId ? { href: `/teams/${e.teamId}` } : null;
+            const Tag = link ? "a" : "div";
             return (
-              <Tag key={e.key} style={style} className={`${cls} ${Tag === "a" ? "block hover:brightness-110" : ""}`} title={tooltip} {...(Tag === "a" ? { href: e.url!, target: "_blank", rel: "noopener noreferrer" } : {})}>
+              <Tag key={e.key} style={style} className={`${cls} ${link ? "block cursor-pointer hover:brightness-95" : ""}`} title={tooltip} {...(link ?? {})}>
                 {isMatch && e.ageLabel && (
                   <div className="truncate text-[11px] font-bold">⚽ {e.ageLabel}</div>
                 )}

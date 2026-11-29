@@ -1,7 +1,7 @@
 import { Card, Flash, PageHeader } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { readParams, type SP } from "@/lib/searchParams";
-import { changePasswordAction } from "../actions/auth";
+import { changePasswordAction, updatePhoneAction } from "../actions/auth";
 
 export const metadata = { title: "Konto" };
 
@@ -17,6 +17,17 @@ export default async function AccountPage({ searchParams }: { searchParams: SP }
           Bitte ändere dein Startpasswort.
         </div>
       )}
+      <div className="mb-4">
+        <Card title="Telefonnummer">
+          <form action={updatePhoneAction} className="space-y-3">
+            <div>
+              <label className="label" htmlFor="phone">Handynummer (für andere angemeldete Trainer sichtbar)</label>
+              <input className="input" id="phone" name="phone" type="tel" autoComplete="tel" defaultValue={user.phone ?? ""} placeholder="z. B. 0170 1234567" />
+            </div>
+            <button className="btn">Speichern</button>
+          </form>
+        </Card>
+      </div>
       <Card title="Passwort ändern">
         <form action={changePasswordAction} className="space-y-3">
           <div>

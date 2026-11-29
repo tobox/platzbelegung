@@ -44,7 +44,11 @@ export function EntryList({
                   <span className={`min-w-40 flex-1 ${e.cancelled ? "line-through" : "font-medium"}`}>
                     {e.kind === "match" && "⚽ "}
                     {e.ageLabel && <span className="mr-1.5 rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-semibold text-white">{e.ageLabel}</span>}
-                    {e.title}
+                    {e.kind !== "match" && e.teamId ? (
+                      <a href={`/teams/${e.teamId}`} className="hover:text-[#cc0001] hover:underline">{e.title}</a>
+                    ) : (
+                      e.title
+                    )}
                     <span className="ml-2 text-xs font-normal text-slate-500">{e.subtitle}</span>
                   </span>
                   <span className="text-xs text-slate-500">

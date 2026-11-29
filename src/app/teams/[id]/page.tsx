@@ -31,7 +31,7 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
         .all()
     : [];
   const trainers = db
-    .select({ name: users.name })
+    .select({ id: users.id, name: users.name, email: users.email, phone: users.phone })
     .from(teamTrainers)
     .innerJoin(users, eq(users.id, teamTrainers.userId))
     .where(eq(teamTrainers.teamId, id))
@@ -51,9 +51,31 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
             {club?.shortName} {team.name}
           </span>
         }
-        subtitle={[club?.name, team.ageGroup, user && trainers.length ? `Trainer: ${trainers.map((t) => t.name).join(", ")}` : null].filter(Boolean).join(" · ")}
+        subtitle={[club?.name, team.ageGroup].filter(Boolean).join(" · ")}
       />
       <Flash ok={get("ok")} fehler={get("fehler")} />
+      <Card title="Trainer">
+        {!user ? (
+          <p className="text-sm text-slate-500">
+            Namen und Kontaktdaten der Trainer sind nur nach dem <a href={`/login?next=${returnTo}`} className="text-[#cc0001] underline">Anmelden</a> sichtbar.
+          </p>
+        ) : trainers.length === 0 ? (
+          <Empty>Für dieses Team ist noch kein Trainer eingetragen.</Empty>
+        ) : (
+          <ul className="divide-y divide-slate-100">
+            {trainers.map((t) => (
+              <li key={t.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 text-sm">
+                <span className="min-w-40 flex-1 font-medium">{t.name}</span>
+                {t.phone && (
+                  <a href={`tel:${t.phone.replace(/[^\d+]/g, "")}`} className="btn-secondary btn-sm">📞 {t.phone}</a>
+                )}
+                <a href={`mailto:${t.email}`} className="btn-secondary btn-sm">✉ E-Mail</a>
+                <a href={`/teams/${id}/kontakt/${t.id}`} className="btn-secondary btn-sm">👤 Kontakt speichern</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
       <Card title={`Wochenplan ${season?.name ?? ""}`}>
         {slots.length === 0 ? (
           <Empty>Keine festen Trainingszeiten.</Empty>

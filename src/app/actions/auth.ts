@@ -44,3 +44,11 @@ export async function changePasswordAction(formData: FormData) {
   await createSession(user.id);
   back("/konto", "ok", "Passwort geändert.");
 }
+
+export async function updatePhoneAction(formData: FormData) {
+  const user = await requireUser();
+  const phone = String(formData.get("phone") ?? "").trim().slice(0, 40) || null;
+  if (phone && !/^[\d+\s()/-]{4,}$/.test(phone)) back("/konto", "fehler", "Bitte eine gültige Telefonnummer eingeben.");
+  db.update(users).set({ phone }).where(eq(users.id, user.id)).run();
+  back("/konto", "ok", "Telefonnummer gespeichert.");
+}
