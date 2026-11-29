@@ -16,7 +16,7 @@ function setup() {
 describe("Reservierungen", () => {
   it("legt die vier Ressourcen per Migration an", () => {
     const names = setup().select().from(resources).all().map((r) => r.name);
-    expect(names).toEqual(["Fußballbus", "Besprechungsraum 1", "Besprechungsraum 2", "Bereich unter dem Balkon"]);
+    expect(names).toEqual(["Fußballbus", "Besprechungsraum Jugendzentrum", "Besprechungsraum Gebäude D", "Bereich unter dem Balkon"]);
   });
 
   it("erkennt Überschneidungen nur bei aktiven Reservierungen derselben Ressource", () => {
