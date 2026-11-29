@@ -96,6 +96,7 @@ Weitere Befehle:
 - Benachrichtigt wird (`src/lib/push.ts`, ausgelöst in `src/app/actions/trainer.ts`):
   - Trainer des Teams: Training abgesagt bzw. Absage zurückgenommen, freigegebener Platz von einem anderen Team übernommen
   - auf Wunsch: jeder frei gewordene Platz
+  - Trainer der beteiligten Teams: neues, verlegtes oder abgesetztes Heimspiel (künftige Spiele auf unseren Plätzen; ausgelöst beim Spielimport in `src/lib/fussballde/sync.ts`, nicht beim Erstimport oder beim Nachladen mit Datum)
 
 ## Begriffe und Datenmodell
 
