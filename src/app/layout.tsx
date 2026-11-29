@@ -30,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/" className="flex items-center gap-3">
               <Image src="/logo-tsv-auerbach.png" alt="TSV Rot-Weiß Auerbach 1881" width={44} height={50} priority unoptimized className="h-12 w-auto" />
               <span className="leading-tight">
-                <span className="block text-lg font-bold tracking-tight text-brand-700 uppercase">Platzbelegung</span>
+                <span className="block text-lg font-bold tracking-tight text-brand-700 uppercase">Fußball in Bensheim</span>
               </span>
             </Link>
             <div className="ml-auto flex items-center gap-2 text-sm">
@@ -45,7 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                       {user.name.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase()}
                     </span>
                     <span className="leading-tight">
-                      <span className="block max-w-24 truncate font-medium sm:max-w-40">{user.name}</span>
+                      <span className="block max-w-24 truncate font-medium sm:max-w-40">{user.name.trim().split(/\s+/)[0]}</span>
                       <span className="block text-[10px] text-neutral-500">Mein Konto ⚙</span>
                     </span>
                   </Link>
