@@ -96,7 +96,7 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
                           key={r.id}
                           href={`#r${r.id}`}
                           title={`${r.purpose} – ${STATUS_LABEL[r.status]}`}
-                          className={`block rounded px-1.5 py-1 text-xs leading-tight ${r.status === "bestaetigt" ? "text-white" : "res-pending border text-slate-800"}`}
+                          className={`block rounded px-1.5 py-1 text-xs leading-tight ${r.status === "bestaetigt" ? (isLight(res.color) ? "text-slate-900" : "text-white") : "res-pending border text-slate-800"}`}
                           style={r.status === "bestaetigt" ? { background: res.color } : { borderColor: res.color }}
                         >
                           <span className="font-mono">{time(r, d)}</span> <strong>{label(r)}</strong>
@@ -242,4 +242,11 @@ function CancelButton({ id, returnTo }: { id: number; returnTo: string }) {
       <button className="btn-secondary btn-sm">Stornieren</button>
     </form>
   );
+}
+
+/** Helle Farben (z. B. Gelb) brauchen dunkle Schrift. */
+function isLight(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return 0.299 * r + 0.587 * g + 0.114 * b > 160;
 }
