@@ -24,7 +24,7 @@ export function BookingForm({ action, fields, teams, returnTo, defaultDate }: Pr
         <label className="label" htmlFor="bf-team">Team</label>
         <select className="input" id="bf-team" name="teamId" required>
           {teams.map((t) => (
-            <option key={t.id} value={t.id}>{t.clubShort} · {t.name}</option>
+            <option key={t.id} value={t.id}>{t.name}</option>
           ))}
         </select>
       </div>

@@ -48,7 +48,7 @@ export default async function TrainerPage({ searchParams }: { searchParams: SP }
               Deine Teams:
               {myTeams.map((t) => (
                 <Link key={t.id} href={`/teams/${t.id}`} className="hover:underline">
-                  <ClubBadge name={`${clubById.get(t.clubId)?.shortName} ${t.name}`} color={clubById.get(t.clubId)?.color ?? "#999"} />
+                  <ClubBadge name={t.name} color={clubById.get(t.clubId)?.color ?? "#999"} />
                 </Link>
               ))}
             </span>
@@ -148,7 +148,7 @@ export default async function TrainerPage({ searchParams }: { searchParams: SP }
                       <input type="hidden" name="sourceCancellationId" value={e.cancellationId} />
                       <select name="teamId" className="input w-40" aria-label="Team">
                         {bookableTeams.map((t) => (
-                          <option key={t.id} value={t.id}>{t.clubShort} · {t.name}</option>
+                          <option key={t.id} value={t.id}>{t.name}</option>
                         ))}
                       </select>
                       <select name="quarterMask" className="input w-40" aria-label="Platzteil">

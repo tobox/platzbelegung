@@ -96,7 +96,7 @@ export default async function TrainerAdminPage({ searchParams }: { searchParams:
                     ) : "–"}
                   </td>
                   <td className="max-w-72 text-xs">
-                    {myTeams.length ? myTeams.map((t) => `${clubById.get(t!.clubId)?.shortName} ${t!.name}`).join(", ") : <span className="text-amber-700">keine</span>}
+                    {myTeams.length ? myTeams.map((t) => t!.name).join(", ") : <span className="text-amber-700">keine</span>}
                   </td>
                   <td>{u.role === "ADMIN" ? <span className="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-white">Admin</span> : "Trainer"}</td>
                   <td className="text-xs text-slate-500">

@@ -54,7 +54,7 @@ export default async function WeeklyPlanPage({ searchParams }: { searchParams: S
     );
 
   const teamOptions = clubs.flatMap((c) =>
-    teams.filter((t) => t.clubId === c.id).map((t) => ({ id: t.id, label: `${c.shortName} · ${t.name}` })),
+    teams.filter((t) => t.clubId === c.id).map((t) => ({ id: t.id, label: t.name })),
   );
   const fieldOptions = fields.map((f) => ({ id: f.id, name: f.name, division: f.division }));
 
@@ -101,7 +101,7 @@ export default async function WeeklyPlanPage({ searchParams }: { searchParams: S
                   <td>{fieldById.get(s.fieldId)?.name}<div className="text-xs text-slate-500">{maskLabel(s.quarterMask)}</div></td>
                   <td>
                     <span className="mr-1.5 inline-block size-2.5 rounded-full" style={{ background: club?.color }} />
-                    {club?.shortName} {team?.name}
+                    {team?.name}
                   </td>
                   <td className="text-xs text-slate-600">
                     {[

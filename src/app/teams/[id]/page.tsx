@@ -48,7 +48,7 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
         title={
           <span className="flex items-center gap-2">
             <span className="size-3.5 rounded-full" style={{ background: club?.color }} />
-            {club?.shortName} {team.name}
+            {team.name}
           </span>
         }
         subtitle={[club?.name, team.ageGroup].filter(Boolean).join(" · ")}
