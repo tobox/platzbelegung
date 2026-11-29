@@ -2,6 +2,9 @@ import { Card, Flash, PageHeader } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { readParams, type SP } from "@/lib/searchParams";
 import { PushToggle } from "@/components/PushToggle";
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { pushSubscriptions } from "@/db/schema";
 import { pushEnabled, vapidPublicKey } from "@/lib/push";
 import { changePasswordAction, sendTestPushAction, updatePhoneAction, updatePushPrefsAction } from "../actions/auth";
 
@@ -24,6 +27,10 @@ export default async function AccountPage({ searchParams }: { searchParams: SP }
           {pushEnabled() ? (
             <div className="space-y-4">
               <PushToggle publicKey={vapidPublicKey()} />
+              <p className="text-xs text-slate-500">
+                Für dein Konto angemeldete Geräte:{" "}
+                {db.select({ id: pushSubscriptions.id }).from(pushSubscriptions).where(eq(pushSubscriptions.userId, user.id)).all().length}
+              </p>
               <form action={updatePushPrefsAction} className="space-y-2 text-sm">
                 <label className="flex items-start gap-2">
                   <input type="checkbox" name="pushOwnTeam" defaultChecked={user.pushOwnTeam} className="mt-0.5" />

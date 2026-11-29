@@ -9,6 +9,26 @@ function urlBase64ToUint8Array(base64: string) {
   return Uint8Array.from(raw, (c) => c.charCodeAt(0));
 }
 
+function sameKey(key: ArrayBuffer | null, publicKey: string) {
+  if (!key) return true;
+  const a = new Uint8Array(key);
+  const b = urlBase64ToUint8Array(publicKey);
+  return a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+async function saveOnServer(sub: PushSubscription) {
+  const res = await fetch("/api/push/subscribe", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "same-origin",
+    body: JSON.stringify(sub.toJSON()),
+  });
+  if (!res.ok) {
+    const msg = (await res.json().catch(() => ({}))).error;
+    throw new Error(`Gerät konnte nicht gespeichert werden (${res.status}${msg ? `: ${msg}` : ""}).`);
+  }
+}
+
 /** Push auf diesem Gerät ein-/ausschalten. */
 export function PushToggle({ publicKey }: { publicKey: string }) {
   const [state, setState] = useState<State>("loading");
@@ -25,10 +45,21 @@ export function PushToggle({ publicKey }: { publicKey: string }) {
       }
       if (Notification.permission === "denied") return setState("denied");
       const reg = await navigator.serviceWorker.register("/sw.js");
-      const sub = await reg.pushManager.getSubscription();
-      setState(sub ? "on" : "off");
-    })().catch(() => setState("unsupported"));
-  }, []);
+      let sub = await reg.pushManager.getSubscription();
+      // Mit anderem Schlüssel angemeldet (z. B. Schlüssel gewechselt)? Dann neu anmelden lassen.
+      if (sub && !sameKey(sub.options.applicationServerKey, publicKey)) {
+        await sub.unsubscribe().catch(() => {});
+        sub = null;
+      }
+      if (!sub) return setState("off");
+      // Anmeldung bei jedem Besuch mit dem Server abgleichen
+      await saveOnServer(sub);
+      setState("on");
+    })().catch((e) => {
+      setError((e as Error).message);
+      setState("off");
+    });
+  }, [publicKey]);
 
   async function enable() {
     setError(null);
@@ -40,12 +71,7 @@ export function PushToggle({ publicKey }: { publicKey: string }) {
       const sub =
         (await reg.pushManager.getSubscription()) ??
         (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(publicKey) }));
-      const res = await fetch("/api/push/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(sub.toJSON()),
-      });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? "Anmeldung fehlgeschlagen");
+      await saveOnServer(sub);
       setState("on");
     } catch (e) {
       setError((e as Error).message);
