@@ -60,7 +60,16 @@ export default async function WeeklyPlanPage({ searchParams }: { searchParams: S
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Wochenplan" subtitle="Feste Trainingszeiten je Saison" />
+      <PageHeader
+        title="Wochenplan"
+        subtitle="Feste Trainingszeiten je Saison"
+        actions={
+          <>
+            <a className="btn-secondary btn-sm" href={`/admin/wochenplan/export?saison=${seasonId}&vereine=TSV,JFV`}>⬇ Excel (RWI-Liste TSV + JFV)</a>
+            <a className="btn-secondary btn-sm" href={`/admin/wochenplan/export?saison=${seasonId}&vereine=${clubs.map((c) => c.shortName).join(",")}`}>⬇ Excel (alle Vereine)</a>
+          </>
+        }
+      />
       <Flash ok={get("ok")} fehler={get("fehler")} />
       <div className="flex flex-wrap items-center gap-1">
         {allSeasons.map((s) => <TabLink key={s.id} href={`/admin/wochenplan?saison=${s.id}`} active={s.id === seasonId}>{s.name}</TabLink>)}
