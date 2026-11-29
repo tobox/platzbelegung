@@ -66,6 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <NavLink href="/heute">Heute</NavLink>
               <NavLink href="/spiele">Spiele</NavLink>
               <NavLink href="/teams">Teams</NavLink>
+              <NavLink href="/faq">FAQ</NavLink>
               {user && <NavLink href="/trainer">Mein Bereich</NavLink>}
               {user?.role === "ADMIN" && <NavLink href="/admin">Verwaltung</NavLink>}
             </div>
