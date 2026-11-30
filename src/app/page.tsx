@@ -55,7 +55,6 @@ export default async function WeekPage({ searchParams }: { searchParams: SP }) {
       <nav className="grid grid-cols-7 gap-1 sm:flex sm:flex-wrap" aria-label="Wochentag">
           {Array.from({ length: 7 }, (_, i) => {
             const d = addDays(monday, i);
-            const count = all.filter((e) => e.date === d && !e.cancelled).length;
             return (
               <Link
                 key={d}
@@ -70,7 +69,6 @@ export default async function WeekPage({ searchParams }: { searchParams: SP }) {
                   {d === now && " •"}
                 </span>
                 <span className="sm:hidden">{formatDate(d, { weekday: undefined, month: undefined }).replace(/\.$/, "")}.</span>
-                <span className={`hidden text-[10px] sm:block ${d === date ? "text-white/80" : "text-slate-400"}`}>{count} Belegungen</span>
                 {(publicHoliday(d) || schoolHoliday(d)) && (
                   <span title={publicHoliday(d) ?? "Schulferien"} className={`mt-0.5 max-w-full truncate rounded px-1 text-[10px] font-medium ${publicHoliday(d) ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>
                     {publicHoliday(d) ?? "Ferien"}

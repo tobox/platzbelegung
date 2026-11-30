@@ -4,6 +4,8 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { OPERATOR } from "@/lib/legal";
 import { RegisterSW } from "@/components/RegisterSW";
+import { MainNav } from "@/components/MainNav";
+import { mainNav } from "@/lib/nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -56,18 +58,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               )}
             </div>
           </div>
-          <nav className="bg-brand-700">
-            <div className="mx-auto flex max-w-[1600px] flex-wrap gap-0.5 px-2 text-sm font-medium">
-              <NavLink href="/">Woche</NavLink>
-              <NavLink href="/heute">Heute</NavLink>
-              <NavLink href="/spiele">Spiele</NavLink>
-              <NavLink href="/teams">Teams</NavLink>
-              <NavLink href="/faq">FAQ</NavLink>
-              {user && <NavLink href="/trainer">Mein Bereich</NavLink>}
-              {user && <NavLink href="/reservierungen">Reservierungen</NavLink>}
-              {user?.role === "ADMIN" && <NavLink href="/admin">Verwaltung</NavLink>}
-            </div>
-          </nav>
+          <MainNav groups={mainNav(user)} />
         </header>
         <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5">{children}</main>
         <footer className="mt-8 bg-ink text-sm text-neutral-300">
@@ -83,13 +74,5 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </footer>
       </body>
     </html>
-  );
-}
-
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link href={href} className="px-3 py-2 text-white/90 uppercase tracking-wide hover:bg-brand-800 hover:text-white">
-      {children}
-    </Link>
   );
 }
