@@ -36,7 +36,7 @@ export function MainNav({ groups }: { groups: NavGroup[] }) {
     }`;
 
   return (
-    <nav ref={ref} className="relative bg-brand-700">
+    <nav ref={ref} className="relative z-50 bg-brand-700">
       <div className="mx-auto flex max-w-[1600px] sm:gap-0.5 sm:px-2">
         {groups.map((g, i) => {
           const active = g.href ? isActive(path, g.href) : !!g.items?.some(([h]) => isActive(path, h));

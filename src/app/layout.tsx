@@ -40,11 +40,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="flex min-h-screen flex-col">
         <RegisterSW />
         <header className="border-t-4 border-[var(--color-accent)] bg-white shadow-sm">
-          <div className="mx-auto flex max-w-[1600px] items-center gap-x-3 px-4 py-1.5 sm:gap-x-6 sm:py-2">
+          <div className="mx-auto flex max-w-[1600px] items-center gap-x-2 px-3 sm:px-4 py-1.5 sm:gap-x-6 sm:py-2">
             <Link href="/" className="flex items-center gap-3">
               <Image src={theme.logo} alt={theme.alt} width={44} height={50} priority unoptimized className="h-9 w-auto sm:h-12" />
               <span className="leading-tight">
-                <span className="block text-[15px] font-bold tracking-tight whitespace-nowrap text-brand-700 uppercase sm:text-lg">Fußball in Bensheim</span>
+                <span className="block text-[14px] font-bold tracking-tight whitespace-nowrap text-brand-700 uppercase sm:text-lg">
+                  Fußball in Bensheim
+                  <span className="relative -top-2 ml-1 inline-block rounded-md rounded-bl-none bg-amber-400 px-1.5 py-px align-middle text-[10px] font-bold tracking-normal text-slate-900 normal-case shadow-sm sm:text-[11px]">
+                    Beta
+                  </span>
+                </span>
               </span>
             </Link>
             <div className="ml-auto flex items-center gap-2 text-sm">

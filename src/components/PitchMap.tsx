@@ -127,7 +127,7 @@ export function PitchMap({ items: PITCHES, pagePath, zoomButtons = true }: { ite
           </>
         )}
       </div>
-      <div className="relative overflow-hidden rounded-lg border border-slate-200">
+      <div className="relative isolate z-0 overflow-hidden rounded-lg border border-slate-200">
         <div ref={box} className="h-[65vh] min-h-80 w-full bg-slate-100" />
         {sel && (
           <div className="absolute inset-x-2 bottom-2 z-[1000] rounded-lg border border-slate-200 bg-white p-4 shadow-xl sm:inset-x-auto sm:right-3 sm:bottom-3 sm:w-96">
