@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { OPERATOR } from "@/lib/legal";
-import { logoutAction } from "./actions/auth";
 import { RegisterSW } from "@/components/RegisterSW";
 import "./globals.css";
 
@@ -26,11 +25,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="flex min-h-screen flex-col">
         <RegisterSW />
         <header className="border-t-4 border-brand-700 bg-white shadow-sm">
-          <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2">
+          <div className="mx-auto flex max-w-[1600px] items-center gap-x-3 px-4 py-1.5 sm:gap-x-6 sm:py-2">
             <Link href="/" className="flex items-center gap-3">
-              <Image src="/logo-tsv-auerbach.png" alt="TSV Rot-Weiß Auerbach 1881" width={44} height={50} priority unoptimized className="h-12 w-auto" />
+              <Image src="/logo-tsv-auerbach.png" alt="TSV Rot-Weiß Auerbach 1881" width={44} height={50} priority unoptimized className="h-9 w-auto sm:h-12" />
               <span className="leading-tight">
-                <span className="block text-lg font-bold tracking-tight text-brand-700 uppercase">Fußball in Bensheim</span>
+                <span className="block text-base font-bold tracking-tight text-brand-700 uppercase sm:text-lg">Fußball in Bensheim</span>
               </span>
             </Link>
             <div className="ml-auto flex items-center gap-2 text-sm">
@@ -39,19 +38,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <Link
                     href="/konto"
                     title="Mein Konto: Benachrichtigungen, Telefonnummer, Passwort"
-                    className="flex items-center gap-2 rounded-full border border-neutral-300 py-0.5 pr-3 pl-0.5 text-neutral-800 hover:border-brand-700 hover:bg-neutral-50"
+                    className="flex items-center gap-2 rounded-full border border-neutral-300 p-0.5 sm:pr-3 text-neutral-800 hover:border-brand-700 hover:bg-neutral-50"
                   >
                     <span className="flex size-7 items-center justify-center rounded-full bg-brand-700 text-xs font-bold text-white" aria-hidden>
                       {user.name.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase()}
                     </span>
-                    <span className="leading-tight">
+                    <span className="hidden leading-tight sm:block">
                       <span className="block max-w-24 truncate font-medium sm:max-w-40">{user.name.trim().split(/\s+/)[0]}</span>
                       <span className="block text-[10px] text-neutral-500">Mein Konto ⚙</span>
                     </span>
                   </Link>
-                  <form action={logoutAction}>
-                    <button className="rounded border border-neutral-300 px-2 py-1 text-neutral-700 hover:bg-neutral-100">Abmelden</button>
-                  </form>
                 </>
               ) : (
                 <Link href="/login" className="rounded bg-brand-700 px-3 py-1.5 font-medium text-white hover:bg-brand-800">

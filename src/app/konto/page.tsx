@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { pushSubscriptions } from "@/db/schema";
 import { pushEnabled, vapidPublicKey } from "@/lib/push";
-import { changePasswordAction, sendTestPushAction, updatePhoneAction, updatePushPrefsAction } from "../actions/auth";
+import { changePasswordAction, logoutAction, sendTestPushAction, updatePhoneAction, updatePushPrefsAction } from "../actions/auth";
 
 export const metadata = { title: "Konto" };
 
@@ -15,7 +15,15 @@ export default async function AccountPage({ searchParams }: { searchParams: SP }
   const { get } = await readParams(searchParams);
   return (
     <div className="mx-auto max-w-md">
-      <PageHeader title="Mein Konto" subtitle={`${user.name} · ${user.email}`} />
+      <PageHeader
+        title="Mein Konto"
+        subtitle={`${user.name} · ${user.email}`}
+        actions={
+          <form action={logoutAction}>
+            <button className="btn-secondary">Abmelden</button>
+          </form>
+        }
+      />
       <Flash ok={get("ok")} fehler={get("fehler")} />
       {(user.mustChangePassword || get("erstanmeldung")) && !get("ok") && (
         <div className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
