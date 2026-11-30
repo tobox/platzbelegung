@@ -9,14 +9,14 @@ export interface Pitch {
   /** Name des Platzes in der App (fields.name) */
   field: string;
   name: string;
-  surface: "Kunstrasen" | "Rasen";
+  surface: "Kunstrasen" | "Rasen" | "Halle";
   /** offizielle Spielstätte im DFBnet / fussball.de */
   dfb: string | null;
   address: string;
-  venue: "Weiherhaus" | "Berliner Ring";
+  venue: "Weiherhaus" | "Berliner Ring" | "Hallen";
   small: boolean;
   /** ungefähre Maße in m */
-  size: [number, number];
+  size: [number, number] | null;
   outline: LatLng[];
   halves: [LatLng[], LatLng[]] | null;
 }

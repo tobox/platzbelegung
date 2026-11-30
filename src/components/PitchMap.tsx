@@ -3,9 +3,9 @@
 import "leaflet/dist/leaflet.css";
 import { useEffect, useRef, useState } from "react";
 import type { Map as LMap, Polygon } from "leaflet";
-import { PITCHES, type Pitch } from "@/lib/pitches";
+import { type Pitch } from "@/lib/pitches";
 
-const COLORS = { Kunstrasen: "#15803d", Rasen: "#65a30d" } as const;
+const COLORS = { Kunstrasen: "#15803d", Rasen: "#65a30d", Halle: "#2563eb" } as const;
 
 const center = (pts: [number, number][]): [number, number] => [
   pts.reduce((s, p) => s + p[0], 0) / pts.length,
@@ -23,7 +23,7 @@ export function routeLinks(p: Pitch) {
   };
 }
 
-export function PitchMap() {
+export function PitchMap({ items: PITCHES, pagePath, zoomButtons = true }: { items: Pitch[]; pagePath: string; zoomButtons?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<LMap | null>(null);
   const shapes = useRef(new Map<string, Polygon[]>());
@@ -62,10 +62,8 @@ export function PitchMap() {
             parts.push(poly);
           });
         }
-        L.tooltip({ permanent: true, direction: "center", className: "pitch-label", interactive: false })
-          .setLatLng(p.halves ? center([...p.outline]) : center(p.outline))
-          .setContent(p.short)
-          .addTo(m);
+        // Beschriftung gehört zum Umriss und ist mit antippbar (wichtig bei kleinen Hallen)
+        outline.bindTooltip(p.short, { permanent: true, direction: "center", className: "pitch-label", interactive: true });
         shapes.current.set(p.key, parts);
       }
       // Beschriftungen erst ab passender Zoomstufe, damit nichts überlappt
@@ -85,6 +83,7 @@ export function PitchMap() {
       map.current?.remove();
       map.current = null;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- Karte wird einmalig aufgebaut
   }, []);
 
   function highlight(key: string) {
@@ -98,7 +97,7 @@ export function PitchMap() {
 
   async function share(p: Pitch) {
     const links = routeLinks(p);
-    const url = `${location.origin}/karte#${p.key}`;
+    const url = `${location.origin}${pagePath}#${p.key}`;
     const text = `${p.name}${p.dfb ? ` (DFBnet: ${p.dfb})` : ""}\n${p.address}\nRoute: ${links.google}`;
     try {
       if (navigator.share) {
@@ -116,13 +115,17 @@ export function PitchMap() {
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <button className="btn-secondary btn-sm" onClick={() => zoomTo("Weiherhaus")}>Weiherhaus</button>
-        <button className="btn-secondary btn-sm" onClick={() => zoomTo("Berliner Ring")}>Berliner Ring</button>
-        <span className="ml-auto flex items-center gap-3 text-xs text-slate-500">
-          <span className="inline-flex items-center gap-1"><span className="size-3 rounded-sm" style={{ background: COLORS.Kunstrasen }} /> Kunstrasen</span>
-          <span className="inline-flex items-center gap-1"><span className="size-3 rounded-sm" style={{ background: COLORS.Rasen }} /> Rasen</span>
-          <span>1 = Nord-, 2 = Südhälfte</span>
-        </span>
+        {zoomButtons && (
+          <>
+            <button className="btn-secondary btn-sm" onClick={() => zoomTo("Weiherhaus")}>Weiherhaus</button>
+            <button className="btn-secondary btn-sm" onClick={() => zoomTo("Berliner Ring")}>Berliner Ring</button>
+            <span className="ml-auto flex items-center gap-3 text-xs text-slate-500">
+              <span className="inline-flex items-center gap-1"><span className="size-3 rounded-sm" style={{ background: COLORS.Kunstrasen }} /> Kunstrasen</span>
+              <span className="inline-flex items-center gap-1"><span className="size-3 rounded-sm" style={{ background: COLORS.Rasen }} /> Rasen</span>
+              <span>1 = Nord-, 2 = Südhälfte</span>
+            </span>
+          </>
+        )}
       </div>
       <div className="relative overflow-hidden rounded-lg border border-slate-200">
         <div ref={box} className="h-[65vh] min-h-80 w-full bg-slate-100" />
@@ -135,8 +138,8 @@ export function PitchMap() {
             </div>
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt className="text-slate-500">Adresse</dt><dd>{sel.address}</dd>
-              <dt className="text-slate-500">DFBnet</dt><dd>{sel.dfb ?? <span className="text-slate-400">– (keine offizielle Spielstätte)</span>}</dd>
-              <dt className="text-slate-500">Platz</dt><dd>{sel.surface}, ca. {Math.max(...sel.size)} × {Math.min(...sel.size)} m{sel.halves ? " · Hälfte 1 Nord, 2 Süd" : ""}</dd>
+              {sel.surface !== "Halle" && <><dt className="text-slate-500">DFBnet</dt><dd>{sel.dfb ?? <span className="text-slate-400">– (keine offizielle Spielstätte)</span>}</dd></>}
+              {sel.size && <><dt className="text-slate-500">Platz</dt><dd>{sel.surface}, ca. {Math.max(...sel.size)} × {Math.min(...sel.size)} m{sel.halves ? " · Hälfte 1 Nord, 2 Süd" : ""}</dd></>}
             </dl>
             <div className="mt-3 flex flex-wrap gap-2">
               <a className="btn btn-sm" href={routeLinks(sel).google} target="_blank" rel="noopener noreferrer">Route (Google)</a>
@@ -146,7 +149,7 @@ export function PitchMap() {
           </div>
         )}
       </div>
-      <p className="text-xs text-slate-500">Auf einen Platz tippen für Adresse, DFBnet-Namen und Route. Jeder Platz hat einen eigenen Link zum Teilen.</p>
+      <p className="text-xs text-slate-500">{zoomButtons ? "Auf einen Platz tippen für Adresse, DFBnet-Namen und Route. Jeder Platz hat" : "Auf eine Halle tippen für Adresse und Route. Jede Halle hat"} einen eigenen Link zum Teilen.</p>
     </div>
   );
 }

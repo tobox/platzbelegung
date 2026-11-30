@@ -20,13 +20,18 @@ export function mainNav(user: { role: string } | null): NavGroup[] {
   const groups: NavGroup[] = [
     {
       label: "Belegungen",
-      // Hallen und Kabinen folgen, sobald es sie gibt
-      items: user ? [["/", "Plätze"], ["/raeume", "Räume"], ["/bus", "Bus"]] : [["/", "Plätze"]],
+      items: [
+        ["/", "Plätze"],
+        ["/hallen", "Hallen (Winter)"],
+        ["/hallen/weihnachten", "GGEW-Halle Weihnachtsferien"],
+        ...(user ? ([["/raeume", "Räume"], ["/bus", "Bus"]] as const) : []),
+        // Kabinen folgen
+      ],
     },
     { label: "Spiele", href: "/spiele" },
   ];
   if (user) groups.push({ label: "Mein Bereich", short: "Trainer", href: "/trainer" });
-  groups.push({ label: "Infos", items: [["/teams", "Teams"], ["/karte", "Plätze & Anfahrt"], ["/faq", "FAQ"]] });
+  groups.push({ label: "Infos", items: [["/teams", "Teams"], ["/karte", "Plätze & Anfahrt"], ["/hallen-karte", "Hallen & Anfahrt"], ["/app", "App"], ["/faq", "FAQ"]] });
   if (user?.role === "ADMIN") groups.push({ label: "Verwaltung", short: "Admin", items: ADMIN_LINKS });
   return groups;
 }

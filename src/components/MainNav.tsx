@@ -7,6 +7,10 @@ import type { NavGroup } from "@/lib/nav";
 
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
 
+/** längster passender Menüeintrag (damit /hallen nicht auch bei /hallen/weihnachten markiert ist) */
+const best = (path: string, items: readonly (readonly [string, string])[]) =>
+  items.map(([h]) => h).filter((h) => isActive(path, h)).sort((a, b) => b.length - a.length)[0];
+
 export function MainNav({ groups }: { groups: NavGroup[] }) {
   const path = usePathname();
   const [open, setOpen] = useState<number | null>(null);
@@ -64,7 +68,7 @@ export function MainNav({ groups }: { groups: NavGroup[] }) {
                       href={href}
                       onClick={() => setOpen(null)}
                       className={`block px-4 py-3 text-[15px] sm:py-2 sm:text-sm ${
-                        isActive(path, href) && (href !== "/admin" || path === "/admin") ? "bg-brand-700/10 font-semibold text-brand-700" : "text-slate-800 hover:bg-slate-100"
+                        best(path, g.items!) === href ? "bg-brand-700/10 font-semibold text-brand-700" : "text-slate-800 hover:bg-slate-100"
                       }`}
                     >
                       {text}
