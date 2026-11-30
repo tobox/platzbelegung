@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, ne, or } from "drizzle-orm";
+import { and, eq, isNull, ne, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import {
@@ -383,4 +383,16 @@ export async function saveMatchAction(f: FormData) {
     .where(eq(matches.id, id))
     .run();
   done(r, "Spiel angepasst (wird beim Import nicht mehr überschrieben).");
+}
+
+/** Alle noch nicht zugeordneten Spielorte auf „fremder Platz (ignorieren)“ setzen. */
+export async function ignoreAllOpenVenuesAction(f: FormData) {
+  await requireAdmin();
+  const r = ret(f, "/admin/spiele");
+  const res = db
+    .update(venueMappings)
+    .set({ ignore: true, fieldId: null })
+    .where(and(isNull(venueMappings.fieldId), eq(venueMappings.ignore, false)))
+    .run();
+  done(r, `${res.changes} Spielorte als fremder Platz markiert.`);
 }

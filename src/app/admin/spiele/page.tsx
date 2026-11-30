@@ -2,12 +2,13 @@ import { and, asc, desc, gte, isNotNull, lte } from "drizzle-orm";
 import { Card, Empty, Flash, PageHeader, ReturnTo, TabLink } from "@/components/ui";
 import { db } from "@/db";
 import { importRuns, matches, venueMappings } from "@/db/schema";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { getMasterData } from "@/lib/data";
 import { ageGroupLabel } from "@/lib/ageGroup";
 import { maskLabel, PART_OPTIONS } from "@/lib/fieldParts";
 import { readParams, type SP } from "@/lib/searchParams";
 import { addDays, formatDate, today } from "@/lib/time";
-import { runImportAction, saveMatchAction, saveVenueMappingAction } from "../../actions/admin";
+import { ignoreAllOpenVenuesAction, runImportAction, saveMatchAction, saveVenueMappingAction } from "../../actions/admin";
 
 export const metadata = { title: "Spiele & Import" };
 
@@ -78,7 +79,22 @@ export default async function MatchAdminPage({ searchParams }: { searchParams: S
       </Card>
 
       <section id="spielorte">
-        <Card title={`Spielorte ohne Zuordnung (${open.length})`}>
+        <Card
+          title={`Spielorte ohne Zuordnung (${open.length})`}
+          actions={
+            open.length > 0 && (
+              <form action={ignoreAllOpenVenuesAction}>
+                <ReturnTo path="/admin/spiele#spielorte" />
+                <ConfirmSubmit
+                  className="btn-secondary btn-sm"
+                  message={`Wirklich alle ${open.length} Spielorte ohne Zuordnung als „fremder Platz“ markieren? Sie erscheinen dann nicht mehr in dieser Liste (lassen sich aber unter „Zugeordnete Spielorte und ignorierte“ wieder ändern).`}
+                >
+                  Alle als fremder Platz ignorieren
+                </ConfirmSubmit>
+              </form>
+            )
+          }
+        >
           {open.length === 0 ? <Empty>Alle Spielorte sind zugeordnet.</Empty> : (
             <div className="divide-y divide-slate-100">{open.map((m) => <MappingForm key={m.venueKey} m={m} />)}</div>
           )}
