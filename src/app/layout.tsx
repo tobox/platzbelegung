@@ -6,6 +6,10 @@ import { OPERATOR } from "@/lib/legal";
 import { RegisterSW } from "@/components/RegisterSW";
 import { MainNav } from "@/components/MainNav";
 import { mainNav } from "@/lib/nav";
+import { themeFor, themeStyle } from "@/lib/clubTheme";
+import { db } from "@/db";
+import { clubs } from "@/db/schema";
+import { eq } from "drizzle-orm";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,21 +19,30 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Platzbelegung", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#cc0001" };
+async function currentTheme() {
+  const user = await getCurrentUser();
+  const club = user?.clubId ? db.select({ shortName: clubs.shortName }).from(clubs).where(eq(clubs.id, user.clubId)).get() : undefined;
+  return { user, theme: themeFor(club?.shortName) };
+}
+
+export async function generateViewport(): Promise<Viewport> {
+  const { theme } = await currentTheme();
+  return { width: "device-width", initialScale: 1, themeColor: theme.brand[700] };
+}
 
 export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const user = await getCurrentUser();
+  const { user, theme } = await currentTheme();
   return (
     // suppressHydrationWarning: Browser-Erweiterungen setzen oft eigene Klassen auf <html>
-    <html lang="de" suppressHydrationWarning>
+    <html lang="de" suppressHydrationWarning style={themeStyle(theme) as React.CSSProperties}>
       <body className="flex min-h-screen flex-col">
         <RegisterSW />
-        <header className="border-t-4 border-brand-700 bg-white shadow-sm">
+        <header className="border-t-4 border-[var(--color-accent)] bg-white shadow-sm">
           <div className="mx-auto flex max-w-[1600px] items-center gap-x-3 px-4 py-1.5 sm:gap-x-6 sm:py-2">
             <Link href="/" className="flex items-center gap-3">
-              <Image src="/logo-tsv-auerbach.png" alt="TSV Rot-Weiß Auerbach 1881" width={44} height={50} priority unoptimized className="h-9 w-auto sm:h-12" />
+              <Image src={theme.logo} alt={theme.alt} width={44} height={50} priority unoptimized className="h-9 w-auto sm:h-12" />
               <span className="leading-tight">
                 <span className="block text-[15px] font-bold tracking-tight whitespace-nowrap text-brand-700 uppercase sm:text-lg">Fußball in Bensheim</span>
               </span>

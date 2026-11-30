@@ -84,7 +84,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
                       )}
                       {m.homeTeamName}
                       {m.homeScore != null && m.awayScore != null ? (
-                        <span className="mx-1.5 rounded bg-[#cc0001] px-1.5 py-0.5 font-mono text-xs font-bold text-white tabular-nums">
+                        <span className="mx-1.5 rounded bg-brand-700 px-1.5 py-0.5 font-mono text-xs font-bold text-white tabular-nums">
                           {m.homeScore}:{m.awayScore}
                         </span>
                       ) : (
@@ -97,7 +97,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
                       {field ? `${field.name} · ${maskLabel(m.quarterMask)}` : m.venueText ?? "Spielort offen"}
                     </span>
                     {m.url && (
-                      <a href={m.url} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-[#cc0001] hover:underline">
+                      <a href={m.url} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-brand-700 hover:underline">
                         fussball.de ↗
                       </a>
                     )}

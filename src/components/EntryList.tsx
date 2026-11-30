@@ -48,7 +48,7 @@ export function EntryList({
                     {e.kind === "match" && "⚽ "}
                     {e.ageLabel && <span className="mr-1.5 rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-semibold text-white">{e.ageLabel}</span>}
                     {e.kind !== "match" && e.teamId ? (
-                      <a href={`/teams/${e.teamId}`} className="hover:text-[#cc0001] hover:underline">{e.title}</a>
+                      <a href={`/teams/${e.teamId}`} className="hover:text-brand-700 hover:underline">{e.title}</a>
                     ) : (
                       e.title
                     )}
@@ -63,7 +63,7 @@ export function EntryList({
                     </span>
                   )}
                   {e.url && (
-                    <a href={e.url} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-[#cc0001] hover:underline">
+                    <a href={e.url} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-brand-700 hover:underline">
                       fussball.de ↗
                     </a>
                   )}

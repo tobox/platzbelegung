@@ -10,6 +10,7 @@ export const CLUBS = [
   { name: "FC 07 Bensheim", shortName: "FC07", fussballDeClubId: "00ES8GNA0G000003VV0AG08LVUPGND5I", color: "#6b7280" },
   { name: "FC Italia/SKV Amed Bensheim", shortName: "Italia", fussballDeClubId: "00ES8GNA0G000005VV0AG08LVUPGND5I", color: "#c55a11" },
   { name: "FSG Bensheim", shortName: "FSG", fussballDeClubId: "00ES8GNA0G000004VV0AG08LVUPGND5I", color: "#4f81bd" },
+  { name: "VfR Fehlheim", shortName: "Fehlheim", fussballDeClubId: null, color: "#15803d" },
 ];
 
 type FieldSeed = {

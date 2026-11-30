@@ -57,7 +57,7 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
       <Card title="Trainer">
         {!user ? (
           <p className="text-sm text-slate-500">
-            Namen und Kontaktdaten der Trainer sind nur nach dem <a href={`/login?next=${returnTo}`} className="text-[#cc0001] underline">Anmelden</a> sichtbar.
+            Namen und Kontaktdaten der Trainer sind nur nach dem <a href={`/login?next=${returnTo}`} className="text-brand-700 underline">Anmelden</a> sichtbar.
           </p>
         ) : trainers.length === 0 ? (
           <Empty>Für dieses Team ist noch kein Trainer eingetragen.</Empty>
