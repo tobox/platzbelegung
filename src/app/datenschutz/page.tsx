@@ -75,6 +75,15 @@ export default function PrivacyPage() {
           verarbeitet.
         </p>
 
+        <h3>Kartendarstellung (Plätze &amp; Anfahrt)</h3>
+        <p>
+          Die Seite „Plätze &amp; Anfahrt“ lädt Kartenkacheln von OpenStreetMap (OpenStreetMap Foundation, St John’s Innovation
+          Centre, Cowley Road, Cambridge, CB4 0WS, Großbritannien). Dabei wird Ihre IP-Adresse an deren Server übermittelt; das ist
+          technisch nötig, um die Karte anzuzeigen (Art. 6 Abs. 1 lit. f DSGVO). Die Kacheln werden nur auf dieser Seite geladen.
+          Die Knöpfe „Route“ und „Apple Karten“ öffnen erst nach Antippen den jeweiligen Kartendienst. Details:{" "}
+          <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung der OSMF</a>.
+        </p>
+
         <h2>7. Speicherort und Empfänger</h2>
         <p>
           Die Daten werden in einer Datenbank auf einem vom Betreiber betriebenen Server gespeichert und nicht an Dritte

@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/" className="flex items-center gap-3">
               <Image src="/logo-tsv-auerbach.png" alt="TSV Rot-Weiß Auerbach 1881" width={44} height={50} priority unoptimized className="h-9 w-auto sm:h-12" />
               <span className="leading-tight">
-                <span className="block text-base font-bold tracking-tight text-brand-700 uppercase sm:text-lg">Fußball in Bensheim</span>
+                <span className="block text-[15px] font-bold tracking-tight whitespace-nowrap text-brand-700 uppercase sm:text-lg">Fußball in Bensheim</span>
               </span>
             </Link>
             <div className="ml-auto flex items-center gap-2 text-sm">
@@ -52,7 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   </Link>
                 </>
               ) : (
-                <Link href="/login" className="rounded bg-brand-700 px-3 py-1.5 font-medium text-white hover:bg-brand-800">
+                <Link href="/login" className="rounded bg-brand-700 px-2.5 py-1 font-medium whitespace-nowrap text-white hover:bg-brand-800 sm:px-3 sm:py-1.5">
                   Anmelden
                 </Link>
               )}

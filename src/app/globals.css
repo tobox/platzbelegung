@@ -100,3 +100,17 @@ a {
 
 /* angefragte Reservierungen schraffiert */
 .res-pending { background-image: repeating-linear-gradient(135deg, rgb(241 245 249) 0 6px, white 6px 12px); }
+
+/* Karte: Platzbeschriftungen */
+.leaflet-tooltip.pitch-label {
+  background: rgb(255 255 255 / 0.92); border: 0; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  font-weight: 700; font-size: 12px; padding: 1px 6px; color: #111;
+}
+.leaflet-tooltip.pitch-half {
+  background: transparent; border: 0; box-shadow: none; color: #fff;
+  font-weight: 800; font-size: 15px; text-shadow: 0 0 3px rgb(0 0 0 / 0.7);
+}
+.leaflet-tooltip.pitch-label::before, .leaflet-tooltip.pitch-half::before { display: none; }
+.pitch-zoomed-out .leaflet-tooltip.pitch-half { display: none; }
+/* Hintergrundkarte etwas blasser, damit die Plätze hervortreten */
+.pitch-tiles { filter: saturate(0.45) brightness(1.05); }

@@ -22,7 +22,7 @@ export function mainNav(user: { role: string } | null): NavGroup[] {
     { label: "Spiele", href: "/spiele" },
   ];
   if (user) groups.push({ label: "Trainer", items: [["/trainer", "Mein Bereich"], ["/reservierungen", "Reservierungen"]] });
-  groups.push({ label: "Infos", items: [["/teams", "Teams"], ["/faq", "FAQ"]] });
+  groups.push({ label: "Infos", items: [["/teams", "Teams"], ["/karte", "Plätze & Anfahrt"], ["/faq", "FAQ"]] });
   if (user?.role === "ADMIN") groups.push({ label: "Verwaltung", short: "Admin", items: ADMIN_LINKS });
   return groups;
 }
