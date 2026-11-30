@@ -18,10 +18,14 @@ export interface NavGroup {
 
 export function mainNav(user: { role: string } | null): NavGroup[] {
   const groups: NavGroup[] = [
-    { label: "Platzbelegung", short: "Belegung", items: [["/", "Woche"], ["/heute", "Heute"]] },
+    {
+      label: "Belegungen",
+      // Hallen und Kabinen folgen, sobald es sie gibt
+      items: user ? [["/", "Plätze"], ["/raeume", "Räume"], ["/bus", "Bus"]] : [["/", "Plätze"]],
+    },
     { label: "Spiele", href: "/spiele" },
   ];
-  if (user) groups.push({ label: "Trainer", items: [["/trainer", "Mein Bereich"], ["/reservierungen", "Reservierungen"]] });
+  if (user) groups.push({ label: "Mein Bereich", short: "Trainer", href: "/trainer" });
   groups.push({ label: "Infos", items: [["/teams", "Teams"], ["/karte", "Plätze & Anfahrt"], ["/faq", "FAQ"]] });
   if (user?.role === "ADMIN") groups.push({ label: "Verwaltung", short: "Admin", items: ADMIN_LINKS });
   return groups;
