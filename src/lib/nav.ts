@@ -16,7 +16,7 @@ export interface NavGroup {
   items?: readonly (readonly [string, string])[];
 }
 
-export function mainNav(user: { role: string } | null): NavGroup[] {
+export function mainNav(user: { role: string } | null, opts: { reservations?: boolean } = {}): NavGroup[] {
   const groups: NavGroup[] = [
     {
       label: "Belegungen",
@@ -24,7 +24,7 @@ export function mainNav(user: { role: string } | null): NavGroup[] {
         ["/", "Plätze"],
         ["/hallen", "Hallen (Winter)"],
         ["/hallen/weihnachten", "GGEW-Halle Weihnachtsferien"],
-        ...(user ? ([["/raeume", "Räume"], ["/bus", "Bus"]] as const) : []),
+        ...(user && opts.reservations ? ([["/raeume", "Räume"], ["/bus", "Bus"]] as const) : []),
         // Kabinen folgen
       ],
     },

@@ -7,7 +7,7 @@ import { reservations, resources, teams } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
 import { back, safeReturnTo } from "@/lib/flash";
 import { notify } from "@/lib/push";
-import { approverIdsWith, canApprove, formatRange, isValidDateTime, overlappingWith } from "@/lib/reservations";
+import { approverIdsWith, canApprove, canUseReservations, formatRange, isValidDateTime, overlappingWith } from "@/lib/reservations";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const ret = (f: FormData) => safeReturnTo(f.get("returnTo"), "/reservierungen");
@@ -18,6 +18,7 @@ const URL = "/reservierungen";
 export async function requestReservationAction(f: FormData) {
   const user = await requireUser();
   const r = ret(f);
+  if (!canUseReservations(db, user)) back(r, "fehler", "Reservierungen sind derzeit nur für Trainer von TSV und JFV freigegeben.");
   const resourceId = Number(f.get("resourceId"));
   const teamId = Number(f.get("teamId")) || null;
   const purpose = str(f, "purpose").slice(0, 200);
@@ -79,6 +80,7 @@ export async function decideReservationAction(f: FormData) {
 export async function cancelReservationAction(f: FormData) {
   const user = await requireUser();
   const r = ret(f);
+  if (!canUseReservations(db, user) && !canApprove(user)) back(r, "fehler", "Keine Berechtigung.");
   const id = Number(f.get("id"));
   const res = db.select().from(reservations).where(eq(reservations.id, id)).get();
   if (!res) back(r, "fehler", "Reservierung nicht gefunden.");

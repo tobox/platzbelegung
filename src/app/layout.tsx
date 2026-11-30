@@ -7,6 +7,7 @@ import { RegisterSW } from "@/components/RegisterSW";
 import { MainNav } from "@/components/MainNav";
 import { mainNav } from "@/lib/nav";
 import { themeFor, themeStyle } from "@/lib/clubTheme";
+import { canUseReservations } from "@/lib/reservations";
 import { db } from "@/db";
 import { clubs } from "@/db/schema";
 import { eq } from "drizzle-orm";
@@ -76,7 +77,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               )}
             </div>
           </div>
-          <MainNav groups={mainNav(user)} />
+          <MainNav groups={mainNav(user, { reservations: canUseReservations(db, user) })} />
         </header>
         <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5">{children}</main>
         <footer className="mt-8 bg-ink text-sm text-neutral-300">

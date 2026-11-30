@@ -48,3 +48,23 @@ describe("Reservierungen", () => {
     expect(formatRange("2026-12-05T08:00", "2026-12-06T18:00")).toBe("Sa., 05.12. 08:00 – So., 06.12. 18:00");
   });
 });
+
+import { canUseReservations } from "@/lib/reservations";
+import { clubs, teams } from "@/db/schema";
+import { eq } from "drizzle-orm";
+describe("Zugang zu Reservierungen", () => {
+  it("nur TSV/JFV-Trainer, Admins und Berechtigte", () => {
+    const db = setup();
+    const id = (s: string) => db.select().from(clubs).where(eq(clubs.shortName, s)).get()!.id;
+    const fcTeam = db.insert(teams).values({ clubId: id("FC07"), name: "FC07 X" }).returning().get().id;
+    const tsvTeam = db.insert(teams).values({ clubId: id("TSV"), name: "TSV X" }).returning().get().id;
+    const u = (clubId: number | null, teamIds: number[], role = "TRAINER", can = false) => ({ role, clubId, teamIds, canApproveReservations: can });
+    expect(canUseReservations(db, u(id("TSV"), []))).toBe(true);
+    expect(canUseReservations(db, u(id("JFV"), []))).toBe(true);
+    expect(canUseReservations(db, u(id("FC07"), [fcTeam]))).toBe(false);
+    expect(canUseReservations(db, u(null, [tsvTeam]))).toBe(true);
+    expect(canUseReservations(db, u(id("Italia"), [], "ADMIN"))).toBe(true);
+    expect(canUseReservations(db, u(id("FSG"), [], "TRAINER", true))).toBe(true);
+    expect(canUseReservations(db, null)).toBe(false);
+  });
+});

@@ -1,6 +1,6 @@
 import { and, eq, inArray, lt, gt } from "drizzle-orm";
 import type { DB } from "@/db";
-import { reservations, users, type Reservation } from "@/db/schema";
+import { clubs, reservations, teams, users, type Reservation } from "@/db/schema";
 
 export const ACTIVE_STATUSES = ["angefragt", "bestaetigt"] as const;
 
@@ -48,4 +48,20 @@ export function formatRange(start: string, end: string): string {
   const [ed, et] = end.split("T");
   if (sd === ed) return st === "00:00" && et === "23:59" ? `${d(start)} ganztägig` : `${d(start)} ${st}–${et}`;
   return `${d(start)} ${st} – ${d(end)} ${et}`;
+}
+
+/** Vereine, deren Trainer Bus und Räume reservieren dürfen */
+export const RESERVATION_CLUBS = ["TSV", "JFV"];
+
+/** Admins und Berechtigte „Reservierungen“ immer; sonst Trainer mit Stammverein TSV/JFV oder einem TSV-/JFV-Team. */
+export function canUseReservations(
+  db: DB,
+  user: { role: string; clubId: number | null; teamIds: number[]; canApproveReservations?: boolean } | null | undefined,
+): boolean {
+  if (!user) return false;
+  if (canApprove(user)) return true;
+  const allowed = db.select({ id: clubs.id }).from(clubs).where(inArray(clubs.shortName, RESERVATION_CLUBS)).all().map((c) => c.id);
+  if (user.clubId && allowed.includes(user.clubId)) return true;
+  if (!user.teamIds.length || !allowed.length) return false;
+  return db.select({ id: teams.id }).from(teams).where(and(inArray(teams.id, user.teamIds), inArray(teams.clubId, allowed))).all().length > 0;
 }

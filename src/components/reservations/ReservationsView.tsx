@@ -4,7 +4,7 @@ import { Card, Empty, Flash, PageHeader, ReturnTo } from "@/components/ui";
 import { db } from "@/db";
 import { reservations, resources as resourcesTable, teams as teamsTable, users } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
-import { ACTIVE_STATUSES, canApprove, formatRange, overlappingWith, STATUS_LABEL } from "@/lib/reservations";
+import { ACTIVE_STATUSES, canApprove, canUseReservations, formatRange, overlappingWith, STATUS_LABEL } from "@/lib/reservations";
 import { readParams, type SP } from "@/lib/searchParams";
 import { addDays, eachDay, formatDate, isValidDate, startOfWeek, today } from "@/lib/time";
 import { cancelReservationAction, decideReservationAction, requestReservationAction } from "@/app/actions/reservations";
@@ -22,6 +22,15 @@ const isBus = (name: string) => /bus/i.test(name);
 export async function ReservationsView({ searchParams, kind }: { searchParams: SP; kind: ReservationKind }) {
   const K = KIND[kind];
   const user = await requireUser();
+  if (!canUseReservations(db, user))
+    return (
+      <div className="mx-auto max-w-xl space-y-3">
+        <PageHeader title={KIND[kind].title} />
+        <div className="rounded-md border border-slate-200 bg-white p-4 text-sm text-slate-600">
+          Bus und Räume können derzeit nur von Trainerinnen und Trainern des TSV Auerbach und der JFV Bensheim/Auerbach reserviert werden.
+        </div>
+      </div>
+    );
   const { get } = await readParams(searchParams);
   const w = get("woche");
   const weekStart = startOfWeek(w && isValidDate(w) ? w : today());
