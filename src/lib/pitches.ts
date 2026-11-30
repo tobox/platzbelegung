@@ -237,7 +237,7 @@ export const PITCHES: Pitch[] = [
   },
   {
     "key": "f5kr",
-    "short": "F5",
+    "short": "KSF TSV",
     "field": "Kleinspielfeld TSV (F5KR)",
     "name": "Kleinspielfeld TSV (F5KR)",
     "surface": "Kunstrasen",
@@ -271,7 +271,7 @@ export const PITCHES: Pitch[] = [
   },
   {
     "key": "ksf-fc07",
-    "short": "KS FC07",
+    "short": "KSF 07",
     "field": "Kleinspielfeld FC07",
     "name": "Kleinspielfeld FC 07",
     "surface": "Kunstrasen",
@@ -310,66 +310,66 @@ export const PITCHES: Pitch[] = [
     "name": "Übungswiese",
     "surface": "Rasen",
     "dfb": null,
-    "address": "Dammstr. 123, 64625 Bensheim",
+    "address": "Saarstr. 56, 64625 Bensheim",
     "venue": "Weiherhaus",
     "small": false,
     "size": [
-      171,
-      155
+      111,
+      131
     ],
     "outline": [
       [
-        49.6932906,
-        8.6124667
+        49.6934704,
+        8.6126258
       ],
       [
-        49.6937685,
-        8.6147254
+        49.693781,
+        8.614094
       ],
       [
-        49.6950883,
-        8.6140581
+        49.6949029,
+        8.6135267
       ],
       [
-        49.6946104,
-        8.6117993
+        49.6945922,
+        8.6120585
       ]
     ],
     "halves": [
       [
         [
-          49.6939505,
-          8.612133
+          49.6940313,
+          8.6123422
         ],
         [
-          49.6944284,
-          8.6143917
+          49.6943419,
+          8.6138104
         ],
         [
-          49.6950883,
-          8.6140581
+          49.6949029,
+          8.6135267
         ],
         [
-          49.6946104,
-          8.6117993
+          49.6945922,
+          8.6120585
         ]
       ],
       [
         [
-          49.6932906,
-          8.6124667
+          49.6934704,
+          8.6126258
         ],
         [
-          49.6937685,
-          8.6147254
+          49.693781,
+          8.614094
         ],
         [
-          49.6944284,
-          8.6143917
+          49.6943419,
+          8.6138104
         ],
         [
-          49.6939505,
-          8.612133
+          49.6940313,
+          8.6123422
         ]
       ]
     ]
