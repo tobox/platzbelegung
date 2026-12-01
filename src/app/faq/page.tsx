@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/ui";
 
-export const metadata = { title: "FAQ" };
+export const metadata = { title: "Neue Spieler / Spielerwechsel" };
 
 const LINKS = {
   eintritt: "https://tsv-auerbach.org/eintritt/",
@@ -90,7 +90,7 @@ function Step({ n, children }: { n: number; children: React.ReactNode }) {
 export default function FaqPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <PageHeader title="FAQ" subtitle="Häufige Fragen rund um den Fußball in Bensheim" />
+      <PageHeader title="Neue Spieler / Spielerwechsel" subtitle="Spielberechtigung beantragen – was ist zu tun?" />
 
       <nav className="card p-4 text-sm">
         <div className="mb-1 font-semibold">Inhalt</div>
