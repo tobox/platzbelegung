@@ -27,6 +27,19 @@ export function FlashMessage({ ok, fehler }: { ok?: string; fehler?: string }) {
     setChecked(true);
   }, [ok, fehler]);
 
+  // Startpasswort in der Meldung → Button zum Kopieren
+  const password = ok?.match(/Startpasswort(?: für [^:]+)?: (\S+?)(?=\s|$)/)?.[1];
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(password!);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt("Passwort kopieren:", password);
+    }
+  };
+
   const box = (inline: boolean) => (
     <div
       role="status"
@@ -36,6 +49,11 @@ export function FlashMessage({ ok, fehler }: { ok?: string; fehler?: string }) {
     >
       {fehler ? "⚠ " : "✓ "}
       {fehler ?? ok}
+      {password && !fehler && (
+        <button type="button" onClick={copy} className="ml-2 rounded border border-green-300 bg-white px-2 py-0.5 text-xs font-medium text-green-800 hover:bg-green-100">
+          {copied ? "✓ kopiert" : "📋 Passwort kopieren"}
+        </button>
+      )}
     </div>
   );
 

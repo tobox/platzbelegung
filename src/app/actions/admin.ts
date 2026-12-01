@@ -396,3 +396,38 @@ export async function ignoreAllOpenVenuesAction(f: FormData) {
     .run();
   done(r, `${res.changes} Spielorte als fremder Platz markiert.`);
 }
+
+/** Trainer-Import aus Google-Kontakten: legt Zugänge ohne angezeigtes Passwort an (Passwort später über „Passwort neu“ erzeugen). */
+export async function importTrainersAction(f: FormData) {
+  await requireAdmin();
+  const r = ret(f, "/admin/trainer");
+  let rows: { name: string; email: string; phone: string; club: string | null }[] = [];
+  try {
+    rows = JSON.parse(str(f, "rows"));
+  } catch {
+    back(r, "fehler", "Importdaten konnten nicht gelesen werden.");
+  }
+  const clubIdByShort = new Map(db.select().from(clubs).all().map((c) => [c.shortName, c.id]));
+  let created = 0, skipped = 0;
+  for (const row of rows.slice(0, 500)) {
+    const email = String(row.email ?? "").trim().toLowerCase();
+    const name = String(row.name ?? "").trim().slice(0, 100);
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || db.select().from(users).where(eq(users.email, email)).get()) {
+      skipped++;
+      continue;
+    }
+    db.insert(users)
+      .values({
+        name,
+        email,
+        phone: String(row.phone ?? "").trim().slice(0, 40) || null,
+        role: "TRAINER",
+        clubId: (row.club && clubIdByShort.get(row.club)) || null,
+        passwordHash: await hashPassword(generatePassword()),
+        mustChangePassword: true,
+      })
+      .run();
+    created++;
+  }
+  done(r, `${created} Trainer angelegt${skipped ? `, ${skipped} übersprungen (ohne gültige E-Mail oder schon vorhanden)` : ""}. Passwörter bei Bedarf über „Passwort neu“ erzeugen.`);
+}

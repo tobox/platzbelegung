@@ -130,7 +130,7 @@ export default async function TrainerAdminPage({ searchParams }: { searchParams:
         </table>
       </div>
 
-      <Card title="Neuen Trainer anlegen">
+      <Card title="Neuen Trainer anlegen" actions={<a href="/admin/trainer/import" className="btn-secondary btn-sm">⬆ Aus Google-Kontakten importieren</a>}>
         <form action={createUserAction} className="grid gap-3 md:grid-cols-4">
           <ReturnTo path={returnTo} />
           <div><label className="label">Name</label><input className="input" name="name" required /></div>
