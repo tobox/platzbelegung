@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { inArray } from "drizzle-orm";
 import { BookingForm } from "@/components/BookingForm";
 import { Card, ClubBadge, Empty, Flash, PageHeader, ReturnTo } from "@/components/ui";
@@ -102,7 +103,7 @@ export default async function TrainerPage({ searchParams }: { searchParams: SP }
                   <form action={deleteBookingAction}>
                     <ReturnTo path={returnTo} />
                     <input type="hidden" name="bookingId" value={e.bookingId} />
-                    <button className="btn-danger btn-sm">Buchung löschen</button>
+                    <ConfirmSubmit className="btn-danger btn-sm" message="Diese Buchung wirklich löschen?">Buchung löschen</ConfirmSubmit>
                   </form>
                 )}
               </li>

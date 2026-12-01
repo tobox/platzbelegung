@@ -1,4 +1,5 @@
 import { asc, count, desc, gte } from "drizzle-orm";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { Card, Empty, Flash, PageHeader, ReturnTo } from "@/components/ui";
 import { db } from "@/db";
 import { closures, seasons, trainingSlots } from "@/db/schema";
@@ -40,7 +41,7 @@ export default async function SeasonsPage({ searchParams }: { searchParams: SP }
                 <form action={deleteSeasonAction} className="mt-1">
                   <ReturnTo path={r} />
                   <input type="hidden" name="id" value={s.id} />
-                  <button className="text-xs text-red-700 hover:underline">Saison samt Wochenplan löschen</button>
+                  <ConfirmSubmit className="text-xs text-red-700 hover:underline" message={`Saison „${s.name}“ samt ALLEN Wochenplan-Einträgen wirklich löschen? Das lässt sich nicht rückgängig machen.`}>Saison samt Wochenplan löschen</ConfirmSubmit>
                 </form>
               </li>
             ))}
@@ -82,7 +83,7 @@ export default async function SeasonsPage({ searchParams }: { searchParams: SP }
                   <form action={deleteClosureAction}>
                     <ReturnTo path={r} />
                     <input type="hidden" name="id" value={c.id} />
-                    <button className="btn-danger btn-sm">Löschen</button>
+                    <ConfirmSubmit className="btn-danger btn-sm" message={`Sperrzeit „${c.reason}“ wirklich löschen?`}>Löschen</ConfirmSubmit>
                   </form>
                 </li>
               ))}

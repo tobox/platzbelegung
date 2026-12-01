@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { and, asc, gte, inArray, lt } from "drizzle-orm";
 import { Card, Empty, Flash, PageHeader, ReturnTo } from "@/components/ui";
 import { db } from "@/db";
@@ -265,7 +266,7 @@ function CancelButton({ id, returnTo }: { id: number; returnTo: string }) {
     <form action={cancelReservationAction} className="mt-2">
       <ReturnTo path={returnTo} />
       <input type="hidden" name="id" value={id} />
-      <button className="btn-secondary btn-sm">Stornieren</button>
+      <ConfirmSubmit className="btn-secondary btn-sm" message="Diese Reservierung wirklich stornieren?">Stornieren</ConfirmSubmit>
     </form>
   );
 }

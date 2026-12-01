@@ -1,4 +1,5 @@
 import { Card, Flash, PageHeader, ReturnTo } from "@/components/ui";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { getMasterData } from "@/lib/data";
 import { readParams, type SP } from "@/lib/searchParams";
 import { deleteClubAction, saveClubAction } from "../../actions/admin";
@@ -31,7 +32,7 @@ export default async function ClubsPage({ searchParams }: { searchParams: SP }) 
                 <form action={deleteClubAction}>
                   <ReturnTo path={r} />
                   <input type="hidden" name="id" value={c.id} />
-                  <button className="btn-danger btn-sm">Löschen</button>
+                  <ConfirmSubmit className="btn-danger btn-sm" message={`Verein „${c.name}“ wirklich löschen? Teams, Trainingszeiten und Zuordnungen dieses Vereins können dabei mit gelöscht werden.`}>Löschen</ConfirmSubmit>
                 </form>
               )}
             </div>

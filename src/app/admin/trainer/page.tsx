@@ -1,4 +1,5 @@
 import { asc } from "drizzle-orm";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { TeamPicker } from "@/components/TeamPicker";
 import { Card, Flash, PageHeader, ReturnTo, TabLink } from "@/components/ui";
 import { db } from "@/db";
@@ -118,7 +119,7 @@ export default async function TrainerAdminPage({ searchParams }: { searchParams:
                       <form action={deleteUserAction} className="inline">
                         <ReturnTo path={returnTo} />
                         <input type="hidden" name="id" value={u.id} />
-                        <button className="btn-danger btn-sm">Löschen</button>
+                        <ConfirmSubmit className="btn-danger btn-sm" message={`Zugang von ${u.name} wirklich löschen? Die Person kann sich danach nicht mehr anmelden.`}>Löschen</ConfirmSubmit>
                       </form>
                     )}
                   </td>

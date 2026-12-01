@@ -1,4 +1,5 @@
 import { Card, Flash, PageHeader, ReturnTo } from "@/components/ui";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { getMasterData } from "@/lib/data";
 import { readParams, type SP } from "@/lib/searchParams";
 import { deleteFieldAction, saveFieldAction, saveVenueAction } from "../../actions/admin";
@@ -54,7 +55,7 @@ export default async function FieldsPage({ searchParams }: { searchParams: SP })
               <form action={deleteFieldAction} className="mt-1">
                 <ReturnTo path={r} />
                 <input type="hidden" name="id" value={f.id} />
-                <button className="text-xs text-red-700 hover:underline">löschen (inkl. Wochenplan-Einträgen)</button>
+                <ConfirmSubmit className="text-xs text-red-700 hover:underline" message={`Platz „${f.name}“ wirklich löschen? Alle Wochenplan-Einträge auf diesem Platz werden mit gelöscht.`}>löschen (inkl. Wochenplan-Einträgen)</ConfirmSubmit>
               </form>
             </div>
           ))}

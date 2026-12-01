@@ -1,4 +1,5 @@
 import { and, asc, desc, eq } from "drizzle-orm";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { SlotForm } from "@/components/SlotForm";
 import { Card, Empty, Flash, PageHeader, ReturnTo, TabLink } from "@/components/ui";
 import { db } from "@/db";
@@ -127,7 +128,7 @@ export default async function WeeklyPlanPage({ searchParams }: { searchParams: S
                     <form action={deleteSlotAction} className="inline">
                       <ReturnTo path={returnTo} />
                       <input type="hidden" name="id" value={s.id} />
-                      <button className="btn-danger btn-sm">Löschen</button>
+                      <ConfirmSubmit className="btn-danger btn-sm" message={`Wochenplan-Eintrag ${team?.name ?? ""} ${WEEKDAYS[s.weekday - 1]} ${s.startTime}–${s.endTime} wirklich löschen?`}>Löschen</ConfirmSubmit>
                     </form>
                   </td>
                 </tr>

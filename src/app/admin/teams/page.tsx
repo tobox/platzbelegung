@@ -1,4 +1,5 @@
 import { count } from "drizzle-orm";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { Card, Flash, PageHeader, ReturnTo, TabLink } from "@/components/ui";
 import { db } from "@/db";
 import { matches, teamTrainers, trainingSlots, type Team } from "@/db/schema";
@@ -88,7 +89,7 @@ export default async function TeamsAdminPage({ searchParams }: { searchParams: S
                     <form action={deleteTeamAction} className="inline">
                       <ReturnTo path={returnTo} />
                       <input type="hidden" name="id" value={t.id} />
-                      <button className="btn-danger btn-sm" title="Löscht auch die Wochenplan-Einträge des Teams">Löschen</button>
+                      <ConfirmSubmit className="btn-danger btn-sm" message={`Team „${t.name}“ wirklich löschen? Alle Wochenplan-Einträge und Trainerzuordnungen des Teams werden mit gelöscht.`}>Löschen</ConfirmSubmit>
                     </form>
                   </td>
                 </tr>
