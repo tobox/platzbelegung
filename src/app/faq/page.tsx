@@ -1,4 +1,3 @@
-import { PageHeader } from "@/components/ui";
 
 export const metadata = { title: "Neue Spieler / Spielerwechsel" };
 
@@ -90,15 +89,6 @@ function Step({ n, children }: { n: number; children: React.ReactNode }) {
 export default function FaqPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <PageHeader title="Neue Spieler / Spielerwechsel" subtitle="Spielberechtigung beantragen – was ist zu tun?" />
-
-      <nav className="card p-4 text-sm">
-        <div className="mb-1 font-semibold">Inhalt</div>
-        <ul className="list-inside list-disc text-brand-700">
-          <li><a href="#neue-spieler" className="hover:underline">Neue Spieler im Verein – Spielberechtigung beantragen</a></li>
-        </ul>
-      </nav>
-
       <h2 id="neue-spieler" className="scroll-mt-4 border-b-2 border-brand-700 pb-1 text-lg font-bold">Neue Spieler im Verein</h2>
 
       <section className="card p-5">
