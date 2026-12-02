@@ -1,4 +1,6 @@
-# Platzbelegung Bensheim
+# Fußball in Bensheim
+
+Erreichbar unter https://fussball-bensheim.de (früher platzbelegung.tobox.de).
 
 Webanwendung für die gemeinsame Platzbelegung von JFV Bensheim/Auerbach, TSV Auerbach, FC 07 Bensheim, FC Italia/SKV Amed Bensheim und FSG Bensheim.
 
@@ -31,7 +33,7 @@ docker compose exec app npx tsx scripts/create-admin.ts admin@verein.de "Vorname
   ```
   Alternativ das Volume kopieren, während die App gestoppt ist.
 
-## Deployment auf den eigenen Server (platzbelegung.tobox.de)
+## Deployment auf den eigenen Server (fussball-bensheim.de)
 
 Ablauf: Ein Push auf `main` startet GitHub Actions. Dort laufen Tests, Typprüfung und Linter, danach wird das Docker-Image gebaut und in die GitHub Container Registry (ghcr.io) geschoben. Der Server lädt nur das fertige Image, gebaut wird dort nichts. Die App lauscht auf `127.0.0.1:3000`, und der vorhandene Webserver leitet die Domain dorthin weiter.
 
@@ -40,7 +42,7 @@ Ablauf: Ein Push auf `main` startet GitHub Actions. Dort laufen Tests, Typprüfu
 1. **GitHub:** Ein Repository anlegen und den Code nach `main` pushen. Die Action baut das Image `ghcr.io/tobox/platzbelegung`.
    Unter *GitHub → Packages → Paket → Package settings* die Sichtbarkeit auf *Public* stellen.
    Alternativ: Auf dem Server mit einem Token anmelden, das das Recht `read:packages` hat: `docker login ghcr.io`.
-2. **DNS:** Einen A- bzw. AAAA-Eintrag `platzbelegung.tobox.de` anlegen, der auf die IP des Servers zeigt.
+2. **DNS:** A- bzw. AAAA-Einträge für `fussball-bensheim.de` und `www.fussball-bensheim.de` anlegen, die auf die IP des Servers zeigen.
 3. **Server vorbereiten** (als root, `<user>` ist der Benutzer für Deployments):
    ```bash
    scp deploy/setup-server.sh root@SERVER:/tmp/ && ssh root@SERVER sh /tmp/setup-server.sh <user>
@@ -52,8 +54,10 @@ Ablauf: Ein Push auf `main` startet GitHub Actions. Dort laufen Tests, Typprüfu
    ```
 4. **Webserver:** Die passende Vorlage einrichten, `deploy/nginx.conf` oder `deploy/apache.conf`. Danach das HTTPS-Zertifikat holen:
    ```bash
-   certbot --nginx -d platzbelegung.tobox.de      # bzw. --apache
+   certbot --apache -d fussball-bensheim.de -d www.fussball-bensheim.de   # bzw. --nginx
    ```
+   `www.` wird per 301 auf die Adresse ohne www umgeleitet (siehe Vorlagen), damit Anmeldung, Push-Abos und die installierte App nur an einer Adresse hängen.
+   Verzeichnis (`/opt/platzbelegung`) und Image-Name (`ghcr.io/tobox/platzbelegung`) behalten ihren bisherigen Namen.
 
 ### Updates
 
