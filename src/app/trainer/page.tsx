@@ -13,7 +13,7 @@ import { readParams, type SP } from "@/lib/searchParams";
 import { addDays, formatDate, nowTime, today } from "@/lib/time";
 import { cancelTrainingAction, createBookingAction, deleteBookingAction, undoCancelAction } from "../actions/trainer";
 
-export const metadata = { title: "Mein Bereich" };
+export const metadata = { title: "Trainer" };
 
 const DAYS_AHEAD = 21;
 

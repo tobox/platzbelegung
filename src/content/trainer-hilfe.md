@@ -5,9 +5,9 @@
 
 Diese Funktionen gibt es nur nach dem **Anmelden**. Zugangsdaten vergibt die Platzverwaltung.
 
-## Mein Bereich
+## Trainer-Bereich
 
-Die Startseite für angemeldete Trainer, oben im Menü unter **Mein Bereich**.
+Die Startseite für angemeldete Trainer, oben im Menü unter **Trainer**.
 
 - **Deine Teams** – die dir zugeordneten Mannschaften. Fehlt ein Team, bitte an die Platzverwaltung wenden.
 - **Meine nächsten Trainings** – mit der Möglichkeit, ein Training **abzusagen und freizugeben**. Der Platz wird dann für andere Teams sichtbar frei. Eine Absage lässt sich wieder zurücknehmen.

@@ -40,12 +40,7 @@ export function MainNav({ groups }: { groups: NavGroup[] }) {
       <div className="mx-auto flex max-w-[1600px] sm:gap-0.5 sm:px-2">
         {groups.map((g, i) => {
           const active = g.href ? isActive(path, g.href) : !!g.items?.some(([h]) => isActive(path, h));
-          const label = (
-            <>
-              <span className="sm:hidden">{g.short ?? g.label}</span>
-              <span className="hidden sm:inline">{g.label}</span>
-            </>
-          );
+          const label = g.label;
           if (g.href) return <Link key={g.label} href={g.href} className={btn(active)}>{label}</Link>;
           return (
             <div key={g.label} className="flex flex-1 sm:relative sm:flex-none">
@@ -57,7 +52,7 @@ export function MainNav({ groups }: { groups: NavGroup[] }) {
                 onClick={() => setOpen(open === i ? null : i)}
               >
                 {label}
-                <span className={`text-[10px] transition-transform ${open === i ? "rotate-180" : ""}`} aria-hidden>▾</span>
+                <span className={`text-[15px] leading-none transition-transform ${open === i ? "rotate-180" : ""}`} aria-hidden>▾</span>
               </button>
               {open === i && (
                 <div role="menu" className="absolute inset-x-0 top-full z-50 border-b border-slate-200 bg-white py-1 shadow-lg sm:inset-x-auto sm:left-0 sm:min-w-56 sm:rounded-b-md sm:border">

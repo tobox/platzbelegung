@@ -11,7 +11,6 @@ export const ADMIN_LINKS = [
 
 export interface NavGroup {
   label: string;
-  short?: string;
   href?: string;
   items?: readonly (readonly [string, string])[];
 }
@@ -30,7 +29,7 @@ export function mainNav(user: { role: string } | null, opts: { reservations?: bo
     },
     { label: "Spiele", href: "/spiele" },
   ];
-  if (user) groups.push({ label: "Mein Bereich", short: "Trainer", href: "/trainer" });
+  if (user) groups.push({ label: "Trainer", href: "/trainer" });
   groups.push({
     label: "Infos",
     items: [
@@ -41,6 +40,6 @@ export function mainNav(user: { role: string } | null, opts: { reservations?: bo
       ["/feedback", "Feedback"],
     ],
   });
-  if (user?.role === "ADMIN") groups.push({ label: "Verwaltung", short: "Admin", items: ADMIN_LINKS });
+  if (user?.role === "ADMIN") groups.push({ label: "Admin", items: ADMIN_LINKS });
   return groups;
 }

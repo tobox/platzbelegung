@@ -8,7 +8,7 @@ import { maskLabel } from "@/lib/fieldParts";
 import { conflictPairs } from "@/lib/occupancy";
 import { addDays, formatDate, today } from "@/lib/time";
 
-export const metadata = { title: "Verwaltung" };
+export const metadata = { title: "Admin" };
 
 export default async function AdminHome() {
   const from = today();
@@ -25,7 +25,7 @@ export default async function AdminHome() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Verwaltung" />
+      <PageHeader title="Admin" />
       <div className="grid gap-3 sm:grid-cols-3">
         <Link href="/admin/spiele" className="card p-4 hover:border-slate-300">
           <div className="text-xs text-slate-500">Letzter Spielimport</div>
