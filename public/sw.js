@@ -39,10 +39,10 @@ self.addEventListener("push", (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: "Platzbelegung", body: event.data ? event.data.text() : "" };
+    data = { title: "Fußball in Bensheim", body: event.data ? event.data.text() : "" };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || "Platzbelegung", {
+    self.registration.showNotification(data.title || "Fußball in Bensheim", {
       body: data.body || "",
       icon: "/icons/icon-192.png",
       badge: "/icons/badge-96.png",

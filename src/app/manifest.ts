@@ -3,9 +3,9 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Platzbelegung Bensheim",
-    short_name: "Platzbelegung",
-    description: "Platzbelegung für Training und Spiele in Bensheim",
+    name: "Fußball in Bensheim",
+    short_name: "Fußball Bensheim",
+    description: "Belegung von Plätzen, Hallen und Räumen für Training und Spiele in Bensheim",
     start_url: "/",
     scope: "/",
     display: "standalone",

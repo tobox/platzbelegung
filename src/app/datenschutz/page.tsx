@@ -6,7 +6,7 @@ export const metadata = { title: "Datenschutz" };
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title="Datenschutzerklärung" subtitle={`für die Webanwendung „Platzbelegung“ · Stand ${PRIVACY_DATE}`} />
+      <PageHeader title="Datenschutzerklärung" subtitle={`für die Webanwendung „Fußball in Bensheim“ · Stand ${PRIVACY_DATE}`} />
       <div className="card prose-legal p-6">
         <h2 className="!mt-0">1. Verantwortlicher</h2>
         <p>

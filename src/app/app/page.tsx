@@ -50,7 +50,7 @@ export default function AppPage() {
               <br />
               <strong>Firefox:</strong> auf <strong>⋮</strong> → <strong>„Installieren“</strong> bzw. <strong>„Zum Startbildschirm hinzufügen“</strong>.
             </Step>
-            <Step n={3}>Bestätigen – das Symbol „Platzbelegung“ erscheint auf dem Startbildschirm.</Step>
+            <Step n={3}>Bestätigen – das Symbol „Fußball Bensheim“ erscheint auf dem Startbildschirm.</Step>
             <Step n={4}>Die App über das Symbol öffnen.</Step>
           </ol>
           <p className="mt-3 text-xs text-slate-500">Bei manchen Herstellern (z. B. Samsung-Browser) heißt der Menüpunkt „Seite hinzufügen zu → Startbildschirm“.</p>
@@ -68,7 +68,7 @@ export default function AppPage() {
         </ol>
         <div className="mt-4 rounded-md bg-slate-50 p-3 text-sm text-slate-600">
           <strong>Kommt nichts an?</strong> In den Handy-Einstellungen unter <em>Mitteilungen</em> bzw. <em>Benachrichtigungen</em> prüfen,
-          ob sie für „Platzbelegung“ (iPhone) bzw. Chrome/Firefox (Android) erlaubt sind. Auf dem iPhone funktioniert es nur in der
+          ob sie für „Fußball Bensheim“ (iPhone) bzw. Chrome/Firefox (Android) erlaubt sind. Auf dem iPhone funktioniert es nur in der
           installierten App, nicht in Safari. Energiesparmodus kann Benachrichtigungen verzögern.
         </div>
       </Section>

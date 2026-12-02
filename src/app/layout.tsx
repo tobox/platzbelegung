@@ -15,10 +15,10 @@ import { eq } from "drizzle-orm";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Platzbelegung Bensheim", template: "%s · Platzbelegung" },
-  description: "Platzbelegung für Training und Spiele – JFV, TSV Auerbach, FC 07, FC Italia, FSG Bensheim",
+  title: { default: "Fußball in Bensheim", template: "%s · Fußball in Bensheim" },
+  description: "Belegung von Plätzen und Hallen für Training und Spiele – JFV, TSV Auerbach, FC 07, FC Italia, FSG Bensheim",
   icons: { icon: "/logo-tsv-auerbach.png", apple: "/icons/apple-touch-icon.png" },
-  appleWebApp: { capable: true, title: "Platzbelegung", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Fußball Bensheim", statusBarStyle: "default" },
 };
 
 async function currentTheme() {
@@ -93,7 +93,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <footer className="mt-8 bg-ink text-sm text-neutral-300">
           <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-4">
             <span>
-              © {new Date().getFullYear()} {OPERATOR.name} · Platzbelegung für JFV Bensheim/Auerbach, TSV Auerbach, FC 07 Bensheim, FC Italia und FSG Bensheim
+              © {new Date().getFullYear()} {OPERATOR.name} · Fußball in Bensheim – Belegungsplan für JFV Bensheim/Auerbach, TSV Auerbach, FC 07 Bensheim, FC Italia und FSG Bensheim
             </span>
             <nav className="flex gap-4">
               <Link href="/impressum" className="hover:text-white hover:underline">Impressum</Link>

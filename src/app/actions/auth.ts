@@ -65,6 +65,6 @@ export async function updatePushPrefsAction(formData: FormData) {
 export async function sendTestPushAction() {
   const user = await requireUser();
   const { sendPush } = await import("@/lib/push");
-  const n = await sendPush([user.id], { title: "Platzbelegung", body: "Test: Benachrichtigungen funktionieren ✓", url: "/konto", tag: "test" });
+  const n = await sendPush([user.id], { title: "Fußball in Bensheim", body: "Test: Benachrichtigungen funktionieren ✓", url: "/konto", tag: "test" });
   back("/konto", n ? "ok" : "fehler", n ? `Test an ${n} Gerät(e) gesendet.` : "Kein Gerät für Benachrichtigungen angemeldet.");
 }
