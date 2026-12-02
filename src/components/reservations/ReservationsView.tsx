@@ -87,6 +87,17 @@ export async function ReservationsView({ searchParams, kind }: { searchParams: S
     <div className="space-y-5">
       <PageHeader title={K.title} subtitle={K.subtitle} />
       <Flash ok={get("ok")} fehler={get("fehler")} />
+      {kind !== "alle" && (
+        <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          {kind === "bus" ? (
+            <>Hinweis: Hier wird nur der <b>Fußballbus</b> reserviert. Der <b>Vereinsbus</b> kann ausschließlich über die </>
+          ) : (
+            <>Hinweis: Hier werden nur die aufgeführten Räume reserviert. <b>Alle anderen Räumlichkeiten</b> können ausschließlich über die </>
+          )}
+          <a href="https://tsv-auerbach.org/" target="_blank" rel="noopener noreferrer" className="font-medium underline">Geschäftsstelle</a>{" "}
+          {kind === "bus" ? "gebucht" : "reserviert"} werden.
+        </p>
+      )}
 
       <div className="flex flex-wrap items-center gap-2">
         <Link className="btn-secondary btn-sm" href={`${K.base}?woche=${addDays(weekStart, -7)}`}>← Vorwoche</Link>
