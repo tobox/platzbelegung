@@ -76,6 +76,17 @@ export async function WeekView({ searchParams, mode }: { searchParams: SP; mode:
                   {d === now && " •"}
                 </span>
                 <span className="sm:hidden">{formatDate(d, { weekday: undefined, month: undefined }).replace(/\.$/, "")}.</span>
+                {mode === "hallen" && (() => {
+                  // Nur in den Hallen: zeigt, an welchen Tagen überhaupt etwas belegt ist
+                  const n = all.filter((e) => e.date === d && !e.cancelled).length;
+                  const dim = d === date ? "text-white/80" : n ? "text-brand-700 font-medium" : "text-slate-400";
+                  return (
+                    <span className={`text-[10px] ${dim}`}>
+                      <span className="sm:hidden">{n || "–"}</span>
+                      <span className="hidden sm:inline">{n ? `${n} Belegung${n === 1 ? "" : "en"}` : "keine Belegung"}</span>
+                    </span>
+                  );
+                })()}
                 {(publicHoliday(d) || schoolHoliday(d)) && (
                   <span title={publicHoliday(d) ?? "Schulferien"} className={`mt-0.5 max-w-full truncate rounded px-1 text-[10px] font-medium ${publicHoliday(d) ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>
                     {publicHoliday(d) ?? "Ferien"}
