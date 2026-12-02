@@ -1,11 +1,25 @@
 "use client";
 
 /** Absende-Button mit „Bist du sicher?“-Nachfrage. */
-export function ConfirmSubmit({ message, className, children }: { message: string; className?: string; children: React.ReactNode }) {
+export function ConfirmSubmit({
+  message,
+  className,
+  children,
+  name,
+  value,
+}: {
+  message: string;
+  className?: string;
+  children: React.ReactNode;
+  name?: string;
+  value?: string;
+}) {
   return (
     <button
       type="submit"
       className={className}
+      name={name}
+      value={value}
       onClick={(e) => {
         if (!window.confirm(message)) e.preventDefault();
       }}

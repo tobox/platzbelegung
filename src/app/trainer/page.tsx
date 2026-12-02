@@ -81,7 +81,7 @@ export default async function TrainerPage({ searchParams }: { searchParams: SP }
                     <input type="hidden" name="slotId" value={e.slotId} />
                     <input type="hidden" name="date" value={e.date} />
                     <input className="input w-44" name="reason" placeholder="Grund (optional)" maxLength={200} />
-                    <button className="btn-danger btn-sm">Absagen &amp; freigeben</button>
+                    <ConfirmSubmit className="btn-danger btn-sm" message={`Training „${e.title}“ am ${formatDate(e.date)} ${e.startTime}–${e.endTime} wirklich absagen und den Platz freigeben?`}>Absagen &amp; freigeben</ConfirmSubmit>
                   </form>
                 )}
                 {e.kind === "training" && e.cancelled && (

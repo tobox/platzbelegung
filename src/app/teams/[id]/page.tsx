@@ -1,3 +1,4 @@
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { and, asc, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { EntryList } from "@/components/EntryList";
@@ -126,7 +127,7 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
                           <input type="hidden" name="slotId" value={e.slotId} />
                           <input type="hidden" name="date" value={e.date} />
                           <input className="input w-36" name="reason" placeholder="Grund" maxLength={200} />
-                          <button className="btn-danger btn-sm">Absagen</button>
+                          <ConfirmSubmit className="btn-danger btn-sm" message={`Training am ${formatDate(e.date)} ${e.startTime}–${e.endTime} wirklich absagen und den Platz freigeben?`}>Absagen</ConfirmSubmit>
                         </form>
                       )
                     ) : null

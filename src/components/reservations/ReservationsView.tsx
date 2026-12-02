@@ -196,7 +196,7 @@ export async function ReservationsView({ searchParams, kind }: { searchParams: S
                         <input type="hidden" name="id" value={r.id} />
                         <input className="input max-w-56 py-1 text-sm" name="note" placeholder="Bemerkung (optional)" maxLength={200} />
                         <button className="btn btn-sm" name="decision" value="zusagen">Zusagen</button>
-                        <button className="btn-danger btn-sm" name="decision" value="ablehnen">Ablehnen</button>
+                        <ConfirmSubmit className="btn-danger btn-sm" name="decision" value="ablehnen" message={`Reservierung „${label(r)}“ (${formatRange(r.start, r.end)}) wirklich ablehnen?`}>Ablehnen</ConfirmSubmit>
                       </form>
                     </li>
                   );
