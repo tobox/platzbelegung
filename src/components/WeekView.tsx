@@ -3,6 +3,7 @@ import { DayGrid } from "@/components/DayGrid";
 import { TabLink } from "@/components/ui";
 import { getClosuresBetween, getMasterData, getOccupancy } from "@/lib/data";
 import { publicHoliday, schoolHoliday } from "@/lib/calendar";
+import { conflictPairs } from "@/lib/occupancy";
 import { readParams, type SP } from "@/lib/searchParams";
 import { addDays, formatDate, isoWeekNumber, isValidDate, startOfWeek, today, WEEKDAYS_SHORT } from "@/lib/time";
 
@@ -36,6 +37,11 @@ export async function WeekView({ searchParams, mode }: { searchParams: SP; mode:
     const s = q.toString();
     return s ? `${base}?${s}` : base;
   };
+
+  // Tage mit Überschneidungen (nur aktive Belegungen, bei Ortsfilter nur dort)
+  const conflictDays = new Set(
+    conflictPairs(all.filter((e) => !fieldFilter || fieldFilter.includes(e.fieldId))).map(([a]) => a.date),
+  );
 
   const dayEntries = all.filter((e) => e.date === date && (!fieldFilter || fieldFilter.includes(e.fieldId)));
   const dayClosures = closures.filter((c) => c.startDate <= date && date <= c.endDate);
@@ -87,6 +93,11 @@ export async function WeekView({ searchParams, mode }: { searchParams: SP; mode:
                     </span>
                   );
                 })()}
+                {conflictDays.has(d) && (
+                  <span title="An diesem Tag überschneiden sich Belegungen" className="mt-0.5 rounded bg-red-600 px-1 text-[10px] font-bold text-white">
+                    Konflikt!
+                  </span>
+                )}
                 {(publicHoliday(d) || schoolHoliday(d)) && (
                   <span title={publicHoliday(d) ?? "Schulferien"} className={`mt-0.5 max-w-full truncate rounded px-1 text-[10px] font-medium ${publicHoliday(d) ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>
                     {publicHoliday(d) ?? "Ferien"}
