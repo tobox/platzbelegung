@@ -52,7 +52,7 @@ export async function createUserAction(f: FormData) {
     .returning()
     .get();
   for (const teamId of teamIds) db.insert(teamTrainers).values({ teamId, userId: user.id }).onConflictDoNothing().run();
-  done(r, `${name} angelegt. Startpasswort: ${password} – bitte weitergeben, es wird nur jetzt angezeigt.`);
+  done(r, `${name} angelegt. Startpasswort für ${name} (${email}): ${password} – bitte weitergeben, es wird nur jetzt angezeigt.`);
 }
 
 export async function updateUserAction(f: FormData) {
@@ -82,7 +82,7 @@ export async function resetPasswordAction(f: FormData) {
   const password = generatePassword();
   db.update(users).set({ passwordHash: await hashPassword(password), mustChangePassword: true }).where(eq(users.id, id)).run();
   invalidateUserSessions(id);
-  done(r, `Neues Startpasswort für ${user.name}: ${password}`);
+  done(r, `Neues Startpasswort für ${user.name} (${user.email}): ${password}`);
 }
 
 export async function deleteUserAction(f: FormData) {

@@ -18,7 +18,7 @@ export default function TrainerImportPage() {
       <TrainerImport action={importTrainersAction} existingEmails={emails} clubs={clubList} />
       <p className="text-sm text-slate-600">
         Die neuen Zugänge erhalten ein zufälliges Passwort, das nicht angezeigt wird. Zum Weitergeben in der Trainerliste bei der Person
-        auf „Passwort neu“ klicken – das Startpasswort lässt sich dann in die Zwischenablage kopieren.
+        auf „Passwort neu“ klicken – das Startpasswort lässt sich dann kopieren oder direkt per WhatsApp teilen.
       </p>
     </div>
   );

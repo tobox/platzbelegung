@@ -28,7 +28,25 @@ export function FlashMessage({ ok, fehler }: { ok?: string; fehler?: string }) {
   }, [ok, fehler]);
 
   // Startpasswort in der Meldung → Button zum Kopieren
-  const password = ok?.match(/Startpasswort(?: für [^:]+)?: (\S+?)(?=\s|$)/)?.[1];
+  const pw = ok?.match(/Startpasswort(?: für ([^(:]+?))?(?: \(([^)\s]+)\))?: (\S+?)(?=\s|$)/);
+  const password = pw?.[3];
+  const share = async () => {
+    const first = pw?.[1]?.trim().split(/\s+/)[0];
+    const url = `${window.location.origin}/login`;
+    const text = [
+      `Hallo${first ? ` ${first}` : ""},`,
+      `hier dein Zugang für „Fußball in Bensheim“:`,
+      url,
+      pw?.[2] ? `E-Mail: ${pw[2]}` : "",
+      `Startpasswort: ${password}`,
+      `Bitte nach der ersten Anmeldung ein eigenes Passwort festlegen.`,
+    ].filter(Boolean).join("\n");
+    if (navigator.share) {
+      try { await navigator.share({ text }); } catch { /* abgebrochen */ }
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+  };
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -52,6 +70,11 @@ export function FlashMessage({ ok, fehler }: { ok?: string; fehler?: string }) {
       {password && !fehler && (
         <button type="button" onClick={copy} className="ml-2 rounded border border-green-300 bg-white px-2 py-0.5 text-xs font-medium text-green-800 hover:bg-green-100">
           {copied ? "✓ kopiert" : "📋 Passwort kopieren"}
+        </button>
+      )}
+      {password && !fehler && (
+        <button type="button" onClick={share} className="ml-2 rounded border border-green-300 bg-white px-2 py-0.5 text-xs font-medium text-green-800 hover:bg-green-100">
+          📤 Zugangsdaten teilen (WhatsApp …)
         </button>
       )}
     </div>
