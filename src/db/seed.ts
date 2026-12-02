@@ -40,6 +40,8 @@ export const VENUES: { name: string; address: string | null; fields: FieldSeed[]
     fields: [
       { key: "ITALIA_KR", name: "Kunstrasen Italia", surface: "Kunstrasen", division: 4, venues: ["Kunstrasenplatz, KR Bensheim (Italia), Berliner Ring 116, 64625 Bensheim"] },
       { key: "FSG_KR", name: "Kunstrasen FSG (Berliner Ring)", surface: "Kunstrasen", division: 4, venues: ["Kunstrasenplatz, KR Bensheim (Berliner Ring), Berliner Ring 114, 64625 Bensheim"] },
+      { key: "FSG_RP1", name: "Rasen FSG (RP1)", surface: "Rasen", division: 4, venues: ["Rasenplatz, RP1 Bensheim (Berliner Ring), Berliner Ring 114, 64625 Bensheim"] },
+      { key: "FSG_TR", name: "Trainingsrasen FSG", surface: "Rasen", division: 4, venues: [] },
     ],
   },
 ];
