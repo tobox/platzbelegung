@@ -31,7 +31,14 @@ export function mainNav(user: { role: string } | null, opts: { reservations?: bo
     { label: "Spiele", href: "/spiele" },
   ];
   if (user) groups.push({ label: "Mein Bereich", short: "Trainer", href: "/trainer" });
-  groups.push({ label: "Infos", items: [["/teams", "Teams"], ["/karte", "Plätze & Anfahrt"], ["/hallen-karte", "Hallen & Anfahrt"], ["/app", "App"], ["/neue-spieler", "Neue Spieler / Spielerwechsel"]] });
+  groups.push({
+    label: "Infos",
+    items: [
+      ["/funktionen", "So funktioniert's"],
+      ...(user ? ([["/trainer/hilfe", "Hilfe für Trainer"]] as const) : []),
+      ["/teams", "Teams"], ["/karte", "Plätze & Anfahrt"], ["/hallen-karte", "Hallen & Anfahrt"], ["/app", "App"], ["/neue-spieler", "Neue Spieler / Spielerwechsel"],
+    ],
+  });
   if (user?.role === "ADMIN") groups.push({ label: "Verwaltung", short: "Admin", items: ADMIN_LINKS });
   return groups;
 }

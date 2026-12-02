@@ -1,0 +1,36 @@
+# Hilfe für Trainer
+
+<!-- Seite „Infos → Hilfe für Trainer“ (nur angemeldet sichtbar).
+     Funktionen ohne Anmeldung stehen in src/content/funktionen.md. -->
+
+Diese Funktionen gibt es nur nach dem **Anmelden**. Zugangsdaten vergibt die Platzverwaltung.
+
+## Mein Bereich
+
+Die Startseite für angemeldete Trainer, oben im Menü unter **Mein Bereich**.
+
+- **Deine Teams** – die dir zugeordneten Mannschaften. Fehlt ein Team, bitte an die Platzverwaltung wenden.
+- **Meine nächsten Trainings** – mit der Möglichkeit, ein Training **abzusagen und freizugeben**. Der Platz wird dann für andere Teams sichtbar frei. Eine Absage lässt sich wieder zurücknehmen.
+- **Freie Plätze durch Absagen anderer Teams** – frei gewordene Trainingszeiten mit **Übernehmen** für ein eigenes Team buchen.
+- **Platz für einen Zusatztermin buchen** – Datum, Zeit und Platzteil wählen. Die Buchung klappt nur, wenn der Platzteil frei ist. Eigene Buchungen lassen sich wieder löschen.
+
+## Teams & Kontakte
+
+- Auf den Teamseiten werden **Namen, Telefon und E-Mail der Trainer** angezeigt.
+- **Kontakt speichern** legt den Trainer direkt im Adressbuch des Handys an.
+
+## Räume & Bus
+
+Unter **Belegungen → Räume** bzw. **Bus**:
+
+- Einen **Wunsch eintragen** (z. B. Elternabend, Auswärtsfahrt).
+- Der Wunsch wird erst verbindlich, wenn ein Berechtigter **zusagt**. Über Zusage oder Ablehnung wirst du benachrichtigt.
+- Unter **Meine Wünsche** sieht man den Stand und kann Wünsche stornieren.
+
+## Mein Konto
+
+Erreichbar über den **Kreis mit deinen Initialen** oben rechts.
+
+- **Telefonnummer** hinterlegen – für andere angemeldete Trainer sichtbar.
+- **Benachrichtigungen** aufs Handy einschalten, z. B. bei Trainingsabsagen, frei gewordenen Plätzen, verlegten Heimspielen oder Antworten auf Reservierungen. Mit **Test senden** prüfen. Anleitung unter **Infos → App**.
+- **Passwort ändern**.
