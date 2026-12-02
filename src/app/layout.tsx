@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { OPERATOR } from "@/lib/legal";
 import { RegisterSW } from "@/components/RegisterSW";
 import { MainNav } from "@/components/MainNav";
+import { ShareButton } from "@/components/ShareButton";
 import { mainNav } from "@/lib/nav";
 import { themeFor, themeStyle } from "@/lib/clubTheme";
 import { canUseReservations } from "@/lib/reservations";
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </span>
             </Link>
             <div className="ml-auto flex items-center gap-2 text-sm">
+              <ShareButton />
               {user ? (
                 <>
                   <Link
@@ -71,8 +73,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   </Link>
                 </>
               ) : (
-                <Link href="/login" className="rounded bg-brand-700 px-2.5 py-1 font-medium whitespace-nowrap text-white hover:bg-brand-800 sm:px-3 sm:py-1.5">
-                  Anmelden
+                <Link
+                  href="/login"
+                  aria-label="Anmelden"
+                  className="flex size-8 items-center justify-center rounded-full bg-brand-700 font-medium whitespace-nowrap text-white hover:bg-brand-800 sm:size-auto sm:rounded sm:px-3 sm:py-1.5"
+                >
+                  <svg viewBox="0 0 24 24" className="size-[18px] sm:hidden" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+                  </svg>
+                  <span className="hidden sm:inline">Anmelden</span>
                 </Link>
               )}
             </div>
