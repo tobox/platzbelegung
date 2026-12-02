@@ -66,6 +66,13 @@ export default async function AccountPage({ searchParams }: { searchParams: SP }
               <label className="label" htmlFor="phone">Handynummer (für andere angemeldete Trainer sichtbar)</label>
               <input className="input" id="phone" name="phone" type="tel" autoComplete="tel" defaultValue={user.phone ?? ""} placeholder="z. B. 0170 1234567" />
             </div>
+            <label className="flex items-start gap-2 text-sm">
+              <input type="checkbox" name="phonePublic" defaultChecked={user.phonePublic} className="mt-0.5" />
+              <span>
+                Name und Handynummer <b>öffentlich</b> anzeigen – dann sehen auch Eltern und Spieler ohne Anmeldung auf der Teamseite, wie sie mich erreichen.
+                <span className="block text-xs text-slate-500">Die E-Mail-Adresse bleibt nur für angemeldete Trainer sichtbar.</span>
+              </span>
+            </label>
             <button className="btn">Speichern</button>
           </form>
         </Card>

@@ -32,11 +32,13 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
         .all()
     : [];
   const trainers = db
-    .select({ id: users.id, name: users.name, email: users.email, phone: users.phone })
+    .select({ id: users.id, name: users.name, email: users.email, phone: users.phone, phonePublic: users.phonePublic })
     .from(teamTrainers)
     .innerJoin(users, eq(users.id, teamTrainers.userId))
     .where(eq(teamTrainers.teamId, id))
     .all();
+
+  const publicTrainers = trainers.filter((t) => t.phonePublic && t.phone);
 
   const from = today();
   const occ = (await getOccupancy(from, addDays(from, 28))).filter((e) => e.teamId === id);
@@ -57,9 +59,21 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
       <Flash ok={get("ok")} fehler={get("fehler")} />
       <Card title="Trainer">
         {!user ? (
-          <p className="text-sm text-slate-500">
-            Namen und Kontaktdaten der Trainer sind nur nach dem <a href={`/login?next=${returnTo}`} className="text-brand-700 underline">Anmelden</a> sichtbar.
-          </p>
+          <>
+            {publicTrainers.length > 0 && (
+              <ul className="mb-2 divide-y divide-slate-100">
+                {publicTrainers.map((t) => (
+                  <li key={t.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 text-sm">
+                    <span className="min-w-40 flex-1 font-medium">{t.name}</span>
+                    <a href={`tel:${t.phone!.replace(/[^\d+]/g, "")}`} className="btn-secondary btn-sm">📞 {t.phone}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="text-sm text-slate-500">
+              {publicTrainers.length > 0 ? "Weitere Kontaktdaten" : "Namen und Kontaktdaten der Trainer"} sind nur nach dem <a href={`/login?next=${returnTo}`} className="text-brand-700 underline">Anmelden</a> sichtbar.
+            </p>
+          </>
         ) : trainers.length === 0 ? (
           <Empty>Für dieses Team ist noch kein Trainer eingetragen.</Empty>
         ) : (

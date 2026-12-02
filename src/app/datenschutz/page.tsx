@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         <h2>5. Zugänge für Trainerinnen und Trainer</h2>
         <p>Zugänge werden ausschließlich von der Platzverwaltung angelegt. Dabei verarbeiten wir:</p>
         <ul>
-          <li>Name, E-Mail-Adresse (zugleich Benutzername), optional Telefonnummer</li>
+          <li>Name, E-Mail-Adresse (zugleich Benutzername), optional Telefonnummer – Name und Telefonnummer werden nur dann öffentlich auf der Teamseite angezeigt, wenn der Trainer dies selbst in seinem Konto einschaltet (jederzeit widerruflich)</li>
           <li>Vereinszugehörigkeit und betreute Mannschaften</li>
           <li>Passwort – ausschließlich als nicht umkehrbarer Hashwert (Argon2) gespeichert</li>
           <li>Zeitpunkt der letzten Anmeldung</li>

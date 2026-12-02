@@ -30,6 +30,8 @@ export const users = sqliteTable(
     name: text("name").notNull(),
     email: text("email").notNull(),
     phone: text("phone"),
+    /** Trainer erlaubt: Name + Handynummer auch für nicht angemeldete Besucher sichtbar */
+    phonePublic: integer("phone_public", { mode: "boolean" }).notNull().default(false),
     passwordHash: text("password_hash").notNull(),
     role: text("role", { enum: ["ADMIN", "TRAINER"] }).notNull().default("TRAINER"),
     clubId: integer("club_id").references(() => clubs.id, { onDelete: "set null" }),
