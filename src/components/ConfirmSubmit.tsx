@@ -7,12 +7,14 @@ export function ConfirmSubmit({
   children,
   name,
   value,
+  formAction,
 }: {
   message: string;
   className?: string;
   children: React.ReactNode;
   name?: string;
   value?: string;
+  formAction?: (f: FormData) => void | Promise<void>;
 }) {
   return (
     <button
@@ -20,6 +22,7 @@ export function ConfirmSubmit({
       className={className}
       name={name}
       value={value}
+      formAction={formAction}
       onClick={(e) => {
         if (!window.confirm(message)) e.preventDefault();
       }}

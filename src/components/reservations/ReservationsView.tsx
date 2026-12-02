@@ -8,7 +8,7 @@ import { requireUser } from "@/lib/auth";
 import { ACTIVE_STATUSES, canApprove, canUseReservations, formatRange, overlappingWith, STATUS_LABEL } from "@/lib/reservations";
 import { readParams, type SP } from "@/lib/searchParams";
 import { addDays, eachDay, formatDate, isValidDate, startOfWeek, today } from "@/lib/time";
-import { cancelReservationAction, decideReservationAction, requestReservationAction } from "@/app/actions/reservations";
+import { cancelReservationAction, approveReservationAction, rejectReservationAction, requestReservationAction } from "@/app/actions/reservations";
 
 export type ReservationKind = "alle" | "bus" | "raeume";
 
@@ -191,12 +191,12 @@ export async function ReservationsView({ searchParams, kind }: { searchParams: S
                           ⚠ Überschneidung mit {clash.map((c) => `${label(c)} (${formatRange(c.start, c.end)}, ${STATUS_LABEL[c.status]})`).join("; ")}
                         </p>
                       )}
-                      <form action={decideReservationAction} className="mt-2 flex flex-wrap items-center gap-2">
+                      <form action={approveReservationAction} className="mt-2 flex flex-wrap items-center gap-2">
                         <ReturnTo path={`${returnTo}#r${r.id}`} />
                         <input type="hidden" name="id" value={r.id} />
                         <input className="input max-w-56 py-1 text-sm" name="note" placeholder="Bemerkung (optional)" maxLength={200} />
-                        <button className="btn btn-sm" name="decision" value="zusagen">Zusagen</button>
-                        <ConfirmSubmit className="btn-danger btn-sm" name="decision" value="ablehnen" message={`Reservierung „${label(r)}“ (${formatRange(r.start, r.end)}) wirklich ablehnen?`}>Ablehnen</ConfirmSubmit>
+                        <button className="btn btn-sm">Zusagen</button>
+                        <ConfirmSubmit className="btn-danger btn-sm" formAction={rejectReservationAction} message={`Reservierung „${label(r)}“ (${formatRange(r.start, r.end)}) wirklich ablehnen?`}>Ablehnen</ConfirmSubmit>
                       </form>
                     </li>
                   );

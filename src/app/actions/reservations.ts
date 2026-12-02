@@ -54,7 +54,9 @@ export async function decideReservationAction(f: FormData) {
   const r = ret(f);
   if (!canApprove(user)) back(r, "fehler", "Dir fehlt die Berechtigung „Reservierungen“.");
   const id = Number(f.get("id"));
-  const approve = str(f, "decision") === "zusagen";
+  const decision = str(f, "decision");
+  if (decision !== "zusagen" && decision !== "ablehnen") back(r, "fehler", "Unklare Entscheidung – bitte nochmal versuchen.");
+  const approve = decision === "zusagen";
   const note = str(f, "note").slice(0, 200) || null;
   const res = db.select().from(reservations).where(eq(reservations.id, id)).get();
   if (!res || res.status === "storniert") back(r, "fehler", "Reservierung nicht gefunden.");
@@ -75,6 +77,16 @@ export async function decideReservationAction(f: FormData) {
       tag: `reservierung-${id}`,
     });
   back(r, "ok", approve ? "Reservierung zugesagt." : "Reservierung abgelehnt.");
+}
+
+export async function approveReservationAction(f: FormData) {
+  f.set("decision", "zusagen");
+  return decideReservationAction(f);
+}
+
+export async function rejectReservationAction(f: FormData) {
+  f.set("decision", "ablehnen");
+  return decideReservationAction(f);
 }
 
 export async function cancelReservationAction(f: FormData) {
