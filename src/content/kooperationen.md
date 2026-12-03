@@ -15,6 +15,14 @@
 
 - [SV Darmstadt 98](https://www.sv98.de/)
 
+## Druckerei Haßlinger
+
+- [Werbedesign-Werkstatt](https://www.werbedesign-werkstatt.de/)
+
+## Sport Mroczek
+
+- [Sport Mroczek](https://www.sport-mroczek.de/)
+
 ## Merck-Lilien-Fußballcamps 2027
 
 Fußballcamps des SV Darmstadt 98 beim JFV Bensheim/Auerbach, auf unserem Sportplatz Weiherhaus (Saarstraße 56, Bensheim). Für alle Kinder von 6 bis 14 Jahren, jeweils 5 Tage, täglich 10:00–15:30 Uhr.
