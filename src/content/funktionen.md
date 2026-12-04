@@ -16,8 +16,7 @@ Fußball in Bensheim zeigt, wer wann auf welchem Platz und in welcher Halle trai
 
 ## Hallen (Belegungen → Hallen)
 
-- **Hallen (Winter):** die Hallenzeiten im Winterhalbjahr, aufgebaut wie die Platzbelegung.
-- **GGEW-Halle Weihnachtsferien:** die Sonderbelegung in den Weihnachtsferien.
+- **Hallen (Winter):** die Hallenzeiten im Winterhalbjahr, aufgebaut wie die Platzbelegung. In den Weihnachtsferien gilt für die GGEW-Halle automatisch die Sonderbelegung, die Schulsporthallen sind dann geschlossen.
 
 ## Spiele
 

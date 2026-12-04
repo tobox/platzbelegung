@@ -11,7 +11,7 @@ export default function TeamsPage() {
       <PageHeader title="Teams" subtitle="Trainingszeiten und Spiele je Mannschaft" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {clubs.map((c) => {
-          const list = teams.filter((t) => t.clubId === c.id && !t.name.startsWith("Spielbetrieb"));
+          const list = teams.filter((t) => t.clubId === c.id && !t.name.startsWith("Spielbetrieb") && t.name !== "Fremdbelegung");
           if (!list.length) return null;
           return (
             <section key={c.id} className="card">

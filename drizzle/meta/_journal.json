@@ -155,6 +155,13 @@
       "when": 1796260000000,
       "tag": "0021_fc07_teams_bereinigen",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1796270000000,
+      "tag": "0022_ggew_weihnachten",
+      "breakpoints": true
     }
   ]
 }

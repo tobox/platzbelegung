@@ -22,7 +22,6 @@ export function mainNav(user: { role: string } | null, opts: { reservations?: bo
       items: [
         ["/", "Plätze"],
         ["/hallen", "Hallen (Winter)"],
-        ["/hallen/weihnachten", "GGEW-Halle Weihnachtsferien"],
         ...(user && opts.reservations ? ([["/raeume", "Räume"], ["/bus", "Bus"]] as const) : []),
         // Kabinen folgen
       ],
