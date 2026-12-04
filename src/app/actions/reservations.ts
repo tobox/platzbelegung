@@ -1,5 +1,6 @@
 "use server";
 
+import { asActor } from "@/db/audit";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
@@ -16,7 +17,7 @@ const teamName = (id: number | null) => (id ? db.select({ name: teams.name }).fr
 const URL = "/reservierungen";
 
 export async function requestReservationAction(f: FormData) {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   const r = ret(f);
   if (!canUseReservations(db, user)) back(r, "fehler", "Reservierungen sind derzeit nur für Trainer von TSV und JFV freigegeben.");
   const resourceId = Number(f.get("resourceId"));
@@ -50,7 +51,7 @@ export async function requestReservationAction(f: FormData) {
 }
 
 export async function decideReservationAction(f: FormData) {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   const r = ret(f);
   if (!canApprove(user)) back(r, "fehler", "Dir fehlt die Berechtigung „Reservierungen“.");
   const id = Number(f.get("id"));
@@ -90,7 +91,7 @@ export async function rejectReservationAction(f: FormData) {
 }
 
 export async function cancelReservationAction(f: FormData) {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   const r = ret(f);
   if (!canUseReservations(db, user) && !canApprove(user)) back(r, "fehler", "Keine Berechtigung.");
   const id = Number(f.get("id"));

@@ -1,5 +1,6 @@
 "use server";
 
+import { asActor } from "@/db/audit";
 import { and, eq, isNull, ne, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
@@ -36,7 +37,7 @@ const done = (path: string, msg: string): never => {
 // ───────────── Trainer / Benutzer ─────────────
 
 export async function createUserAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/trainer");
   const name = str(f, "name");
   const email = str(f, "email").toLowerCase();
@@ -56,7 +57,7 @@ export async function createUserAction(f: FormData) {
 }
 
 export async function updateUserAction(f: FormData) {
-  const admin = await requireAdmin();
+  const admin = asActor(await requireAdmin());
   const r = ret(f, "/admin/trainer");
   const id = num(f, "id");
   const role = str(f, "role") === "ADMIN" ? "ADMIN" : "TRAINER";
@@ -74,7 +75,7 @@ export async function updateUserAction(f: FormData) {
 }
 
 export async function resetPasswordAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/trainer");
   const id = num(f, "id");
   const user = db.select().from(users).where(eq(users.id, id)).get();
@@ -86,7 +87,7 @@ export async function resetPasswordAction(f: FormData) {
 }
 
 export async function deleteUserAction(f: FormData) {
-  const admin = await requireAdmin();
+  const admin = asActor(await requireAdmin());
   const r = ret(f, "/admin/trainer");
   const id = num(f, "id");
   if (id === admin.id) back(r, "fehler", "Du kannst dich nicht selbst löschen.");
@@ -97,7 +98,7 @@ export async function deleteUserAction(f: FormData) {
 // ───────────── Vereine ─────────────
 
 export async function saveClubAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/vereine");
   const id = num(f, "id");
   const values = {
@@ -114,7 +115,7 @@ export async function saveClubAction(f: FormData) {
 }
 
 export async function deleteClubAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/vereine");
   const id = num(f, "id");
   if (db.select().from(teams).where(eq(teams.clubId, id)).get()) back(r, "fehler", "Der Verein hat noch Teams – bitte zuerst die Teams löschen.");
@@ -125,7 +126,7 @@ export async function deleteClubAction(f: FormData) {
 // ───────────── Teams ─────────────
 
 export async function saveTeamAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/teams");
   const id = num(f, "id");
   const values = {
@@ -152,7 +153,7 @@ export async function saveTeamAction(f: FormData) {
 }
 
 export async function deleteTeamAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/teams");
   db.delete(teams).where(eq(teams.id, num(f, "id"))).run();
   done(r, "Team gelöscht (inkl. Wochenplan-Einträgen).");
@@ -161,7 +162,7 @@ export async function deleteTeamAction(f: FormData) {
 // ───────────── Plätze ─────────────
 
 export async function saveVenueAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/plaetze");
   const id = num(f, "id");
   const values = { name: str(f, "name"), address: optStr(f, "address"), sortOrder: num(f, "sortOrder") || 0 };
@@ -172,7 +173,7 @@ export async function saveVenueAction(f: FormData) {
 }
 
 export async function saveFieldAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/plaetze");
   const id = num(f, "id");
   const division = [1, 2, 4].includes(num(f, "division")) ? num(f, "division") : 1;
@@ -200,7 +201,7 @@ export async function saveFieldAction(f: FormData) {
 }
 
 export async function deleteFieldAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/plaetze");
   db.delete(fields).where(eq(fields.id, num(f, "id"))).run();
   done(r, "Platz gelöscht.");
@@ -209,7 +210,7 @@ export async function deleteFieldAction(f: FormData) {
 // ───────────── Saisons & Sperrzeiten ─────────────
 
 export async function saveSeasonAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/saisons");
   const id = num(f, "id");
   const values = { name: str(f, "name"), startDate: str(f, "startDate"), endDate: str(f, "endDate") };
@@ -221,7 +222,7 @@ export async function saveSeasonAction(f: FormData) {
 }
 
 export async function copySeasonAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/saisons");
   const fromId = num(f, "fromId");
   const toId = num(f, "toId");
@@ -238,14 +239,14 @@ export async function copySeasonAction(f: FormData) {
 }
 
 export async function deleteSeasonAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/saisons");
   db.delete(seasons).where(eq(seasons.id, num(f, "id"))).run();
   done(r, "Saison inkl. Wochenplan gelöscht.");
 }
 
 export async function createClosureAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/saisons");
   const values = {
     startDate: str(f, "startDate"),
@@ -260,7 +261,7 @@ export async function createClosureAction(f: FormData) {
 }
 
 export async function deleteClosureAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/saisons");
   db.delete(closures).where(eq(closures.id, num(f, "id"))).run();
   done(r, "Sperrzeit gelöscht.");
@@ -269,7 +270,7 @@ export async function deleteClosureAction(f: FormData) {
 // ───────────── Wochenplan ─────────────
 
 export async function saveSlotAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/wochenplan");
   const id = num(f, "id");
   const values = {
@@ -316,7 +317,7 @@ export async function saveSlotAction(f: FormData) {
 }
 
 export async function deleteSlotAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/wochenplan");
   db.delete(trainingSlots).where(eq(trainingSlots.id, num(f, "id"))).run();
   done(r, "Eintrag gelöscht.");
@@ -325,7 +326,7 @@ export async function deleteSlotAction(f: FormData) {
 // ───────────── Spiele & Spielorte ─────────────
 
 export async function runImportAction(f: FormData) {
-  await requireAdmin();
+  await requireAdmin(); // Import wird bewusst nicht protokolliert
   const r = ret(f, "/admin/spiele");
   const result = await syncMatches(db);
   revalidatePath("/", "layout");
@@ -337,7 +338,7 @@ export async function runImportAction(f: FormData) {
 }
 
 export async function saveVenueMappingAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/spiele");
   const venueKey = str(f, "venueKey");
   const choice = str(f, "fieldId");
@@ -354,7 +355,7 @@ export async function saveVenueMappingAction(f: FormData) {
 }
 
 export async function saveMatchAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/spiele");
   const id = num(f, "id");
   if (f.get("reset") === "1") {
@@ -387,7 +388,7 @@ export async function saveMatchAction(f: FormData) {
 
 /** Alle noch nicht zugeordneten Spielorte auf „fremder Platz (ignorieren)“ setzen. */
 export async function ignoreAllOpenVenuesAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/spiele");
   const res = db
     .update(venueMappings)
@@ -399,7 +400,7 @@ export async function ignoreAllOpenVenuesAction(f: FormData) {
 
 /** Trainer-Import aus Google-Kontakten: legt Zugänge ohne angezeigtes Passwort an (Passwort später über „Passwort neu“ erzeugen). */
 export async function importTrainersAction(f: FormData) {
-  await requireAdmin();
+  asActor(await requireAdmin());
   const r = ret(f, "/admin/trainer");
   let rows: { name: string; email: string; phone: string; club: string | null }[] = [];
   try {

@@ -1,5 +1,6 @@
 "use server";
 
+import { asActor } from "@/db/audit";
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
@@ -20,7 +21,7 @@ const fieldName = (id: number) => db.select({ name: fields.name }).from(fields).
 const day = (d: string) => formatDate(d, { weekday: "short", day: "2-digit", month: "2-digit" });
 
 export async function cancelTrainingAction(formData: FormData) {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   const returnTo = safeReturnTo(formData.get("returnTo"), "/trainer");
   const slotId = Number(formData.get("slotId"));
   const date = str(formData, "date");
@@ -58,7 +59,7 @@ export async function cancelTrainingAction(formData: FormData) {
 }
 
 export async function undoCancelAction(formData: FormData) {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   const returnTo = safeReturnTo(formData.get("returnTo"), "/trainer");
   const id = Number(formData.get("cancellationId"));
   const c = db.select().from(slotCancellations).where(eq(slotCancellations.id, id)).get();
@@ -84,7 +85,7 @@ export async function undoCancelAction(formData: FormData) {
 }
 
 export async function createBookingAction(formData: FormData) {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   const returnTo = safeReturnTo(formData.get("returnTo"), "/trainer");
   const date = str(formData, "date");
   const startTime = str(formData, "startTime");
@@ -135,7 +136,7 @@ export async function createBookingAction(formData: FormData) {
 }
 
 export async function deleteBookingAction(formData: FormData) {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   const returnTo = safeReturnTo(formData.get("returnTo"), "/trainer");
   const id = Number(formData.get("bookingId"));
   const b = db.select().from(bookings).where(eq(bookings.id, id)).get();

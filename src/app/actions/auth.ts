@@ -1,5 +1,6 @@
 "use server";
 
+import { asActor } from "@/db/audit";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
@@ -28,7 +29,7 @@ export async function logoutAction() {
 }
 
 export async function changePasswordAction(formData: FormData) {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   const current = String(formData.get("current") ?? "");
   const next = String(formData.get("password") ?? "");
   const repeat = String(formData.get("repeat") ?? "");
@@ -46,7 +47,7 @@ export async function changePasswordAction(formData: FormData) {
 }
 
 export async function updatePhoneAction(formData: FormData) {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   const phone = String(formData.get("phone") ?? "").trim().slice(0, 40) || null;
   if (phone && !/^[\d+\s()/-]{4,}$/.test(phone)) back("/konto", "fehler", "Bitte eine gültige Telefonnummer eingeben.");
   db.update(users).set({ phone, phonePublic: formData.get("phonePublic") === "on" }).where(eq(users.id, user.id)).run();
@@ -54,7 +55,7 @@ export async function updatePhoneAction(formData: FormData) {
 }
 
 export async function updatePushPrefsAction(formData: FormData) {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   db.update(users)
     .set({ pushOwnTeam: formData.get("pushOwnTeam") === "on", pushFreeSlots: formData.get("pushFreeSlots") === "on" })
     .where(eq(users.id, user.id))
@@ -63,7 +64,7 @@ export async function updatePushPrefsAction(formData: FormData) {
 }
 
 export async function sendTestPushAction() {
-  const user = await requireUser();
+  const user = asActor(await requireUser());
   const { sendPush } = await import("@/lib/push");
   const n = await sendPush([user.id], { title: "Fußball in Bensheim", body: "Test: Benachrichtigungen funktionieren ✓", url: "/konto", tag: "test" });
   back("/konto", n ? "ok" : "fehler", n ? `Test an ${n} Gerät(e) gesendet.` : "Kein Gerät für Benachrichtigungen angemeldet.");

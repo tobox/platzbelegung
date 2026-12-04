@@ -7,6 +7,7 @@ export const ADMIN_LINKS = [
   ["/admin/plaetze", "Plätze"],
   ["/admin/spiele", "Spiele & Import"],
   ["/admin/vereine", "Vereine"],
+  ["/admin/protokoll", "Protokoll"],
 ] as const;
 
 export interface NavGroup {

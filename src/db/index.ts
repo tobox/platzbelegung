@@ -3,6 +3,7 @@ import { drizzle, type BetterSQLite3Database } from "drizzle-orm/better-sqlite3"
 import fs from "node:fs";
 import path from "node:path";
 import * as schema from "./schema";
+import { installAudit } from "./audit";
 
 export type DB = BetterSQLite3Database<typeof schema>;
 
@@ -14,6 +15,7 @@ export function createDb(file = process.env.DATABASE_PATH ?? "./data/app.db"): D
   sqlite.pragma("journal_mode = WAL");
   sqlite.pragma("foreign_keys = ON");
   sqlite.pragma("busy_timeout = 5000");
+  installAudit(sqlite);
   return drizzle(sqlite, { schema });
 }
 

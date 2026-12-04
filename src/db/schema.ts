@@ -314,3 +314,22 @@ export const reservations = sqliteTable(
 
 export type Resource = typeof resources.$inferSelect;
 export type Reservation = typeof reservations.$inferSelect;
+
+/** Änderungsprotokoll: wird per TEMP-Trigger der App-Verbindung befüllt (siehe src/db/audit.ts), 12 Monate aufbewahrt. */
+export const auditLog = sqliteTable(
+  "audit_log",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    at: text("at")
+      .notNull()
+      .default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))`),
+    userId: integer("user_id"),
+    userName: text("user_name"),
+    tbl: text("tbl").notNull(),
+    rowId: integer("row_id"),
+    op: text("op", { enum: ["insert", "update", "delete"] }).notNull(),
+    before: text("before"),
+    after: text("after"),
+  },
+  (t) => [index("audit_at_idx").on(t.at)],
+);

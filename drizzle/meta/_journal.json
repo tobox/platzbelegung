@@ -169,6 +169,13 @@
       "when": 1796280000000,
       "tag": "0023_fsg_teams_bereinigen",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1796290000000,
+      "tag": "0024_audit_log",
+      "breakpoints": true
     }
   ]
 }
