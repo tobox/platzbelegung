@@ -162,6 +162,13 @@
       "when": 1796270000000,
       "tag": "0022_ggew_weihnachten",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1796280000000,
+      "tag": "0023_fsg_teams_bereinigen",
+      "breakpoints": true
     }
   ]
 }
