@@ -10,6 +10,7 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
+    "db:pull": "sh scripts/db-pull.sh",
     "db:seed": "tsx scripts/seed.ts",
     "setup": "npm run db:migrate && npm run db:seed",
     "create-admin": "tsx scripts/create-admin.ts",

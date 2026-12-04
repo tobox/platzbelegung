@@ -91,6 +91,7 @@ Weitere Befehle:
 | `npm test` | Unit-Tests (Vitest) |
 | `npm run check-conflicts -- 2026-12-01` | Überschneidungen einer Woche auflisten |
 | `npm run db:generate` | Migration nach Schemaänderung erzeugen |
+| `npm run db:pull` | Kopie der Produktionsdatenbank nach `./data/app.db` holen (vorher `PROD_SSH=user@server` setzen, z. B. in `.env.local`; die lokale Datenbank wird vorher gesichert) |
 
 ## Web-App und Push-Benachrichtigungen
 
