@@ -10,6 +10,8 @@ import { getCurrentSeason, getMasterData, getOccupancy } from "@/lib/data";
 import { maskLabel } from "@/lib/fieldParts";
 import { canManageTeam } from "@/lib/permissions";
 import { readParams, type SP } from "@/lib/searchParams";
+import { getTeamPhoto, photoUrl } from "@/lib/teamPhotos";
+import { TeamPhoto } from "@/components/TeamPhoto";
 import { addDays, formatDate, today, WEEKDAYS } from "@/lib/time";
 import { cancelTrainingAction, undoCancelAction } from "../../actions/trainer";
 
@@ -44,6 +46,7 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
   const occ = (await getOccupancy(from, addDays(from, 28))).filter((e) => e.teamId === id);
   const manage = canManageTeam(user, id);
   const returnTo = `/teams/${id}`;
+  const photo = getTeamPhoto(id, season?.id);
 
   return (
     <div className="space-y-5">
@@ -57,6 +60,12 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
         subtitle={[club?.name, team.ageGroup].filter(Boolean).join(" · ")}
       />
       <Flash ok={get("ok")} fehler={get("fehler")} />
+      <TeamPhoto
+        teamId={id}
+        teamName={team.name}
+        canEdit={manage && !!season}
+        photo={photo ? { large: photoUrl(photo.file), small: photoUrl(photo.file, true), width: photo.width, height: photo.height } : null}
+      />
       <Card title="Trainer">
         {!user ? (
           <>

@@ -24,6 +24,7 @@ const TABLES: Record<string, string> = {
   venue_mappings: "Spielort-Zuordnung",
   resources: "Raum/Bus",
   reservations: "Reservierung",
+  team_photos: "Teamfoto",
 };
 const OPS = { insert: ["angelegt", "text-green-700"], update: ["geändert", "text-amber-700"], delete: ["gelöscht", "text-red-700"] } as const;
 const WEEKDAYS = ["", "Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];

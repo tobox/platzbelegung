@@ -56,6 +56,10 @@ export default function PrivacyPage() {
           <li>
             von Ihnen vorgenommene Absagen und Buchungen einschließlich Zeitpunkt und optional angegebenem Grund
           </li>
+          <li>
+            ein Änderungsprotokoll: welche Daten Sie wann angelegt, geändert oder gelöscht haben (nur für Administratoren einsehbar,
+            Aufbewahrung 12 Monate)
+          </li>
         </ul>
         <p>
           Zweck ist die Organisation des Trainings- und Spielbetriebs. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO
@@ -84,21 +88,37 @@ export default function PrivacyPage() {
           <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung der OSMF</a>.
         </p>
 
-        <h2>7. Speicherort und Empfänger</h2>
+        <h2>7. Teamfotos</h2>
+        <p>
+          Trainerinnen und Trainer können für ihre Mannschaft ein Teamfoto je Saison hochladen. Es wird öffentlich auf der Seite
+          „Teams“ und auf der jeweiligen Teamseite angezeigt. Vor dem Hochladen muss die Trainerin bzw. der Trainer bestätigen,
+          dass alle abgebildeten Personen – bei Minderjährigen deren Erziehungsberechtigte – mit der Veröffentlichung einverstanden
+          sind. Rechtsgrundlage ist diese Einwilligung (Art. 6 Abs. 1 lit. a DSGVO); sie kann jederzeit mit Wirkung für die Zukunft
+          widerrufen werden, indem Sie sich an die Trainerin bzw. den Trainer der Mannschaft oder an den oben genannten
+          Verantwortlichen wenden. Das Foto wird dann unverzüglich entfernt.
+        </p>
+        <p>
+          Beim Hochladen wird das Bild verkleinert, und alle eingebetteten Metadaten (z. B. Aufnahmeort/GPS-Koordinaten,
+          Kameramodell, Aufnahmezeit) werden entfernt. Gespeichert werden das Bild, die Mannschaft, die Saison, wer es hochgeladen
+          hat und der Zeitpunkt der Bestätigung. Fotos früherer Saisons werden aufbewahrt, bis sie gelöscht werden oder die
+          Einwilligung widerrufen wird.
+        </p>
+
+        <h2>8. Speicherort und Empfänger</h2>
         <p>
           Die Daten werden in einer Datenbank auf einem vom Betreiber betriebenen Server gespeichert und nicht an Dritte
           weitergegeben. Zugriff haben nur die Administratoren der Platzverwaltung. Eine Übermittlung in Drittländer
           findet nicht statt.
         </p>
 
-        <h2>8. Speicherdauer</h2>
+        <h2>9. Speicherdauer</h2>
         <p>
           Zugangsdaten werden gelöscht, sobald die Trainertätigkeit endet und der Zugang durch die Platzverwaltung
           entfernt wird. Absagen und Buchungen bleiben zur Nachvollziehbarkeit der Platzbelegung erhalten; der Bezug zur
           Person wird mit dem Löschen des Zugangs entfernt.
         </p>
 
-        <h2>9. Ihre Rechte</h2>
+        <h2>10. Ihre Rechte</h2>
         <p>Sie haben gegenüber dem Betreiber folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
         <ul>
           <li>Auskunft (Art. 15 DSGVO)</li>
@@ -122,7 +142,7 @@ export default function PrivacyPage() {
           <a href={SUPERVISORY_AUTHORITY.website} target="_blank" rel="noopener noreferrer">{SUPERVISORY_AUTHORITY.website.replace("https://", "")}</a>
         </p>
 
-        <h2>10. Datensicherheit</h2>
+        <h2>11. Datensicherheit</h2>
         <p>
           Die Übertragung erfolgt verschlüsselt (HTTPS). Passwörter werden nur als Hashwert gespeichert. Wir passen
           unsere technischen und organisatorischen Maßnahmen fortlaufend dem Stand der Technik an.

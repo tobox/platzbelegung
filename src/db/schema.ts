@@ -333,3 +333,26 @@ export const auditLog = sqliteTable(
   },
   (t) => [index("audit_at_idx").on(t.at)],
 );
+
+/** Teamfoto je Team und Saison; Bilddateien liegen im Dateisystem (siehe src/lib/teamPhotos.ts). */
+export const teamPhotos = sqliteTable(
+  "team_photos",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    teamId: integer("team_id")
+      .notNull()
+      .references(() => teams.id, { onDelete: "cascade" }),
+    seasonId: integer("season_id")
+      .notNull()
+      .references(() => seasons.id, { onDelete: "cascade" }),
+    /** relativer Pfad ohne Endung, z. B. "2026-27/12-a1b2c3" → .webp und -klein.webp */
+    file: text("file").notNull(),
+    width: integer("width").notNull(),
+    height: integer("height").notNull(),
+    uploadedBy: integer("uploaded_by").references(() => users.id, { onDelete: "set null" }),
+    /** Trainer hat bestätigt, dass alle Abgebildeten bzw. deren Eltern mit der Veröffentlichung einverstanden sind */
+    consentAt: text("consent_at").notNull(),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex("team_photos_team_season_idx").on(t.teamId, t.seasonId)],
+);

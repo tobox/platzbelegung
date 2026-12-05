@@ -1,11 +1,15 @@
+/* eslint-disable @next/next/no-img-element -- Bilder werden beim Hochladen bereits verkleinert */
 import Link from "next/link";
 import { PageHeader } from "@/components/ui";
-import { getMasterData } from "@/lib/data";
+import { getCurrentSeason, getMasterData } from "@/lib/data";
+import { getTeamPhotos, photoUrl } from "@/lib/teamPhotos";
+import { today } from "@/lib/time";
 
 export const metadata = { title: "Teams" };
 
 export default function TeamsPage() {
   const { clubs, teams } = getMasterData();
+  const photos = getTeamPhotos(teams.map((t) => t.id), getCurrentSeason(today())?.id);
   return (
     <div>
       <PageHeader title="Teams" subtitle="Trainingszeiten und Spiele je Mannschaft" />
@@ -19,6 +23,18 @@ export default function TeamsPage() {
                 <span className="size-3 rounded-full" style={{ background: c.color }} />
                 {c.name}
               </h2>
+              {list.some((t) => photos.has(t.id)) && (
+                <ul className="grid grid-cols-2 gap-2 px-3 pt-3">
+                  {list.filter((t) => photos.has(t.id)).map((t) => (
+                    <li key={t.id}>
+                      <Link href={`/teams/${t.id}`} className="group block overflow-hidden rounded-md border border-slate-200 hover:border-slate-400">
+                        <img src={photoUrl(photos.get(t.id)!.file, true)} alt={`Teamfoto ${t.name}`} loading="lazy" className="aspect-[4/3] w-full bg-slate-100 object-cover" />
+                        <span className="block truncate px-2 py-1 text-xs font-medium group-hover:bg-slate-50">{t.name}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <ul className="flex flex-wrap gap-1.5 p-3">
                 {list.map((t) => (
                   <li key={t.id}>

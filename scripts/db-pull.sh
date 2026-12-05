@@ -24,3 +24,12 @@ fi
 rm -f "$DB-wal" "$DB-shm"
 mv "$TMP" "$DB"
 echo "Fertig: $DB ist jetzt ein Abzug der Produktion ($FILE)."
+
+# Teamfotos mitnehmen (nur neue/geänderte Dateien)
+PHOTOS="$(dirname "$DB")/teamfotos"
+mkdir -p "$PHOTOS"
+if command -v rsync >/dev/null; then
+  rsync -a "$PROD_SSH:$REMOTE_DIR/backups/teamfotos/" "$PHOTOS/" && echo "Teamfotos aktualisiert: $PHOTOS"
+else
+  scp -qr "$PROD_SSH:$REMOTE_DIR/backups/teamfotos/." "$PHOTOS/" 2>/dev/null && echo "Teamfotos aktualisiert: $PHOTOS" || true
+fi

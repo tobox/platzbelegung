@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/faq", destination: "/neue-spieler", permanent: true }];
   },
-  serverExternalPackages: ["better-sqlite3", "@node-rs/argon2", "web-push", "exceljs"],
+  serverExternalPackages: ["better-sqlite3", "@node-rs/argon2", "web-push", "exceljs", "sharp"],
 };
 
 export default nextConfig;

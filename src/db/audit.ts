@@ -8,7 +8,9 @@ import type Database from "better-sqlite3";
  * Benutzer angemeldet ist (automatische Importe, Migrationen und Änderungen per sqlite3-Konsole werden nicht protokolliert).
  */
 type Actor = { id: number; name: string };
-const store = new AsyncLocalStorage<Actor>();
+// global, weil Next.js Module je Route getrennt bündelt, die DB-Verbindung aber global geteilt wird
+const g = globalThis as unknown as { __auditStore?: AsyncLocalStorage<Actor> };
+const store = (g.__auditStore ??= new AsyncLocalStorage<Actor>());
 
 /** Setzt den handelnden Benutzer für den Rest dieser Server-Action und gibt ihn unverändert zurück. */
 export function asActor<T extends Actor>(user: T): T {
@@ -33,6 +35,7 @@ export const AUDITED: Record<string, string[]> = {
   venue_mappings: [],
   resources: [],
   reservations: ["created_at"],
+  team_photos: ["created_at"],
 };
 
 export const RETENTION_MONTHS = 12;
