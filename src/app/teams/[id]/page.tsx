@@ -10,6 +10,8 @@ import { getCurrentSeason, getMasterData, getOccupancy } from "@/lib/data";
 import { maskLabel } from "@/lib/fieldParts";
 import { canManageTeam } from "@/lib/permissions";
 import { readParams, type SP } from "@/lib/searchParams";
+import { ktTeamName } from "@/lib/kreistrophy";
+import Link from "next/link";
 import { getTeamPhoto, photoUrl } from "@/lib/teamPhotos";
 import { TeamPhoto } from "@/components/TeamPhoto";
 import { addDays, formatDate, today, WEEKDAYS } from "@/lib/time";
@@ -47,6 +49,7 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
   const manage = canManageTeam(user, id);
   const returnTo = `/teams/${id}`;
   const photo = getTeamPhoto(id, season?.id);
+  const ktName = ktTeamName(club?.shortName, team.name);
 
   return (
     <div className="space-y-5">
@@ -58,6 +61,11 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
           </span>
         }
         subtitle={[club?.name, team.ageGroup].filter(Boolean).join(" · ")}
+        actions={
+          ktName && (
+            <Link href={`/kreistrophy?team=${encodeURIComponent(ktName)}`} className="btn-secondary btn-sm">🏆 Kreistrophy</Link>
+          )
+        }
       />
       <Flash ok={get("ok")} fehler={get("fehler")} />
       <TeamPhoto

@@ -35,7 +35,7 @@ export function mainNav(user: { role: string } | null, opts: { reservations?: bo
     items: [
       ["/funktionen", "So funktioniert's"],
       ...(user ? ([["/trainer/hilfe", "Hilfe für Trainer"]] as const) : []),
-      ["/teams", "Teams"], ["/karte", "Plätze & Anfahrt"], ["/hallen-karte", "Hallen & Anfahrt"], ["/app", "App"], ["/neue-spieler", "Neue Spieler / Spielerwechsel"],
+      ["/teams", "Teams"], ["/kreistrophy", "Kreistrophy (E-Jugend)"], ["/karte", "Plätze & Anfahrt"], ["/hallen-karte", "Hallen & Anfahrt"], ["/app", "App"], ["/neue-spieler", "Neue Spieler / Spielerwechsel"],
       ["/kooperationen", "Kooperationen"],
       ["/feedback", "Feedback"],
     ],
