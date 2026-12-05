@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
@@ -8,14 +6,10 @@ import { teamPhotos } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { getCurrentSeason } from "@/lib/data";
 import { canManageTeam } from "@/lib/permissions";
-import { MAX_UPLOAD_BYTES, PHOTO_DIR, savePhoto } from "@/lib/teamPhotos";
+import { MAX_UPLOAD_BYTES, savePhoto } from "@/lib/teamPhotos";
 import { today } from "@/lib/time";
 
 const err = (error: string, status = 400) => Response.json({ error }, { status });
-
-function removeFiles(rel: string) {
-  for (const f of [`${rel}.webp`, `${rel}-klein.webp`]) fs.rmSync(path.join(PHOTO_DIR, f), { force: true });
-}
 
 async function context(teamIdRaw: unknown) {
   const user = await getCurrentUser();
@@ -51,7 +45,6 @@ export async function POST(req: Request) {
   const values = { ...saved, uploadedBy: ctx.user.id, consentAt: new Date().toISOString() };
   if (old) {
     db.update(teamPhotos).set(values).where(eq(teamPhotos.id, old.id)).run();
-    removeFiles(old.file);
   } else {
     db.insert(teamPhotos).values({ teamId: ctx.teamId, seasonId: ctx.season.id, ...values }).run();
   }
@@ -60,7 +53,7 @@ export async function POST(req: Request) {
   return Response.json({ ok: true });
 }
 
-/** Teamfoto der aktuellen Saison löschen (Datei wird mit entfernt). */
+/** Teamfoto der aktuellen Saison aus der Anzeige nehmen. Die Datei bleibt auf dem Server, wird aber nicht mehr ausgeliefert. */
 export async function DELETE(req: Request) {
   const ctx = await context(new URL(req.url).searchParams.get("teamId"));
   if ("error" in ctx) return ctx.error;
@@ -68,7 +61,6 @@ export async function DELETE(req: Request) {
   const old = db.select().from(teamPhotos).where(and(eq(teamPhotos.teamId, ctx.teamId), eq(teamPhotos.seasonId, ctx.season.id))).get();
   if (old) {
     db.delete(teamPhotos).where(eq(teamPhotos.id, old.id)).run();
-    removeFiles(old.file);
   }
   revalidatePath("/teams");
   revalidatePath(`/teams/${ctx.teamId}`);

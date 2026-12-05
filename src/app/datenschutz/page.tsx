@@ -95,7 +95,7 @@ export default function PrivacyPage() {
           dass alle abgebildeten Personen – bei Minderjährigen deren Erziehungsberechtigte – mit der Veröffentlichung einverstanden
           sind. Rechtsgrundlage ist diese Einwilligung (Art. 6 Abs. 1 lit. a DSGVO); sie kann jederzeit mit Wirkung für die Zukunft
           widerrufen werden, indem Sie sich an die Trainerin bzw. den Trainer der Mannschaft oder an den oben genannten
-          Verantwortlichen wenden. Das Foto wird dann unverzüglich entfernt.
+          Verantwortlichen wenden. Das Foto wird dann unverzüglich aus der Veröffentlichung genommen.
         </p>
         <p>
           Beim Hochladen wird das Bild verkleinert, und alle eingebetteten Metadaten (z. B. Aufnahmeort/GPS-Koordinaten,
