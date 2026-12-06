@@ -12,9 +12,10 @@ const globalForDb = globalThis as unknown as { __db?: DB };
 export function createDb(file = process.env.DATABASE_PATH ?? "./data/app.db"): DB {
   if (file !== ":memory:") fs.mkdirSync(path.dirname(file), { recursive: true });
   const sqlite = new Database(file);
+  // busy_timeout zuerst, damit parallele Öffner (z. B. Test-Worker) nicht an der WAL-Umstellung scheitern
+  sqlite.pragma("busy_timeout = 5000");
   sqlite.pragma("journal_mode = WAL");
   sqlite.pragma("foreign_keys = ON");
-  sqlite.pragma("busy_timeout = 5000");
   installAudit(sqlite);
   return drizzle(sqlite, { schema });
 }
