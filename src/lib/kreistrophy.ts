@@ -85,6 +85,18 @@ export function ktClub(team: string): KtClub {
   return null;
 }
 
+export type KtColor = Exclude<KtClub, null> | "FEHLHEIM" | "GRONAU" | "SCHWANHEIM";
+
+/** Bensheimer Vereine (inkl. Stadtteile) für Farbe und „Unsere Teams“ */
+export function ktColor(team: string): KtColor | null {
+  const own = ktClub(team);
+  if (own) return own;
+  if (/\bFehlheim\b/.test(team)) return "FEHLHEIM";
+  if (/\bGronau\b/.test(team)) return "GRONAU";
+  if (/\bSchwanheim\b/.test(team)) return "SCHWANHEIM";
+  return null;
+}
+
 /** Name in der Kreistrophy zu einem eigenen Team (z. B. „TSV E2“ → „TSV Auerbach 2“), sonst null. */
 export function ktTeamName(clubShort: string | null | undefined, teamName: string): string | null {
   const prefix = clubShort === "TSV" ? "TSV Auerbach" : clubShort === "FC07" ? "FC 07 Bensheim" : clubShort === "FSG" ? "FSG Bensheim" : null;

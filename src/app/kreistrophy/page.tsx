@@ -3,12 +3,12 @@ import { Card, PageHeader } from "@/components/ui";
 import {
   allTeams,
   KREISTROPHY_SEASON,
-  ktClub,
+  ktColor,
   moves,
   SPIELTAGE,
   teamPath,
   TOTAL_SPIELTAGE,
-  type KtClub,
+  type KtColor,
 } from "@/lib/kreistrophy";
 import { readParams, type SP } from "@/lib/searchParams";
 
@@ -27,10 +27,13 @@ const GROUP_H = GROUP_HEAD + 6 * ROW_H + GROUP_PAD;
 const UP = "#16a34a";
 const DOWN = "#d97706";
 
-const CLUB_STYLE: Record<Exclude<KtClub, null>, { fill: string; text: string }> = {
-  TSV: { fill: "#cc0001", text: "#ffffff" },
-  FC07: { fill: "#111111", text: "#ffffff" },
-  FSG: { fill: "#1e40af", text: "#ffffff" },
+const CLUB_STYLE: Record<KtColor, { fill: string; text: string; label: string }> = {
+  TSV: { fill: "#cc0001", text: "#ffffff", label: "TSV Auerbach" },
+  FC07: { fill: "#111111", text: "#ffffff", label: "FC 07 Bensheim" },
+  FSG: { fill: "#1e40af", text: "#ffffff", label: "FSG Bensheim" },
+  FEHLHEIM: { fill: "#15803d", text: "#ffffff", label: "VfR Fehlheim" },
+  GRONAU: { fill: "#facc15", text: "#1f2937", label: "SG Gronau" },
+  SCHWANHEIM: { fill: "#7c3aed", text: "#ffffff", label: "Schwanheim" },
 };
 
 const colX = (i: number) => i * (COL_W + GAP_X);
@@ -51,7 +54,7 @@ export default async function KreistrophyPage({ searchParams }: { searchParams: 
   const width = SPIELTAGE.length * COL_W + (SPIELTAGE.length - 1) * GAP_X;
   const height = groupY(groupCount) - GAP_Y + 4;
   const positions = SPIELTAGE.map((_, i) => position(i));
-  const own = teams.filter((t) => ktClub(t)).sort((a, b) => a.localeCompare(b, "de"));
+  const own = teams.filter((t) => ktColor(t)).sort((a, b) => a.localeCompare(b, "de"));
   const dim = (t: string) => (selected && t !== selected ? 0.3 : 1);
   const href = (t: string) => (t === selected ? "/kreistrophy" : `/kreistrophy?team=${encodeURIComponent(t)}`);
 
@@ -82,7 +85,7 @@ export default async function KreistrophyPage({ searchParams }: { searchParams: 
         subtitle={`E-Jugend · Saison ${KREISTROPHY_SEASON} · Spieltag ${SPIELTAGE.length} von ${TOTAL_SPIELTAGE}`}
       />
 
-      <Card title="Unsere Teams">
+      <Card title="Bensheimer Teams">
         <div className="overflow-x-auto">
           <table className="table">
             <thead>
@@ -96,7 +99,7 @@ export default async function KreistrophyPage({ searchParams }: { searchParams: 
             <tbody>
               {own.map((t) => {
                 const path = teamPath(t);
-                const c = CLUB_STYLE[ktClub(t)!];
+                const c = CLUB_STYLE[ktColor(t)!];
                 return (
                   <tr key={t} className={t === selected ? "bg-slate-50" : undefined}>
                     <td>
@@ -133,21 +136,25 @@ export default async function KreistrophyPage({ searchParams }: { searchParams: 
           <span className="inline-flex items-center gap-1.5"><svg width="28" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke={UP} strokeWidth="2.5" /><path d="M20 1 L27 5 L20 9 z" fill={UP} /></svg>Aufstieg</span>
           <span className="inline-flex items-center gap-1.5"><svg width="28" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke={DOWN} strokeWidth="2.5" /><path d="M20 1 L27 5 L20 9 z" fill={DOWN} /></svg>Abstieg</span>
           <span className="inline-flex items-center gap-1.5"><svg width="28" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="#cbd5e1" strokeWidth="1.5" /></svg>bleibt</span>
-          <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded" style={{ background: CLUB_STYLE.TSV.fill }} />TSV Auerbach</span>
-          <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded" style={{ background: CLUB_STYLE.FC07.fill }} />FC 07 Bensheim</span>
-          <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded" style={{ background: CLUB_STYLE.FSG.fill }} />FSG Bensheim</span>
+          {(Object.keys(CLUB_STYLE) as KtColor[])
+            .filter((k) => teams.some((t) => ktColor(t) === k))
+            .map((k) => (
+              <span key={k} className="inline-flex items-center gap-1.5"><span className="size-3 rounded" style={{ background: CLUB_STYLE[k].fill }} />{CLUB_STYLE[k].label}</span>
+            ))}
         </div>
         <div className="-mx-4 overflow-x-auto px-4 pb-2">
-          <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="block" role="img" aria-label="Gruppeneinteilung je Spieltag mit Auf- und Abstiegen">
+          <svg width={width + 16} height={height} viewBox={`-8 0 ${width + 16} ${height}`} className="block" role="img" aria-label="Gruppeneinteilung je Spieltag mit Auf- und Abstiegen">
             <defs>
               <marker id="kt-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill={UP} /></marker>
               <marker id="kt-down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill={DOWN} /></marker>
             </defs>
 
-            {/* Gruppenhintergründe über die ganze Breite für bessere Orientierung */}
-            {Array.from({ length: groupCount }, (_, g) => (
-              <rect key={g} x={0} y={groupY(g)} width={width} height={GROUP_H} rx={10} fill={g % 2 ? "#f8fafc" : "#f1f5f9"} opacity={0.6} />
-            ))}
+            {/* Kasten je Gruppe und Spieltag */}
+            {SPIELTAGE.map((st, i) =>
+              st.groups.map((_, g) => (
+                <rect key={`${i}-${g}`} x={colX(i) - 6} y={groupY(g)} width={COL_W + 12} height={GROUP_H} rx={8} fill="#f1f5f9" stroke="#e2e8f0" />
+              )),
+            )}
 
             {arrows.map((a, i) => {
               const mx = (a.x1 + a.x2) / 2;
@@ -178,7 +185,7 @@ export default async function KreistrophyPage({ searchParams }: { searchParams: 
                       {grp.host && <tspan fontWeight={400} fill="#94a3b8">{`  · ${grp.host}`}</tspan>}
                     </text>
                     {grp.teams.map((t, r) => {
-                      const club = ktClub(t);
+                      const club = ktColor(t);
                       const s = club ? CLUB_STYLE[club] : null;
                       const y = chipY(g, r);
                       return (
