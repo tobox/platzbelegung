@@ -20,7 +20,7 @@ export async function GET() {
     .all()
     .filter((r) => !r.team.name.startsWith("Spielbetrieb"));
   const links = db
-    .select({ teamId: teamTrainers.teamId, name: users.name, phone: users.phone, email: users.email })
+    .select({ teamId: teamTrainers.teamId, userId: users.id, name: users.name, phone: users.phone, email: users.email })
     .from(teamTrainers)
     .innerJoin(users, eq(users.id, teamTrainers.userId))
     .orderBy(asc(users.name))
@@ -56,11 +56,36 @@ export async function GET() {
       }
   }
 
+  // Trainer, die in keinem der obigen Teams stehen (noch keinem Team zugeordnet
+  // oder nur Spielbetrieb-Teams), sonst fehlten sie in der Liste.
+  const listed = new Set(links.filter((l) => allTeams.some((t) => t.team.id === l.teamId)).map((l) => l.userId));
+  const clubName = new Map(db.select().from(clubs).all().map((c) => [c.id, c.shortName]));
+  const unassigned = db
+    .select()
+    .from(users)
+    .orderBy(asc(users.name))
+    .all()
+    .filter((u) => u.role === "TRAINER" && !listed.has(u.id));
+  for (const u of unassigned) {
+    const row = ws.addRow([u.clubId ? (clubName.get(u.clubId) ?? "") : "", "– ohne Team –", u.name, u.phone ?? "", u.email]);
+    row.getCell(2).font = { italic: true, color: { argb: "FF6B7280" } };
+    row.getCell(5).value = { text: u.email, hyperlink: `mailto:${u.email}` };
+    row.getCell(5).font = { color: { argb: "FF1D4ED8" }, underline: true };
+    for (let c = 1; c <= 5; c++) {
+      const cell = row.getCell(c);
+      cell.alignment = { vertical: "top", wrapText: true };
+      cell.border = { left: thin, right: thin, top: thin, bottom: thin };
+    }
+  }
+
   const buf = await wb.xlsx.writeBuffer();
   return new Response(buf as ArrayBuffer, {
     headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "Content-Disposition": `attachment; filename="Trainerliste_${today()}.xlsx"`,
+      // Apache auf dem Server hängt sonst max-age=2592000 an: Browser lieferte wochenlang die alte Datei
+      "Cache-Control": "private, no-store, max-age=0",
+      Expires: "0",
     },
   });
 }

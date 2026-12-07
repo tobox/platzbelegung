@@ -81,6 +81,9 @@ export async function GET(req: Request) {
     headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "Content-Disposition": `attachment; filename="${name}"`,
+      // Apache auf dem Server hängt sonst max-age=2592000 an: Browser lieferte wochenlang die alte Datei
+      "Cache-Control": "private, no-store, max-age=0",
+      Expires: "0",
     },
   });
 }

@@ -40,6 +40,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       "Content-Type": "text/vcard; charset=utf-8",
       "Content-Disposition": `attachment; filename="${file}.vcf"; filename*=UTF-8''${encodeURIComponent(file)}.vcf`,
       "Cache-Control": "private, no-store",
+      Expires: "0",
     },
   });
 }

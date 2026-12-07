@@ -67,6 +67,8 @@ export async function WeeklyPlan({ searchParams, basePath, hallsOnly = false }: 
   const teamOptions = clubs.flatMap((c) =>
     teams.filter((t) => t.clubId === c.id).map((t) => ({ id: t.id, label: t.name })),
   );
+  // eindeutige Adresse je Aufruf: alte, vom Browser zwischengespeicherte Exporte werden nicht mehr verwendet
+  const stamp = Date.now();
   const fieldOptions = fields.map((f) => ({ id: f.id, name: f.name, division: f.division }));
 
   return (
@@ -76,9 +78,9 @@ export async function WeeklyPlan({ searchParams, basePath, hallsOnly = false }: 
         subtitle={hallsOnly ? "Feste Hallenzeiten je Saison – für alle Teams" : "Feste Trainingszeiten je Saison"}
         actions={
           !hallsOnly && <>
-            <a className="btn-secondary btn-sm" href={`/admin/wochenplan/export?saison=${seasonId}&vereine=TSV,JFV`}>⬇ Excel (RWI-Liste TSV + JFV)</a>
-            <a className="btn-secondary btn-sm" href={`/admin/wochenplan/export?saison=${seasonId}&vereine=${clubs.map((c) => c.shortName).join(",")}`}>⬇ Excel (alle Vereine)</a>
-            <a className="btn-secondary btn-sm" href="/admin/wochenplan/trainer-export">⬇ Trainerliste (Excel)</a>
+            <a className="btn-secondary btn-sm" href={`/admin/wochenplan/export?saison=${seasonId}&vereine=TSV,JFV&stand=${stamp}`}>⬇ Excel (RWI-Liste TSV + JFV)</a>
+            <a className="btn-secondary btn-sm" href={`/admin/wochenplan/export?saison=${seasonId}&vereine=${clubs.map((c) => c.shortName).join(",")}&stand=${stamp}`}>⬇ Excel (alle Vereine)</a>
+            <a className="btn-secondary btn-sm" href={`/admin/wochenplan/trainer-export?stand=${stamp}`}>⬇ Trainerliste (Excel)</a>
           </>
         }
       />
