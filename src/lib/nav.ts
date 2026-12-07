@@ -16,13 +16,14 @@ export interface NavGroup {
   items?: readonly (readonly [string, string])[];
 }
 
-export function mainNav(user: { role: string } | null, opts: { reservations?: boolean } = {}): NavGroup[] {
+export function mainNav(user: { role: string; canManageHalls?: boolean } | null, opts: { reservations?: boolean } = {}): NavGroup[] {
   const groups: NavGroup[] = [
     {
       label: "Belegungen",
       items: [
         ["/", "Plätze"],
         ["/hallen", "Hallen (Winter)"],
+        ...(user?.canManageHalls && user.role !== "ADMIN" ? ([["/hallen/wochenplan", "Hallen-Wochenplan"]] as const) : []),
         ...(user && opts.reservations ? ([["/raeume", "Räume"], ["/bus", "Bus"]] as const) : []),
         // Kabinen folgen
       ],

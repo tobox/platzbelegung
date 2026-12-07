@@ -45,6 +45,8 @@ export const users = sqliteTable(
     pushFreeSlots: integer("push_free_slots", { mode: "boolean" }).notNull().default(false),
     /** Berechtigung „Reservierungen“: darf Anfragen für Bus/Räume zusagen oder ablehnen */
     canApproveReservations: integer("can_approve_reservations", { mode: "boolean" }).notNull().default(false),
+    /** Berechtigung „Hallenadmin“: darf alle Hallenbelegungen ändern (Wochenplan, Absagen, Buchungen) */
+    canManageHalls: integer("can_manage_halls", { mode: "boolean" }).notNull().default(false),
     ...timestamps,
   },
   (t) => [uniqueIndex("users_email_idx").on(t.email)],

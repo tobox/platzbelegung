@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, gte, lte } from "drizzle-orm";
+import { and, asc, eq, gte, lte } from "drizzle-orm";
 import { db, type DB } from "@/db";
 import {
   bookings,
@@ -60,6 +60,24 @@ export function getMasterData(d: DB = db) {
   const teamRows = d.select().from(teams).orderBy(asc(teams.sortOrder), asc(teams.name)).all();
   return { clubs: clubRows, venues: venueRows, fields: fieldRows, teams: teamRows };
 }
+
+/** Standort, unter dem die Sporthallen geführt werden */
+export const HALL_VENUE = "Hallen";
+
+/** IDs aller Hallen-„Plätze“ (Felder des Standorts „Hallen“) */
+export function hallFieldIds(d: DB = db): Set<number> {
+  return new Set(
+    d
+      .select({ id: fields.id })
+      .from(fields)
+      .innerJoin(venues, eq(venues.id, fields.venueId))
+      .where(eq(venues.name, HALL_VENUE))
+      .all()
+      .map((r) => r.id),
+  );
+}
+
+export const isHallField = (fieldId: number | null | undefined, d: DB = db) => fieldId != null && hallFieldIds(d).has(fieldId);
 
 export function getClosuresBetween(from: string, to: string, d: DB = db) {
   return d

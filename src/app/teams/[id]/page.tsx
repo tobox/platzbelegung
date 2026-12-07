@@ -6,7 +6,7 @@ import { Card, Empty, Flash, PageHeader, ReturnTo } from "@/components/ui";
 import { db } from "@/db";
 import { teams, teamTrainers, trainingSlots, users } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
-import { getCurrentSeason, getMasterData, getOccupancy } from "@/lib/data";
+import { getCurrentSeason, getMasterData, getOccupancy, hallFieldIds } from "@/lib/data";
 import { maskLabel } from "@/lib/fieldParts";
 import { canManageTeam } from "@/lib/permissions";
 import { readParams, type SP } from "@/lib/searchParams";
@@ -46,7 +46,11 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
 
   const from = today();
   const occ = (await getOccupancy(from, addDays(from, 28))).filter((e) => e.teamId === id);
+  const hallIds = hallFieldIds();
   const manage = canManageTeam(user, id);
+  // Hallenadmins dürfen Hallentermine aller Teams absagen
+  const canEdit = (fieldId: number) => manage || canManageTeam(user, id, { hall: hallIds.has(fieldId) });
+  const anyEditable = manage || occ.some((e) => canEdit(e.fieldId));
   const returnTo = `/teams/${id}`;
   const photo = getTeamPhoto(id, season?.id);
   const ktName = ktTeamName(club?.shortName, team.name);
@@ -141,9 +145,9 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
             fields={fields}
             clubs={clubs}
             actions={
-              manage
+              anyEditable
                 ? (e) =>
-                    e.kind === "training" && !e.reserved ? (
+                    e.kind === "training" && !e.reserved && canEdit(e.fieldId) ? (
                       e.cancelled ? (
                         !e.takenOver && (
                           <form action={undoCancelAction}>

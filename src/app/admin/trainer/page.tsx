@@ -80,6 +80,10 @@ export default async function TrainerAdminPage({ searchParams }: { searchParams:
                         <input type="checkbox" name="canApproveReservations" defaultChecked={u.canApproveReservations} />
                         Berechtigung <strong>„Reservierungen“</strong> – darf Wünsche für Bus und Räume zusagen/ablehnen und wird bei neuen Anfragen benachrichtigt
                       </label>
+                      <label className="flex items-center gap-2 text-sm md:col-span-4">
+                        <input type="checkbox" name="canManageHalls" defaultChecked={u.canManageHalls} />
+                        Berechtigung <strong>„Hallenadmin“</strong> – darf alle Hallenbelegungen ändern (Hallen-Wochenplan, Absagen und Buchungen in den Hallen für alle Teams)
+                      </label>
                       <div className="md:col-span-4">
                         <label className="label">Teams</label>
                         <TeamPicker clubs={clubs} teams={teams} selected={teamsOf(u.id)} />
@@ -103,7 +107,7 @@ export default async function TrainerAdminPage({ searchParams }: { searchParams:
                   <td className="max-w-72 text-xs">
                     {myTeams.length ? myTeams.map((t) => t!.name).join(", ") : <span className="text-amber-700">keine</span>}
                   </td>
-                  <td>{u.role === "ADMIN" ? <span className="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-white">Admin</span> : "Trainer"}{u.canApproveReservations && <span className="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800">Reservierungen</span>}</td>
+                  <td>{u.role === "ADMIN" ? <span className="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-white">Admin</span> : "Trainer"}{u.canApproveReservations && <span className="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800">Reservierungen</span>}{u.canManageHalls && <span className="ml-1 rounded bg-sky-100 px-1.5 py-0.5 text-xs text-sky-800">Hallenadmin</span>}</td>
                   <td className="text-xs text-slate-500">
                     {u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleDateString("de-DE") : "nie"}
                     {u.mustChangePassword && <div className="text-amber-700">Startpasswort</div>}

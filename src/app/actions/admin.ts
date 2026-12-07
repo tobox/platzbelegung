@@ -17,7 +17,9 @@ import {
   venueMappings,
   venues,
 } from "@/db/schema";
-import { invalidateUserSessions, requireAdmin } from "@/lib/auth";
+import { invalidateUserSessions, requireAdmin, requireUser } from "@/lib/auth";
+import { hallFieldIds } from "@/lib/data";
+import { canManageHalls } from "@/lib/permissions";
 import { conflicts } from "@/lib/conflicts";
 import { isMaskAllowed, maskLabel } from "@/lib/fieldParts";
 import { back, safeReturnTo } from "@/lib/flash";
@@ -65,7 +67,7 @@ export async function updateUserAction(f: FormData) {
   const email = str(f, "email").toLowerCase();
   if (db.select().from(users).where(and(eq(users.email, email), ne(users.id, id))).get()) back(r, "fehler", "E-Mail bereits vergeben.");
   db.update(users)
-    .set({ name: str(f, "name"), email, phone: optStr(f, "phone"), role, clubId: num(f, "clubId") || null, canApproveReservations: f.get("canApproveReservations") === "on" })
+    .set({ name: str(f, "name"), email, phone: optStr(f, "phone"), role, clubId: num(f, "clubId") || null, canApproveReservations: f.get("canApproveReservations") === "on", canManageHalls: f.get("canManageHalls") === "on" })
     .where(eq(users.id, id))
     .run();
   const teamIds = f.getAll("teamIds").map(Number).filter(Boolean);
@@ -269,10 +271,25 @@ export async function deleteClosureAction(f: FormData) {
 
 // ───────────── Wochenplan ─────────────
 
+/**
+ * Wochenplan-Einträge dürfen Admins ändern, Hallenadmins aber nur solche in Hallen
+ * (sowohl der bisherige als auch der neue Platz muss eine Halle sein).
+ */
+async function requireSlotEditor(r: string, ...fieldIds: (number | undefined)[]) {
+  const user = asActor(await requireUser());
+  if (user.role === "ADMIN") return user;
+  if (!canManageHalls(user)) back(r, "fehler", "Keine Berechtigung.");
+  const halls = hallFieldIds();
+  if (!fieldIds.every((id) => id != null && halls.has(id))) back(r, "fehler", "Als Hallenadmin kannst du nur Hallenzeiten ändern.");
+  return user;
+}
+
+const slotFieldId = (id: number) => (id ? db.select({ fieldId: trainingSlots.fieldId }).from(trainingSlots).where(eq(trainingSlots.id, id)).get()?.fieldId : undefined);
+
 export async function saveSlotAction(f: FormData) {
-  asActor(await requireAdmin());
   const r = ret(f, "/admin/wochenplan");
   const id = num(f, "id");
+  await requireSlotEditor(r, num(f, "fieldId"), ...(id ? [slotFieldId(id)] : []));
   const values = {
     seasonId: num(f, "seasonId"),
     teamId: num(f, "teamId"),
@@ -317,8 +334,8 @@ export async function saveSlotAction(f: FormData) {
 }
 
 export async function deleteSlotAction(f: FormData) {
-  asActor(await requireAdmin());
   const r = ret(f, "/admin/wochenplan");
+  await requireSlotEditor(r, slotFieldId(num(f, "id")));
   db.delete(trainingSlots).where(eq(trainingSlots.id, num(f, "id"))).run();
   done(r, "Eintrag gelöscht.");
 }
