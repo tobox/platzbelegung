@@ -4,7 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { readParams, type SP } from "@/lib/searchParams";
 import { loginAction } from "../actions/auth";
 
-export const metadata = { title: "Anmelden" };
+export const metadata = { title: "Anmelden", robots: { index: false } };
 
 export default async function LoginPage({ searchParams }: { searchParams: SP }) {
   const { get } = await readParams(searchParams);

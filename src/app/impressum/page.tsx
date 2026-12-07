@@ -1,7 +1,8 @@
 import { PageHeader } from "@/components/ui";
 import { OPERATOR } from "@/lib/legal";
+import { pageDescription } from "@/lib/site";
 
-export const metadata = { title: "Impressum" };
+export const metadata = { title: "Impressum", description: pageDescription("/impressum") };
 
 export default function ImpressumPage() {
   return (

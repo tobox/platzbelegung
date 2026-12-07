@@ -4,8 +4,9 @@ import { PageHeader } from "@/components/ui";
 import { getCurrentSeason, getMasterData } from "@/lib/data";
 import { getTeamPhotos, photoUrl } from "@/lib/teamPhotos";
 import { today } from "@/lib/time";
+import { pageDescription } from "@/lib/site";
 
-export const metadata = { title: "Teams" };
+export const metadata = { title: "Teams", description: pageDescription("/teams") };
 
 export default function TeamsPage() {
   const { clubs, teams } = getMasterData();

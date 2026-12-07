@@ -1,8 +1,9 @@
 import { DayGrid } from "@/components/DayGrid";
 import { getClosuresBetween, getMasterData, getOccupancy } from "@/lib/data";
 import { formatDate, nowTime, today } from "@/lib/time";
+import { pageDescription } from "@/lib/site";
 
-export const metadata = { title: "Heute", other: { refresh: "300" } };
+export const metadata = { title: "Heute", description: pageDescription("/heute"), other: { refresh: "300" } };
 
 export default async function TodayPage() {
   const date = today();

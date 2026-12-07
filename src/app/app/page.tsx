@@ -1,6 +1,7 @@
 import { PageHeader } from "@/components/ui";
+import { pageDescription } from "@/lib/site";
 
-export const metadata = { title: "App" };
+export const metadata = { title: "App", description: pageDescription("/app") };
 
 function Step({ n, children }: { n: number; children: React.ReactNode }) {
   return (

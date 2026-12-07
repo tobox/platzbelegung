@@ -12,11 +12,15 @@ import { canUseReservations } from "@/lib/reservations";
 import { db } from "@/db";
 import { clubs } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Fußball in Bensheim", template: "%s · Fußball in Bensheim" },
-  description: "Belegung von Plätzen und Hallen für Training und Spiele – JFV, TSV Auerbach, FC 07, FC Italia, FSG Bensheim",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  openGraph: { type: "website", locale: "de_DE", siteName: SITE_NAME },
   icons: { icon: "/logo-tsv-auerbach.png", apple: "/icons/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Fußball Bensheim", statusBarStyle: "default" },
 };
@@ -41,6 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="de" suppressHydrationWarning style={themeStyle(theme) as React.CSSProperties}>
       <body className="flex min-h-screen flex-col">
         <RegisterSW />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: "de-DE", description: SITE_DESCRIPTION }} />
         <header className="border-t-4 border-[var(--color-accent)] bg-white shadow-sm">
           <div className="mx-auto flex max-w-[1600px] items-center gap-x-2 px-3 sm:px-4 py-1.5 sm:gap-x-6 sm:py-2">
             <Link href="/" className="flex items-center gap-3">

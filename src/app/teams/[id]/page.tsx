@@ -16,6 +16,22 @@ import { getTeamPhoto, photoUrl } from "@/lib/teamPhotos";
 import { TeamPhoto } from "@/components/TeamPhoto";
 import { addDays, formatDate, today, WEEKDAYS } from "@/lib/time";
 import { cancelTrainingAction, undoCancelAction } from "../../actions/trainer";
+import type { Metadata } from "next";
+import { clubs as clubsTable } from "@/db/schema";
+import { JsonLd } from "@/components/JsonLd";
+import { pageUrl } from "@/lib/structuredData";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const id = Number((await params).id);
+  const team = db.select().from(teams).where(eq(teams.id, id)).get();
+  if (!team) return { title: "Team nicht gefunden" };
+  const club = db.select({ name: clubsTable.name }).from(clubsTable).where(eq(clubsTable.id, team.clubId)).get();
+  const who = [team.ageGroup, club?.name].filter(Boolean).join(", ");
+  return {
+    title: team.name,
+    description: `${team.name}${who ? ` (${who})` : ""}: Trainingszeiten, Trainer, nächste Trainings und Spiele.`,
+  };
+}
 
 export default async function TeamPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {
   const id = Number((await params).id);
@@ -57,6 +73,17 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
 
   return (
     <div className="space-y-5">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SportsTeam",
+          name: team.name,
+          sport: "Soccer",
+          url: pageUrl(`/teams/${id}`),
+          ...(team.ageGroup ? { audience: { "@type": "PeopleAudience", audienceType: team.ageGroup } } : {}),
+          ...(club ? { memberOf: { "@type": "SportsOrganization", name: club.name } } : {}),
+        }}
+      />
       <PageHeader
         title={
           <span className="flex items-center gap-2">

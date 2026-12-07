@@ -1,7 +1,8 @@
 import { PageHeader } from "@/components/ui";
 import { OPERATOR, PRIVACY_DATE, SUPERVISORY_AUTHORITY } from "@/lib/legal";
+import { pageDescription } from "@/lib/site";
 
-export const metadata = { title: "Datenschutz" };
+export const metadata = { title: "Datenschutz", description: pageDescription("/datenschutz") };
 
 export default function PrivacyPage() {
   return (

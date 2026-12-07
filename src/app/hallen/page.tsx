@@ -6,8 +6,9 @@ import { eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { fields, trainingSlots } from "@/db/schema";
 import type { SP } from "@/lib/searchParams";
+import { pageDescription } from "@/lib/site";
 
-export const metadata = { title: "Hallen (Winter)" };
+export const metadata = { title: "Hallen (Winter)", description: pageDescription("/hallen") };
 
 const HAUSMEISTER = [
   ["Goetheschule", "Herr Reinhardt", "7706315"],

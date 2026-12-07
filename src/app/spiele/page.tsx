@@ -8,8 +8,11 @@ import { maskLabel } from "@/lib/fieldParts";
 import { matchEndTime, matchStartTime } from "@/lib/occupancy";
 import { readParams, type SP } from "@/lib/searchParams";
 import { addDays, formatDate, today } from "@/lib/time";
+import { pageDescription } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { berlinOffset, placeByFieldName, placeLd, postalAddress } from "@/lib/structuredData";
 
-export const metadata = { title: "Spiele" };
+export const metadata = { title: "Spiele", description: pageDescription("/spiele") };
 
 export default async function MatchesPage({ searchParams }: { searchParams: SP }) {
   const { get } = await readParams(searchParams);
@@ -44,8 +47,35 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
   const byDate = new Map<string, typeof rows>();
   for (const m of rows) byDate.set(m.date, [...(byDate.get(m.date) ?? []), m]);
 
+  // Kommende Spiele als schema.org-Ereignisse (für Suchmaschinen und KI-Assistenten)
+  const eventsLd = past
+    ? null
+    : {
+        "@context": "https://schema.org",
+        "@graph": rows.map((m) => {
+          const fieldName = m.fieldId ? fieldById.get(m.fieldId)?.name : undefined;
+          const place = placeByFieldName(fieldName);
+          return {
+            "@type": "SportsEvent",
+            name: `${m.homeTeamName} – ${m.awayTeamName}`,
+            sport: "Soccer",
+            startDate: `${m.date}T${m.kickoffTime}:00${berlinOffset(m.date)}`,
+            eventStatus: `https://schema.org/${m.status === "abgesetzt" ? "EventCancelled" : "EventScheduled"}`,
+            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+            homeTeam: { "@type": "SportsTeam", name: m.homeTeamName },
+            awayTeam: { "@type": "SportsTeam", name: m.awayTeamName },
+            ...(m.competition ? { description: m.competition } : {}),
+            ...(m.url ? { url: m.url } : {}),
+            location: place
+              ? placeLd(place)
+              : { "@type": "Place", name: fieldName ?? m.venueText ?? "Spielort offen", ...(m.venueText ? { address: postalAddress(m.venueText) } : {}) },
+          };
+        }),
+      };
+
   return (
     <div>
+      {eventsLd && rows.length > 0 && <JsonLd data={eventsLd} />}
       <PageHeader
         title="Spiele"
         subtitle={`Quelle: fussball.de (DFBnet) · ${past ? `Ergebnisse seit ${formatDate(seasonStart)}` : "nächste 8 Wochen"}`}

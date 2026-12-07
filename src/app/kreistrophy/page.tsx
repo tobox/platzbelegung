@@ -11,8 +11,9 @@ import {
   type KtColor,
 } from "@/lib/kreistrophy";
 import { readParams, type SP } from "@/lib/searchParams";
+import { pageDescription } from "@/lib/site";
 
-export const metadata = { title: "Kreistrophy E-Jugend" };
+export const metadata = { title: "Kreistrophy E-Jugend", description: pageDescription("/kreistrophy") };
 
 const COL_W = 200;
 const GAP_X = 84;

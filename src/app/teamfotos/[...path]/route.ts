@@ -13,6 +13,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path: s
   const known = db.select({ id: teamPhotos.id }).from(teamPhotos).where(eq(teamPhotos.file, rel)).get();
   if (!file || !known || !fs.existsSync(file)) return new Response("Nicht gefunden", { status: 404 });
   return new Response(fs.readFileSync(file), {
-    headers: { "Content-Type": "image/webp", "Cache-Control": "public, max-age=3600" },
+    headers: {
+      "Content-Type": "image/webp",
+      "Cache-Control": "public, max-age=3600",
+      // Fotos von Kindern: nicht in Suchmaschinen/Bildersuche aufnehmen und nicht für KI-Training verwenden
+      "X-Robots-Tag": "noindex, noimageindex, noai, noimageai",
+    },
   });
 }
