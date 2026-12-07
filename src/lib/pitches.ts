@@ -15,8 +15,9 @@ export interface Pitch {
   address: string;
   venue: "Weiherhaus" | "Berliner Ring" | "Hallen";
   small: boolean;
-  /** ungefähre Maße in m */
+  /** Maße in m: gemessene Spielfeldgröße (Linien) oder, ohne sizeMeasured, ungefähre Fläche aus der Karte */
   size: [number, number] | null;
+  sizeMeasured?: boolean;
   outline: LatLng[];
   halves: [LatLng[], LatLng[]] | null;
   /** Beschriftung der Hälften, Standard „1 Nord, 2 Süd“ */
@@ -35,9 +36,10 @@ export const PITCHES: Pitch[] = [
     "venue": "Weiherhaus",
     "small": false,
     "size": [
-      72,
-      109
+      66,
+      100
     ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6919713,
@@ -106,9 +108,10 @@ export const PITCHES: Pitch[] = [
     "venue": "Weiherhaus",
     "small": false,
     "size": [
-      93,
-      63
+      90,
+      60
     ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6929484,
@@ -177,9 +180,10 @@ export const PITCHES: Pitch[] = [
     "venue": "Weiherhaus",
     "small": false,
     "size": [
-      94,
-      63
+      90,
+      60
     ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6931918,
@@ -248,9 +252,10 @@ export const PITCHES: Pitch[] = [
     "venue": "Weiherhaus",
     "small": true,
     "size": [
-      36,
-      45
+      30,
+      40
     ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6930787,
@@ -282,9 +287,10 @@ export const PITCHES: Pitch[] = [
     "venue": "Weiherhaus",
     "small": true,
     "size": [
-      52,
-      32
+      50,
+      28
     ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.692521,
@@ -387,9 +393,10 @@ export const PITCHES: Pitch[] = [
     "venue": "Berliner Ring",
     "small": false,
     "size": [
-      64,
-      95
+      60,
+      90
     ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6916065,
@@ -458,9 +465,10 @@ export const PITCHES: Pitch[] = [
     "venue": "Berliner Ring",
     "small": false,
     "size": [
-      115,
-      70
+      105,
+      68
     ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6904062,
@@ -530,8 +538,9 @@ export const PITCHES: Pitch[] = [
     "small": false,
     "size": [
       105,
-      70
+      68
     ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6910639,
@@ -601,8 +610,9 @@ export const PITCHES: Pitch[] = [
     "small": false,
     "size": [
       105,
-      60
+      55
     ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6900509,
