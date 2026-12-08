@@ -139,7 +139,7 @@ export function PitchMap({ items: PITCHES, pagePath, zoomButtons = true }: { ite
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt className="text-slate-500">Adresse</dt><dd>{sel.address}</dd>
               {sel.surface !== "Halle" && <><dt className="text-slate-500">DFBnet</dt><dd>{sel.dfb ?? <span className="text-slate-400">– (keine offizielle Spielstätte)</span>}</dd></>}
-              {sel.size && <><dt className="text-slate-500">Platz</dt><dd>{sel.surface}, {sel.sizeMeasured ? "Spielfeld " : "ca. "}{Math.max(...sel.size)} × {Math.min(...sel.size)} m{sel.halves ? ` · Hälfte ${sel.halvesText ?? "1 Nord, 2 Süd"}` : ""}</dd></>}
+              {sel.size && <><dt className="text-slate-500">{sel.surface === "Halle" ? "Größe" : "Platz"}</dt><dd>{sel.surface}, {sel.sizeMeasured ? (sel.surface === "Halle" ? "" : "Spielfeld ") : "ca. "}{Math.max(...sel.size)} × {Math.min(...sel.size)} m{sel.halves ? ` · Hälfte ${sel.halvesText ?? "1 Nord, 2 Süd"}` : ""}</dd></>}
             </dl>
             <div className="mt-3 flex flex-wrap gap-2">
               <a className="btn btn-sm" href={routeLinks(sel).google} target="_blank" rel="noopener noreferrer">Route (Google)</a>

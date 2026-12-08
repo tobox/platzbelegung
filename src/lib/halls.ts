@@ -12,7 +12,11 @@ export const HALLS: Pitch[] = [
     "address": "Saarstr. 56, 64625 Bensheim",
     "venue": "Hallen",
     "small": true,
-    "size": null,
+    "size": [
+      44,
+      25
+    ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6951316,
@@ -51,7 +55,11 @@ export const HALLS: Pitch[] = [
     "address": "Weserstraße 2, 64625 Bensheim",
     "venue": "Hallen",
     "small": true,
-    "size": null,
+    "size": [
+      35,
+      20
+    ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6971179,
@@ -90,7 +98,11 @@ export const HALLS: Pitch[] = [
     "address": "Auerbacher Weg 24, 64625 Bensheim",
     "venue": "Hallen",
     "small": true,
-    "size": null,
+    "size": [
+      40,
+      25
+    ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6913661,
@@ -161,7 +173,11 @@ export const HALLS: Pitch[] = [
     "address": "Heidelberger Straße 35, 64625 Bensheim",
     "venue": "Hallen",
     "small": true,
-    "size": null,
+    "size": [
+      30,
+      20
+    ],
+    "sizeMeasured": true,
     "outline": [
       [
         49.6754237,
@@ -210,6 +226,140 @@ export const HALLS: Pitch[] = [
       [
         49.6752286,
         8.6193751
+      ]
+    ],
+    "halves": null
+  },
+  {
+    "key": "akg",
+    "short": "AKG Schule",
+    "field": "AKG",
+    "name": "Schulsporthalle des Alten Kurfürstlichen Gymnasiums (AKG)",
+    "surface": "Halle",
+    "dfb": null,
+    "address": "Franz-Liszt-Straße 8, 64625 Bensheim",
+    "venue": "Hallen",
+    "small": true,
+    "size": [
+      35,
+      25
+    ],
+    "sizeMeasured": true,
+    "outline": [
+      [
+        49.6889016,
+        8.6172325
+      ],
+      [
+        49.6888615,
+        8.6172498
+      ],
+      [
+        49.6888733,
+        8.6173144
+      ],
+      [
+        49.6888767,
+        8.617314
+      ],
+      [
+        49.6889563,
+        8.617743
+      ],
+      [
+        49.688634,
+        8.6178846
+      ],
+      [
+        49.6884936,
+        8.6173819
+      ],
+      [
+        49.6885937,
+        8.6173362
+      ],
+      [
+        49.6885991,
+        8.6173652
+      ],
+      [
+        49.688774,
+        8.6172881
+      ],
+      [
+        49.6887437,
+        8.6171203
+      ],
+      [
+        49.6888695,
+        8.6170638
+      ]
+    ],
+    "halves": null
+  },
+  {
+    "key": "akg-weiherhaus",
+    "short": "AKG Weiherhaus",
+    "field": "AKG Sporthalle Weiherhaus",
+    "name": "AKG Sporthalle Weiherhaus",
+    "surface": "Halle",
+    "dfb": null,
+    "address": "Dammstraße 119, 64625 Bensheim",
+    "venue": "Hallen",
+    "small": true,
+    "size": [
+      48,
+      35
+    ],
+    "sizeMeasured": true,
+    "outline": [
+      [
+        49.6913761,
+        8.6148324
+      ],
+      [
+        49.6913292,
+        8.6142412
+      ],
+      [
+        49.6908823,
+        8.6143187
+      ],
+      [
+        49.6908831,
+        8.614359
+      ],
+      [
+        49.690877,
+        8.6143714
+      ],
+      [
+        49.6908541,
+        8.6144183
+      ],
+      [
+        49.6908786,
+        8.6148035
+      ],
+      [
+        49.6908688,
+        8.6148207
+      ],
+      [
+        49.6908596,
+        8.6148367
+      ],
+      [
+        49.6909317,
+        8.614929
+      ],
+      [
+        49.6909644,
+        8.6149307
+      ],
+      [
+        49.6909634,
+        8.6149106
       ]
     ],
     "halves": null
