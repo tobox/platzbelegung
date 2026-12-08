@@ -19,4 +19,4 @@ export const SUPERVISORY_AUTHORITY = {
 };
 
 /** Stand der Datenschutzerklärung */
-export const PRIVACY_DATE = "29.11.2026";
+export const PRIVACY_DATE = "08.12.2026";

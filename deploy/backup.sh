@@ -1,5 +1,5 @@
 #!/bin/sh
-# Sichert die SQLite-Datenbank nach /opt/platzbelegung/backups (14 Tage aufbewahrt) und die Teamfotos nach backups/teamfotos.
+# Sichert die SQLite-Datenbank nach /opt/platzbelegung/backups (14 Tage aufbewahrt) und die Teamfotos nach backups/teamfotos, außerdem die Umami-Statistik.
 set -e
 cd "$(dirname "$0")"
 mkdir -p backups
@@ -15,4 +15,22 @@ if docker compose ps --status running app | grep -q app; then
   mkdir -p backups/teamfotos
   docker compose cp app:/data/teamfotos/. backups/teamfotos 2>/dev/null || true
   echo "Backup: backups/app-$STAMP.db"
+fi
+# Besucherstatistik (Umami)
+if docker compose ps --status running umami-db 2>/dev/null | grep -q umami-db; then
+  STAMP=$(date +%Y%m%d-%H%M%S)
+  docker compose exec -T umami-db pg_dump -U umami -Fc umami > "backups/umami-$STAMP.dump"
+  find backups -name 'umami-*.dump' -mtime +14 -delete
+  # Statistikdaten älter als 24 Monate löschen (so in der Datenschutzerklärung zugesagt)
+  docker compose exec -T umami-db psql -q -U umami -d umami >/dev/null <<'SQL'
+DO $$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['event_data', 'session_data', 'website_event', 'session'] LOOP
+    IF to_regclass(t) IS NOT NULL THEN
+      EXECUTE format('DELETE FROM %I WHERE created_at < now() - interval ''24 months''', t);
+    END IF;
+  END LOOP;
+END $$;
+SQL
 fi

@@ -142,9 +142,9 @@ export function PitchMap({ items: PITCHES, pagePath, zoomButtons = true }: { ite
               {sel.size && <><dt className="text-slate-500">{sel.surface === "Halle" ? "Größe" : "Platz"}</dt><dd>{sel.surface}, {sel.sizeMeasured ? (sel.surface === "Halle" ? "" : "Spielfeld ") : "ca. "}{Math.max(...sel.size)} × {Math.min(...sel.size)} m{sel.halves ? ` · Hälfte ${sel.halvesText ?? "1 Nord, 2 Süd"}` : ""}</dd></>}
             </dl>
             <div className="mt-3 flex flex-wrap gap-2">
-              <a className="btn btn-sm" href={routeLinks(sel).google} target="_blank" rel="noopener noreferrer">Route (Google)</a>
-              <a className="btn-secondary btn-sm" href={routeLinks(sel).apple} target="_blank" rel="noopener noreferrer">Apple Karten</a>
-              <button className="btn-secondary btn-sm" onClick={() => share(sel)}>{copied ? "✓ Kopiert" : "Teilen"}</button>
+              <a className="btn btn-sm" href={routeLinks(sel).google} data-umami-event="Route Google" data-umami-event-ort={sel.name} target="_blank" rel="noopener noreferrer">Route (Google)</a>
+              <a className="btn-secondary btn-sm" href={routeLinks(sel).apple} data-umami-event="Route Apple" data-umami-event-ort={sel.name} target="_blank" rel="noopener noreferrer">Apple Karten</a>
+              <button className="btn-secondary btn-sm" onClick={() => share(sel)} data-umami-event="Ort teilen" data-umami-event-ort={sel.name}>{copied ? "✓ Kopiert" : "Teilen"}</button>
             </div>
           </div>
         )}

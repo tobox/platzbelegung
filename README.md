@@ -72,7 +72,18 @@ Ablauf: Ein Push auf `main` startet GitHub Actions. Dort laufen Tests, Typprüfu
 
 ### Backups
 
-`backup.sh` läuft täglich um 3:30 Uhr (über `/etc/cron.d`) und vor jedem Deploy. Die Sicherungen liegen in `/opt/platzbelegung/backups` und werden 14 Tage aufbewahrt. Am besten zusätzlich extern sichern.
+`backup.sh` läuft täglich um 3:30 Uhr (über `/etc/cron.d`) und vor jedem Deploy. Die Sicherungen liegen in `/opt/platzbelegung/backups` und werden 14 Tage aufbewahrt. Am besten zusätzlich extern sichern. Die Umami-Statistik wird als `umami-*.dump` mitgesichert. Dabei werden Statistikdaten gelöscht, die älter als 24 Monate sind (so steht es in der Datenschutzerklärung).
+
+### Besucherstatistik (Umami)
+
+Umami läuft selbst gehostet und ohne Cookies in zwei Containern (`umami`, `umami-db`) neben der App. Die beiden brauchen zusammen etwa 300 MB RAM. Einmalig einrichten:
+
+1. `docker-compose.yml`, `backup.sh` und `.env.example` auf den Server kopieren. In der `.env` die Werte `UMAMI_DB_PASSWORD` und `UMAMI_APP_SECRET` setzen, jeweils erzeugt mit `openssl rand -hex 32`, und `UMAMI_SCRIPT_URL` übernehmen.
+2. DNS-Eintrag für `statistik.fussball-bensheim.de` auf den Server legen. Den Apache-Block aus `deploy/apache.conf` einrichten, dann `a2ensite statistik.fussball-bensheim.de` und `certbot --apache -d statistik.fussball-bensheim.de` ausführen.
+3. `./deploy.sh` ausführen. Dann auf https://statistik.fussball-bensheim.de mit `admin` / `umami` anmelden und das Passwort sofort ändern.
+4. In Umami unter *Settings → Websites* die Website `fussball-bensheim.de` anlegen. Die Website-ID in der `.env` als `UMAMI_WEBSITE_ID` eintragen und noch einmal `./deploy.sh` ausführen. Erst danach bindet die App das Script ein.
+
+Klicks werden über das Attribut `data-umami-event="Name"` an Links und Buttons gezählt. Bisher gibt es: Route Google/Apple, Ort teilen, Seite teilen, Kontakt speichern.
 
 ## Entwicklung
 

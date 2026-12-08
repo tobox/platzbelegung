@@ -13,6 +13,7 @@ import { db } from "@/db";
 import { clubs } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { JsonLd } from "@/components/JsonLd";
+import { Analytics } from "@/components/Analytics";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -45,6 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="de" suppressHydrationWarning style={themeStyle(theme) as React.CSSProperties}>
       <body className="flex min-h-screen flex-col">
         <RegisterSW />
+        <Analytics loggedIn={!!user} />
         <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: "de-DE", description: SITE_DESCRIPTION }} />
         <header className="border-t-4 border-[var(--color-accent)] bg-white shadow-sm">
           <div className="mx-auto flex max-w-[1600px] items-center gap-x-2 px-3 sm:px-4 py-1.5 sm:gap-x-6 sm:py-2">

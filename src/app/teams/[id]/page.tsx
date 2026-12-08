@@ -133,7 +133,7 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
                   <a href={`tel:${t.phone.replace(/[^\d+]/g, "")}`} className="btn-secondary btn-sm">📞 {t.phone}</a>
                 )}
                 <a href={`mailto:${t.email}`} className="btn-secondary btn-sm">✉ E-Mail</a>
-                <a href={`/teams/${id}/kontakt/${t.id}`} className="btn-secondary btn-sm">👤 Kontakt speichern</a>
+                <a href={`/teams/${id}/kontakt/${t.id}`} className="btn-secondary btn-sm" data-umami-event="Kontakt speichern">👤 Kontakt speichern</a>
               </li>
             ))}
           </ul>

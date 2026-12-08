@@ -34,9 +34,33 @@ export default function PrivacyPage() {
         </p>
         <p>Rechtsgrundlage ist unser berechtigtes Interesse an einem stabilen und sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</p>
         <p>
-          Es werden keine Analyse- oder Tracking-Werkzeuge, keine Werbung und keine eingebundenen Inhalte Dritter
-          (z. B. Schriftarten, Karten, Videos oder Social-Media-Plugins) verwendet. Beim Aufruf werden daher keine Daten an
-          Dritte übermittelt.
+          Es werden keine Werbung, keine Tracking-Dienste Dritter und keine eingebundenen Inhalte Dritter (z. B. Schriftarten,
+          Videos oder Social-Media-Plugins) verwendet. Beim Aufruf werden daher keine Daten an Dritte übermittelt (Ausnahme:
+          Kartenkacheln auf der Seite „Plätze &amp; Anfahrt“, siehe unten).
+        </p>
+
+        <h3>Besucherstatistik (Umami)</h3>
+        <p>
+          Um zu sehen, wie die Seiten genutzt werden und was wir verbessern können, verwenden wir das Statistikprogramm Umami.
+          Es läuft auf unserem eigenen Server (statistik.fussball-bensheim.de); es werden keine Daten an Dritte weitergegeben.
+          Umami setzt <strong>keine Cookies</strong> und erstellt keine Profile über mehrere Websites oder über längere Zeit.
+        </p>
+        <p>
+          Erfasst werden: aufgerufene Seite, Zeitpunkt, die Seite, von der Sie kommen (Referrer), Browser, Betriebssystem,
+          Gerätetyp, Bildschirmgröße, Sprache sowie das aus der IP-Adresse abgeleitete Land bzw. die Region. Außerdem zählen
+          wir Klicks auf einzelne Knöpfe (z. B. „Route“, „Teilen“, „Kontakt speichern“) ohne Bezug zu Ihrer Person. Die
+          IP-Adresse wird nicht gespeichert. Damit Besuche gezählt werden können, bildet Umami aus IP-Adresse, Browser und einem
+          regelmäßig wechselnden Zufallswert eine nicht umkehrbare Kennung; ein Wiedererkennen über diesen Zeitraum hinaus
+          ist nicht möglich. Bei angemeldeten Nutzern wird nur vermerkt, dass der Aufruf angemeldet erfolgte, nicht von wem.
+          Das Zugriffsprotokoll des Statistik-Servers speichert keine IP-Adressen.
+        </p>
+        <p>
+          Rechtsgrundlage ist unser berechtigtes Interesse an einer bedarfsgerechten Gestaltung des Angebots (Art. 6 Abs. 1
+          lit. f DSGVO). Soweit dabei Informationen aus Ihrem Endgerät gelesen werden (z. B. Bildschirmgröße, Sprache), ist dies
+          für die von Ihnen gewünschte Nutzung unbedingt erforderlich bzw. erfolgt nur in technisch zwingendem Umfang (§ 25
+          Abs. 2 TDDDG). Sie können der Erfassung jederzeit widersprechen (Art. 21 DSGVO), z. B. indem Sie in Ihrem Browser
+          JavaScript für statistik.fussball-bensheim.de blockieren oder einen Inhaltsblocker verwenden; ein formloser Hinweis
+          an uns genügt ebenfalls. Die Statistikdaten werden nach spätestens 24 Monaten gelöscht.
         </p>
 
         <h2>4. Cookies</h2>
@@ -107,8 +131,8 @@ export default function PrivacyPage() {
 
         <h2>8. Speicherort und Empfänger</h2>
         <p>
-          Die Daten werden in einer Datenbank auf einem vom Betreiber betriebenen Server gespeichert und nicht an Dritte
-          weitergegeben. Zugriff haben nur die Administratoren der Platzverwaltung. Eine Übermittlung in Drittländer
+          Die Daten (einschließlich der Besucherstatistik) werden in Datenbanken auf einem vom Betreiber betriebenen Server
+          gespeichert und nicht an Dritte weitergegeben. Zugriff haben nur die Administratoren der Platzverwaltung. Eine Übermittlung in Drittländer
           findet nicht statt.
         </p>
 

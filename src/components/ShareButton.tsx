@@ -30,6 +30,7 @@ export function ShareButton() {
     <button
       type="button"
       onClick={share}
+      data-umami-event="Seite teilen"
       title="Diese Seite teilen"
       aria-label="Diese Seite teilen"
       className="relative flex size-8 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-neutral-700 hover:border-brand-700 hover:bg-neutral-50 hover:text-brand-700"

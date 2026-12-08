@@ -28,5 +28,40 @@ services:
     command: ["npx", "tsx", "scripts/cron.ts"]
     mem_limit: 256m
 
+  # Besucherstatistik (Umami, ohne Cookies) – Dashboard über https://statistik.fussball-bensheim.de
+  umami:
+    image: ghcr.io/umami-software/umami:${UMAMI_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:?UMAMI_DB_PASSWORD in .env setzen}@umami-db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:?UMAMI_APP_SECRET in .env setzen}
+      TRACKER_SCRIPT_NAME: stats.js
+      DISABLE_TELEMETRY: 1
+    ports:
+      - "127.0.0.1:${UMAMI_PORT:-3001}:3000"
+    depends_on:
+      umami-db:
+        condition: service_healthy
+    mem_limit: 384m
+
+  umami-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD}
+    # Sparsam eingestellt für die kleine VM (2 GB RAM)
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "work_mem=4MB", "-c", "maintenance_work_mem=32MB", "-c", "max_connections=20"]
+    volumes:
+      - umami-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 192m
+
 volumes:
   data:
+  umami-db:
