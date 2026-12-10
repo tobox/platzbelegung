@@ -23,9 +23,9 @@ Was jede Trainerin und jeder Trainer bei TSV Auerbach Fußball und JFV Bensheim/
 
 - Schlüssel für das **Jugendzentrum** und Schlüssel/Transponder für das **Gebäude am Kunstrasen** gibt die Geschäftsstelle aus – nach Freigabe durch den Abteilungsleiter oder einen Stellvertreter.
 - **Kaution: 30 €**, die du selbst zahlst (nicht die Abteilung). Du bekommst sie bei Rückgabe zurück; bei Verlust ist sie weg.
-- Schlüssel für **Flutlicht** und **Tore** liegen in der Box im **Materialraum**, die **Busschlüssel** in der Schlüsselbox im **Trainerraum**. Die Zahlenkombinationen gibt es nur mündlich beim Jugendleiter oder Abteilungsleiter.
+- Schlüssel für **Flutlicht** und **Tore** liegen in der Box im **Materialraum**. Die Zahlenkombination gibt es nur mündlich beim Jugendleiter oder Abteilungsleiter. Zum Busschlüssel siehe [Bus](/bus).
 
-> **Schlüssel nach Gebrauch immer sofort zurück in die Box!** Wer sie versehentlich mit nach Hause nimmt, lässt die nächsten Trainer ohne Flutlicht, Tore oder Bus stehen.
+> **Schlüssel nach Gebrauch immer sofort zurück in die Box!** Wer sie versehentlich mit nach Hause nimmt, lässt die nächsten Trainer ohne Flutlicht oder Tore stehen.
 
 ## Jugendzentrum und Kabinen
 
@@ -47,7 +47,7 @@ Das Jugendzentrum gehört dem Verein. Wasser, Strom und Heizung zahlt der Verein
 
 ## Räume
 
-- Den **Besprechungsraum** im Jugendzentrum (EG) können alle Mannschaften für Besprechungen, Elternabende oder Mannschaftsveranstaltungen nutzen – Wunsch eintragen unter **Belegungen → Räume**. Ist es keine Mannschaftsveranstaltung, muss der Abteilungsvorstand zustimmen.
+- Den **Besprechungsraum** im Jugendzentrum (EG) können alle Mannschaften für Besprechungen, Elternabende oder Mannschaftsveranstaltungen nutzen – Wunsch eintragen unter [Belegungen → Räume](/raeume). Ist es keine Mannschaftsveranstaltung, muss der Abteilungsvorstand zustimmen.
 - Der Besprechungsraum im **Gebäude D** am Kunstrasen (OG, neben dem Balkonausgang) steht nur den Senioren, der Soma und der A-Jugend zur Verfügung.
 - Der große Raum im OG des Jugendzentrums und andere Räume oder Hallen auf dem Vereinsgelände werden über den Gesamtverein vergeben.
 - **Private Nutzung** des Besprechungsraums ist laut Präsidiumsbeschluss **nicht erlaubt**. Private Buchungen anderer Räume sind nur eingeschränkt und gegen Gebühr möglich – Auskunft gibt die Geschäftsstelle.
@@ -74,27 +74,19 @@ Das Stadion darf nur zu den Öffnungszeiten der Stadt genutzt werden:
 
 ## Hallen
 
-- Die Hallenzeiten im Winter stehen unter **Belegungen → Hallen**.
+- Die Hallenzeiten im Winter stehen unter [Belegungen → Hallen (Winter)](/hallen), Lage und Anfahrt der Hallen unter [Hallen & Anfahrt](/hallen-karte).
 - Jede Trainingseinheit in der **TSV-Trainingshalle** muss ins **Belegungsbuch** (Regieraum) eingetragen werden – **Pflicht!** Schäden und Mängel ebenfalls dort eintragen.
 - Es gibt keinen hauptamtlichen Hausmeister: Die Halle wird so verlassen, wie man sie vorfinden möchte.
 
 ## Bus
 
-Reservieren unter **Belegungen → Bus**, die Regeln für jede Fahrt stehen ebenfalls dort. Zusätzlich gilt für den **Fußballbus** (blau):
-
-- Fahrer ist ein Trainer oder Betreuer und **mindestens 21 Jahre** alt. Kein Alkohol, keine Drogen.
-- A- bis C-Junioren haben Vorrang.
-- Den Bus **vollgetankt** zurückgeben; Tankquittungen zur Abrechnung einreichen.
-- **Essen und Trinken im Bus ist verboten.**
-- Fahrten über **50 km** (einfache Strecke), die keine Pflichtspiele sind (also auch Turniere und Freundschaftsspiele), muss der Abteilungsleiter oder ein Stellvertreter genehmigen. Dafür fallen zusätzlich zum Sprit **30 Cent pro km** an – bei der Planung der Reisekosten einrechnen.
-- **Private Nutzung** (Geburtstage, Ausflüge) ist aus Versicherungsgründen **nicht möglich**.
-- Der **weiße Bus** des Gesamtvereins wird über die Geschäftsstelle reserviert und kostet die Abteilung Geld – vorher prüfen, ob der Fußballbus frei ist.
-
-**Bei einem Unfall:** Polizei rufen, alle Daten des Unfallgegners notieren (Name, Anschrift, Telefon, Kennzeichen), Fotos von Fahrzeugen und Unfallstelle machen, **kein Schuldanerkenntnis** abgeben und den Schaden sofort dem Abteilungsleiter melden.
+Alles zum **Fußballbus** – Reservierung, Regeln, Schlüssel, Kosten für weite Fahrten und was bei einem Unfall zu tun ist – steht auf der Seite [Bus](/bus) (Menü **Belegungen → Bus**).
 
 ## Spiele, Turniere und DFBnet
 
-- **Freundschaftsspiele:** Erst prüfen, ob der Platz frei ist, dann Datum, Uhrzeit und Gegner an den Jugendleiter melden. Er beantragt die Genehmigung beim Klassenleiter. Möglichst zu den üblichen Anstoßzeiten der Runde ansetzen.
+- **Freundschaftsspiele:** Erst prüfen, ob der Platz frei ist. Möglichst zu den üblichen Anstoßzeiten der Runde ansetzen.
+  - **Kinderfußball (G- und F-Jugend):** Spielfeste und Freundschaftsspiele legst du selbst im **DFBnet** unter **„Vereinsturniere“** an.
+  - **Ab der E-Jugend:** Freundschaftsspiele über dieses [Formular melden](https://forms.cloud.microsoft/pages/responsepage.aspx?id=AO0UXq-0X0WGrvOKNL8vbWf7qmwClV5NqElDRN0SpqxUNkhJQzRWNDVVRDRKUFo5OE1GRjIyQUFJSy4u&route=shorturl).
 - **Verlegte oder neu angesetzte Spiele** sofort den Trainern melden, die zu dieser Zeit trainieren wollten.
 - **Turniere** kannst du direkt beim Veranstalter zusagen. Ob Startgebühren erstattet werden, vorher mit dem Jugendleiter klären.
 - **DFBnet:** Den Zugang (Kennung und Rechte für dein Team) richtet der Abteilungsleiter ein, für JFV-Teams der Ansprechpartner der JFV. Dafür brauchen sie Name, Adresse, Geburtsdatum, Handynummer, E-Mail und die Mannschaft. Ein vergessenes Passwort kannst du selbst neu anfordern.
@@ -159,3 +151,7 @@ Wer für seine Trainertätigkeit kein Geld bekommt, kann eine **Spendenquittung*
 ## Verkauf bei Heimspielen
 
 Jede Mannschaft darf bei Heimspielen selbst **Kaffee, Kuchen und Getränke** verkaufen. Die Einnahmen bleiben bei der Mannschaft. Lebensmittel- und Steuerrecht sind zu beachten.
+
+## Weitere Infos
+
+- Termine, Lehrgänge und Neuigkeiten aus dem Fußballkreis: [HFV Kreis Bergstraße](https://hfv-online.de/kreis-bergstrasse/)

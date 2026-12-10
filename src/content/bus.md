@@ -17,6 +17,24 @@
 
 > **Wer sich nicht an die Regeln hält, muss damit rechnen, dass er den Bus nicht mehr nutzen darf!** – Abteilungsvorstand
 
+## Regeln für den Fußballbus
+
+- Fahrer ist ein Trainer oder Betreuer und **mindestens 21 Jahre** alt. Kein Alkohol, keine Drogen.
+- A- bis C-Junioren haben Vorrang.
+- Den Bus **vollgetankt** zurückgeben; Tankquittungen zur Abrechnung einreichen.
+- **Essen und Trinken im Bus ist verboten.**
+- Fahrten über **50 km** (einfache Strecke), die keine Pflichtspiele sind (also auch Turniere und Freundschaftsspiele), muss der Abteilungsleiter oder ein Stellvertreter genehmigen. Dafür fallen zusätzlich zum Sprit **30 Cent pro km** an – bei der Planung der Reisekosten einrechnen.
+- **Private Nutzung** (Geburtstage, Ausflüge) ist aus Versicherungsgründen **nicht möglich**.
+- Der **weiße Bus** des Gesamtvereins wird über die Geschäftsstelle reserviert und kostet die Abteilung Geld – vorher prüfen, ob der Fußballbus frei ist.
+
+## Bei einem Unfall
+
+1. **Polizei** rufen.
+2. Alle Daten des Unfallgegners notieren: Name, Anschrift, Telefon, Kennzeichen.
+3. **Fotos** von den Fahrzeugen und der Unfallstelle machen.
+4. **Kein Schuldanerkenntnis** abgeben.
+5. Den Schaden **sofort dem Abteilungsleiter** melden.
+
 ## Schlüssel, Papiere und Bedienung
 
 - **Schlüssel:** hängt im Kasten im Trainerraum.

@@ -363,5 +363,139 @@ export const HALLS: Pitch[] = [
       ]
     ],
     "halves": null
+  },
+  {
+    "key": "gss",
+    "short": "GSS",
+    "field": "GSS",
+    "name": "Sporthalle der Geschwister-Scholl-Schule (GSS)",
+    "surface": "Halle",
+    "dfb": null,
+    "address": "Eifelstraße 39, 64625 Bensheim",
+    "venue": "Hallen",
+    "small": true,
+    "size": [
+      45,
+      28
+    ],
+    "sizeMeasured": false,
+    "outline": [
+      [
+        49.6851643,
+        8.6065051
+      ],
+      [
+        49.6851664,
+        8.6065217
+      ],
+      [
+        49.6851685,
+        8.6065381
+      ],
+      [
+        49.6852082,
+        8.6068522
+      ],
+      [
+        49.6852381,
+        8.6070887
+      ],
+      [
+        49.685252,
+        8.6071984
+      ],
+      [
+        49.6852552,
+        8.6072235
+      ],
+      [
+        49.6856631,
+        8.6071003
+      ],
+      [
+        49.6856583,
+        8.6070627
+      ],
+      [
+        49.6856316,
+        8.6068517
+      ],
+      [
+        49.6856095,
+        8.6066765
+      ],
+      [
+        49.6855841,
+        8.606476
+      ],
+      [
+        49.6856424,
+        8.6064585
+      ],
+      [
+        49.6856182,
+        8.6062678
+      ],
+      [
+        49.6854624,
+        8.6063149
+      ],
+      [
+        49.6854746,
+        8.6064114
+      ],
+      [
+        49.6853644,
+        8.6064447
+      ],
+      [
+        49.6852576,
+        8.6064769
+      ]
+    ],
+    "halves": null
+  },
+  {
+    "key": "schlossbergschule",
+    "short": "Schlossbergschule",
+    "field": "Schlossbergschule",
+    "name": "Turnhalle der Schlossbergschule (Auerbach)",
+    "surface": "Halle",
+    "dfb": null,
+    "address": "Wilhelminenstraße 5, 64625 Bensheim",
+    "venue": "Hallen",
+    "small": true,
+    "size": [
+      20,
+      12
+    ],
+    "sizeMeasured": false,
+    "outline": [
+      [
+        49.7038458,
+        8.6224899
+      ],
+      [
+        49.7038145,
+        8.6223665
+      ],
+      [
+        49.7037799,
+        8.6223933
+      ],
+      [
+        49.703774,
+        8.6223609
+      ],
+      [
+        49.7035474,
+        8.6225006
+      ],
+      [
+        49.7035866,
+        8.6226476
+      ]
+    ],
+    "halves": null
   }
 ];
