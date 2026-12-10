@@ -5,6 +5,8 @@
 
 Diese Funktionen gibt es nur nach dem **Anmelden**. Zugangsdaten vergibt die Platzverwaltung.
 
+Regeln und Abläufe im Verein (Schlüssel, Jugendzentrum, Bus, DFBnet, Belege …) stehen im [Leitfaden für Trainer](/trainer/leitfaden).
+
 ## Trainer-Bereich
 
 Die Startseite für angemeldete Trainer, oben im Menü unter **Trainer**.

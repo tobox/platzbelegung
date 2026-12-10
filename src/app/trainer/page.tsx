@@ -43,7 +43,12 @@ export default async function TrainerPage({ searchParams }: { searchParams: SP }
     <div className="space-y-5">
       <PageHeader
         title={`Hallo ${user.name.split(" ")[0]}`}
-        actions={<Link href="/trainer/hilfe" className="btn-secondary btn-sm">❓ Hilfe</Link>}
+        actions={
+          <div className="flex gap-2">
+            <Link href="/trainer/leitfaden" className="btn-secondary btn-sm">📘 Leitfaden</Link>
+            <Link href="/trainer/hilfe" className="btn-secondary btn-sm">❓ Hilfe</Link>
+          </div>
+        }
         subtitle={
           myTeams.length ? (
             <span className="flex flex-wrap gap-x-3 gap-y-1">
