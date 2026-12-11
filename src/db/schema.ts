@@ -47,6 +47,8 @@ export const users = sqliteTable(
     canApproveReservations: integer("can_approve_reservations", { mode: "boolean" }).notNull().default(false),
     /** Berechtigung „Hallenadmin“: darf alle Hallenbelegungen ändern (Wochenplan, Absagen, Buchungen) */
     canManageHalls: integer("can_manage_halls", { mode: "boolean" }).notNull().default(false),
+    /** Spiele-Liste: zuletzt gewählter Vereinsfilter („alle“, „tsv-jfv“ oder Vereins-ID) */
+    matchClubFilter: text("match_club_filter"),
     ...timestamps,
   },
   (t) => [uniqueIndex("users_email_idx").on(t.email)],

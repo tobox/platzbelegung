@@ -1,4 +1,5 @@
-import { and, asc, desc, gte, isNotNull, lt, lte } from "drizzle-orm";
+import { and, asc, desc, gte, inArray, isNotNull, lt, lte, or } from "drizzle-orm";
+import { cookies } from "next/headers";
 import { Empty, PageHeader, TabLink } from "@/components/ui";
 import { db } from "@/db";
 import { matches } from "@/db/schema";
@@ -10,6 +11,9 @@ import { readParams, type SP } from "@/lib/searchParams";
 import { addDays, formatDate, today } from "@/lib/time";
 import { pageDescription } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
+import { MatchClubFilter } from "@/components/MatchClubFilter";
+import { getCurrentUser } from "@/lib/auth";
+import { MATCH_CLUB_COOKIE, matchClubIds, matchClubOptions, normalizeMatchClubFilter } from "@/lib/matchClubFilter";
 import { berlinOffset, placeByFieldName, placeLd, postalAddress } from "@/lib/structuredData";
 
 export const metadata = { title: "Spiele", description: pageDescription("/spiele") };
@@ -30,6 +34,10 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
   const { clubs, fields } = getMasterData();
   const clubById = new Map(clubs.map((c) => [c.id, c]));
   const fieldById = new Map(fields.map((f) => [f.id, f]));
+  // Vereinsfilter: gespeichert beim Nutzer, für Besucher im Cookie
+  const user = await getCurrentUser();
+  const clubFilter = normalizeMatchClubFilter(user?.matchClubFilter ?? (await cookies()).get(MATCH_CLUB_COOKIE)?.value, clubs);
+  const clubIds = matchClubIds(clubFilter, clubs);
 
   const rows = db
     .select()
@@ -39,6 +47,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
         gte(matches.date, from),
         past ? lt(matches.date, today()) : lte(matches.date, to),
         all ? undefined : isNotNull(matches.fieldId),
+        clubIds ? or(inArray(matches.homeClubId, clubIds), inArray(matches.awayClubId, clubIds)) : undefined,
       ),
     )
     .orderBy(past ? desc(matches.date) : asc(matches.date), asc(matches.kickoffTime))
@@ -86,6 +95,8 @@ export default async function MatchesPage({ searchParams }: { searchParams: SP }
             <span className="mx-1 text-slate-300">|</span>
             <TabLink href={q({ alle: "" })} active={!all}>Auf unseren Plätzen</TabLink>
             <TabLink href={q({ alle: "1" })} active={all}>Alle Spiele der Vereine</TabLink>
+            <span className="mx-1 text-slate-300">|</span>
+            <MatchClubFilter key={clubFilter} value={clubFilter} options={matchClubOptions(clubs)} />
           </>
         }
       />
