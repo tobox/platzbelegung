@@ -6,7 +6,10 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { pushSubscriptions } from "@/db/schema";
 import { pushEnabled, vapidPublicKey } from "@/lib/push";
-import { changePasswordAction, logoutAction, sendTestPushAction, updatePhoneAction, updatePushPrefsAction } from "../actions/auth";
+import { changePasswordAction, logoutAction, sendTestPushAction, updateFzDataAction, updatePhoneAction, updatePushPrefsAction } from "../actions/auth";
+import { fzComplete } from "@/lib/fuehrungszeugnis";
+import { canUseFz } from "@/lib/fuehrungszeugnisAccess";
+import { today } from "@/lib/time";
 
 export const metadata = { title: "Konto" };
 
@@ -77,6 +80,44 @@ export default async function AccountPage({ searchParams }: { searchParams: SP }
           </form>
         </Card>
       </div>
+      {canUseFz(user) && (
+        <div className="mb-4 scroll-mt-4" id="fuehrungszeugnis">
+          <Card title="Erweitertes Führungszeugnis">
+            <p className="mb-3 text-sm text-slate-600">
+              Mit diesen Angaben erstellt die Seite die Bestätigung des Vereins, mit der du beim Bürgerbüro ein erweitertes
+              Führungszeugnis kostenlos beantragen kannst. Andere Trainer sehen diese Angaben nicht.
+            </p>
+            <form action={updateFzDataAction} className="space-y-3">
+              <div>
+                <label className="label" htmlFor="birthDate">Geburtsdatum</label>
+                <input className="input" id="birthDate" name="birthDate" type="date" autoComplete="bday" min="1920-01-01" max={today()} defaultValue={user.birthDate ?? ""} />
+              </div>
+              <div>
+                <label className="label" htmlFor="street">Straße und Hausnummer</label>
+                <input className="input" id="street" name="street" autoComplete="street-address" maxLength={100} defaultValue={user.street ?? ""} placeholder="z. B. Darmstädter Straße 12" />
+              </div>
+              <div className="flex gap-2">
+                <div className="w-28">
+                  <label className="label" htmlFor="postalCode">PLZ</label>
+                  <input className="input" id="postalCode" name="postalCode" inputMode="numeric" autoComplete="postal-code" pattern="\d{5}" maxLength={5} defaultValue={user.postalCode ?? ""} />
+                </div>
+                <div className="flex-1">
+                  <label className="label" htmlFor="city">Ort</label>
+                  <input className="input" id="city" name="city" autoComplete="address-level2" maxLength={60} defaultValue={user.city ?? ""} placeholder="z. B. Bensheim" />
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button className="btn">Speichern</button>
+                {fzComplete(user) ? (
+                  <a className="btn-secondary" href="/konto/fuehrungszeugnis" target="_blank" rel="noopener">Bestätigung erstellen (PDF)</a>
+                ) : (
+                  <span className="text-xs text-slate-500">Nach dem Speichern aller Angaben kannst du die Bestätigung als PDF erstellen.</span>
+                )}
+              </div>
+            </form>
+          </Card>
+        </div>
+      )}
       <Card title="Passwort ändern">
         <form action={changePasswordAction} className="space-y-3">
           <div>

@@ -35,4 +35,5 @@ Erreichbar über den **Kreis mit deinen Initialen** oben rechts.
 
 - **Telefonnummer** hinterlegen – für andere angemeldete Trainer sichtbar. Mit dem Häkchen **öffentlich anzeigen** sehen auch Eltern und Spieler ohne Anmeldung Namen und Handynummer auf der Teamseite (und damit auch beim Klick auf ein Training im Wochenplan).
 - **Benachrichtigungen** aufs Handy einschalten, z. B. bei Trainingsabsagen, frei gewordenen Plätzen, verlegten Heimspielen oder Antworten auf Reservierungen. Mit **Test senden** prüfen. Anleitung unter **Infos → App**.
+- **Erweitertes Führungszeugnis** (TSV und JFV): Geburtsdatum und Anschrift eintragen, dann mit **Bestätigung erstellen (PDF)** die ausgefüllte Bestätigung des Vereins herunterladen. Damit beantragst du das Zeugnis kostenlos im Bürgerbüro. Andere Trainer sehen diese Angaben nicht.
 - **Passwort ändern**.

@@ -8,6 +8,9 @@ import { users } from "@/db/schema";
 import { createSession, destroySession, invalidateUserSessions, requireUser } from "@/lib/auth";
 import { back, safeReturnTo } from "@/lib/flash";
 import { hashPassword, verifyPassword } from "@/lib/password";
+import { validateFzInput } from "@/lib/fuehrungszeugnis";
+import { canUseFz } from "@/lib/fuehrungszeugnisAccess";
+import { today } from "@/lib/time";
 
 export async function loginAction(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
@@ -52,6 +55,20 @@ export async function updatePhoneAction(formData: FormData) {
   if (phone && !/^[\d+\s()/-]{4,}$/.test(phone)) back("/konto", "fehler", "Bitte eine gültige Telefonnummer eingeben.");
   db.update(users).set({ phone, phonePublic: formData.get("phonePublic") === "on" }).where(eq(users.id, user.id)).run();
   back("/konto", "ok", "Telefonnummer gespeichert.");
+}
+
+export async function updateFzDataAction(formData: FormData) {
+  const user = asActor(await requireUser());
+  if (!canUseFz(user)) back("/konto", "fehler", "Nicht verfügbar.");
+  const v = (k: string) => String(formData.get(k) ?? "").trim().replace(/\s+/g, " ");
+  const input = { birthDate: v("birthDate"), street: v("street"), postalCode: v("postalCode"), city: v("city") };
+  const err = validateFzInput(input, today());
+  if (err) back("/konto#fuehrungszeugnis", "fehler", err);
+  db.update(users)
+    .set({ birthDate: input.birthDate || null, street: input.street || null, postalCode: input.postalCode || null, city: input.city || null })
+    .where(eq(users.id, user.id))
+    .run();
+  back("/konto#fuehrungszeugnis", "ok", "Angaben für das Führungszeugnis gespeichert.");
 }
 
 export async function updatePushPrefsAction(formData: FormData) {

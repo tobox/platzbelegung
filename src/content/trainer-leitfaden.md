@@ -15,7 +15,7 @@ Was jede Trainerin und jeder Trainer bei TSV Auerbach Fußball und JFV Bensheim/
 ## Bevor es losgeht
 
 - **Verhaltenskodex (auch Ehrenkodex genannt):** muss von jedem Trainer und Betreuer unterschrieben werden. Ohne unterschriebenen Kodex ist keine Tätigkeit möglich.
-- **Erweitertes Führungszeugnis:** ist Pflicht (Vorgabe der Kreisverwaltung). Der Abteilungsleiter unterschreibt ein Formular, mit dem du das Zeugnis **kostenlos** bei der Stadtverwaltung beantragen kannst.
+- **Erweitertes Führungszeugnis:** ist Pflicht (Vorgabe der Kreisverwaltung). Die Bestätigung des Vereins, mit der du das Zeugnis **kostenlos** bei der Stadtverwaltung beantragen kannst, erstellst du selbst unter [Mein Konto](/konto#fuehrungszeugnis) (Geburtsdatum und Anschrift eintragen, dann PDF erstellen).
 - **Ansprechpartner:** Trainer aller Teams findest du mit Telefon und E-Mail auf den [Teamseiten](/teams). Präsidium, Vorstand und Abteilungsvorstand stehen auf [tsv-auerbach.org](https://tsv-auerbach.org/fussball/).
 - **Trainersitzungen:** etwa einmal pro Quartal, Einladung per E-Mail oder WhatsApp.
 

@@ -77,6 +77,12 @@ export default function PrivacyPage() {
           <li>Name, E-Mail-Adresse (zugleich Benutzername), optional Telefonnummer – Name und Telefonnummer werden nur dann öffentlich auf der Teamseite angezeigt, wenn der Trainer dies selbst in seinem Konto einschaltet (jederzeit widerruflich)</li>
           <li>Vereinszugehörigkeit und betreute Mannschaften</li>
           <li>Passwort – ausschließlich als nicht umkehrbarer Hashwert (Argon2) gespeichert</li>
+          <li>
+            optional Geburtsdatum und Anschrift – nur wenn Sie diese selbst in Ihrem Konto eintragen, um die Bestätigung des
+            Vereins für ein erweitertes Führungszeugnis (§ 72a SGB VIII, § 30a BZRG) zu erstellen. Die Angaben sind für andere
+            Nutzer nicht sichtbar, stehen nicht im Änderungsprotokoll und können von Ihnen jederzeit gelöscht werden (Felder
+            leeren und speichern). Das Dokument wird bei jedem Abruf neu erstellt und nicht gespeichert.
+          </li>
           <li>Zeitpunkt der letzten Anmeldung</li>
           <li>
             von Ihnen vorgenommene Absagen und Buchungen einschließlich Zeitpunkt und optional angegebenem Grund

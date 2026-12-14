@@ -49,6 +49,11 @@ export const users = sqliteTable(
     canManageHalls: integer("can_manage_halls", { mode: "boolean" }).notNull().default(false),
     /** Spiele-Liste: zuletzt gewählter Vereinsfilter („alle“, „tsv-jfv“ oder Vereins-ID) */
     matchClubFilter: text("match_club_filter"),
+    /** Bestätigung Führungszeugnis: Geburtsdatum (YYYY-MM-DD) und Anschrift – nur für den Trainer selbst, nicht im Änderungsprotokoll */
+    birthDate: text("birth_date"),
+    street: text("street"),
+    postalCode: text("postal_code"),
+    city: text("city"),
     ...timestamps,
   },
   (t) => [uniqueIndex("users_email_idx").on(t.email)],

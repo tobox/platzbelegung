@@ -20,7 +20,7 @@ export function asActor<T extends Actor>(user: T): T {
 
 /** Tabellen, deren Änderungen protokolliert werden, und Spalten, die nicht ins Protokoll gehören. */
 export const AUDITED: Record<string, string[]> = {
-  users: ["password_hash", "last_login_at", "created_at", "match_club_filter"],
+  users: ["password_hash", "last_login_at", "created_at", "match_club_filter", "birth_date", "street", "postal_code", "city"],
   clubs: [],
   teams: [],
   team_trainers: [],
