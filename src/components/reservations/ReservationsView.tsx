@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ConfirmSubmit } from "@/components/ConfirmSubmit";
-import { and, asc, gte, inArray, lt } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, lt } from "drizzle-orm";
 import { Card, Empty, Flash, PageHeader, ReturnTo } from "@/components/ui";
 import { db } from "@/db";
 import { reservations, resources as resourcesTable, teams as teamsTable, users } from "@/db/schema";
@@ -53,6 +53,15 @@ export async function ReservationsView({ searchParams, kind }: { searchParams: S
   const resById = new Map(resources.map((r) => [r.id, r]));
   const teamById = new Map(allTeams.map((t) => [t.id, t]));
   const userById = new Map(db.select({ id: users.id, name: users.name }).from(users).all().map((u) => [u.id, u.name]));
+  // angeklickte Belegung: Details und Kontakt des Anlegenden (Seite ist nur für angemeldete Trainer erreichbar)
+  const selId = Number(get("r"));
+  const selected = selId
+    ? db.select().from(reservations).where(and(eq(reservations.id, selId), inArray(reservations.status, [...ACTIVE_STATUSES]))).get()
+    : undefined;
+  const selRes = selected && shownIds.has(selected.resourceId) ? selected : undefined;
+  const contact = selRes?.requestedBy
+    ? db.select({ name: users.name, phone: users.phone, email: users.email }).from(users).where(eq(users.id, selRes.requestedBy)).get()
+    : undefined;
 
   const inWeek = db
     .select()
@@ -112,6 +121,34 @@ export async function ReservationsView({ searchParams, kind }: { searchParams: S
         </span>
       </div>
 
+      {selRes && (
+        <div id="reservierung" className="scroll-mt-4">
+          <Card
+            title="Reservierung"
+            actions={<a href={returnTo} className="btn-secondary btn-sm" aria-label="Details schließen">✕ Schließen</a>}
+          >
+            <Entry r={selRes} res={resById.get(selRes.resourceId)} label={label(selRes)} />
+            {selRes.decisionNote && <p className="mt-1 text-xs text-slate-600">Bemerkung: {selRes.decisionNote}</p>}
+            <div className="mt-3 border-t border-slate-100 pt-3 text-sm">
+              {contact ? (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <span className="min-w-40 flex-1">
+                    <span className="block text-xs text-slate-500">Angelegt von</span>
+                    <span className="font-medium">{contact.name}</span>
+                  </span>
+                  {contact.phone && (
+                    <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className="btn-secondary btn-sm">📞 {contact.phone}</a>
+                  )}
+                  <a href={`mailto:${contact.email}`} className="btn-secondary btn-sm">✉ E-Mail</a>
+                </div>
+              ) : (
+                <span className="text-slate-500">Der Anlegende ist nicht mehr bekannt.</span>
+              )}
+            </div>
+          </Card>
+        </div>
+      )}
+
       <div className="card overflow-x-auto">
         <table className={`table table-fixed ${resources.length > 2 ? "min-w-[720px]" : ""}`}>
           <thead>
@@ -132,7 +169,7 @@ export async function ReservationsView({ searchParams, kind }: { searchParams: S
                       {cellEntries(res.id, d).map((r) => (
                         <a
                           key={r.id}
-                          href={`#r${r.id}`}
+                          href={`${returnTo}&r=${r.id}#reservierung`}
                           title={`${r.purpose} – ${STATUS_LABEL[r.status]}`}
                           className={`block rounded px-1.5 py-1 text-xs leading-tight ${r.status === "bestaetigt" ? (isLight(res.color) ? "text-slate-900" : "text-white") : "res-pending border text-slate-800"}`}
                           style={r.status === "bestaetigt" ? { background: res.color } : { borderColor: res.color }}

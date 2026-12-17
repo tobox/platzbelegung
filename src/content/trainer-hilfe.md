@@ -27,6 +27,7 @@ Unter **Belegungen → Räume** bzw. **Bus**:
 
 - Einen **Wunsch eintragen** (z. B. Elternabend, Auswärtsfahrt).
 - Der Wunsch wird erst verbindlich, wenn ein Berechtigter **zusagt**. Über Zusage oder Ablehnung wirst du benachrichtigt.
+- **Belegung antippen:** zeigt die Details und wer sie angelegt hat, mit Telefonnummer und E-Mail – so kannst du direkt anrufen und nachfragen.
 - Unter **Meine Wünsche** sieht man den Stand und kann Wünsche stornieren.
 
 ## Mein Konto
