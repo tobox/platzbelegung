@@ -118,6 +118,21 @@ export default async function TrainerPage({ searchParams }: { searchParams: SP }
         )}
       </Card>
 
+      {bookableTeams.length > 0 && (
+        <Card title="Platz für einen Zusatztermin buchen">
+          <BookingForm
+            action={createBookingAction}
+            fields={fields.filter((f) => f.active).map((f) => ({ id: f.id, name: f.name, division: f.division }))}
+            teams={bookableTeams}
+            returnTo={returnTo}
+            defaultDate={from}
+          />
+          <p className="mt-3 text-xs text-slate-500">
+            Tipp: In der <Link href="/" className="underline">Wochenansicht</Link> siehst du, wo gerade etwas frei ist.
+          </p>
+        </Card>
+      )}
+
       <Card title="Freie Plätze durch Absagen anderer Teams">
         {free.length === 0 ? (
           <Empty>Aktuell sind keine Trainingszeiten freigegeben.</Empty>
@@ -172,21 +187,6 @@ export default async function TrainerPage({ searchParams }: { searchParams: SP }
           </ul>
         )}
       </Card>
-
-      {bookableTeams.length > 0 && (
-        <Card title="Platz für einen Zusatztermin buchen">
-          <BookingForm
-            action={createBookingAction}
-            fields={fields.filter((f) => f.active).map((f) => ({ id: f.id, name: f.name, division: f.division }))}
-            teams={bookableTeams}
-            returnTo={returnTo}
-            defaultDate={from}
-          />
-          <p className="mt-3 text-xs text-slate-500">
-            Tipp: In der <Link href="/" className="underline">Wochenansicht</Link> siehst du, wo gerade etwas frei ist.
-          </p>
-        </Card>
-      )}
     </div>
   );
 }

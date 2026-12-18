@@ -15,7 +15,8 @@ import Link from "next/link";
 import { getTeamPhoto, photoUrl } from "@/lib/teamPhotos";
 import { TeamPhoto } from "@/components/TeamPhoto";
 import { addDays, formatDate, today, WEEKDAYS } from "@/lib/time";
-import { cancelTrainingAction, undoCancelAction } from "../../actions/trainer";
+import { cancelTrainingAction, setHeadTrainerAction, undoCancelAction } from "../../actions/trainer";
+import { effectiveHeadId, sortTrainers } from "@/lib/headTrainer";
 import type { Metadata } from "next";
 import { clubs as clubsTable } from "@/db/schema";
 import { JsonLd } from "@/components/JsonLd";
@@ -57,8 +58,12 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
     .innerJoin(users, eq(users.id, teamTrainers.userId))
     .where(eq(teamTrainers.teamId, id))
     .all();
+  const headId = effectiveHeadId(team.headTrainerId, trainers.map((t) => t.id));
+  const sorted = sortTrainers(trainers, headId);
+  const head = sorted.find((t) => t.id === headId);
+  const coTrainers = sorted.filter((t) => t.id !== headId);
 
-  const publicTrainers = trainers.filter((t) => t.phonePublic && t.phone);
+  const publicTrainers = sorted.filter((t) => t.phonePublic && t.phone);
 
   const from = today();
   const occ = (await getOccupancy(from, addDays(from, 28))).filter((e) => e.teamId === id);
@@ -112,7 +117,9 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
               <ul className="mb-2 divide-y divide-slate-100">
                 {publicTrainers.map((t) => (
                   <li key={t.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 text-sm">
-                    <span className="min-w-40 flex-1 font-medium">{t.name}</span>
+                    <span className={`min-w-40 flex-1 ${t.id === headId ? "font-semibold" : "text-slate-700"}`}>
+                      {t.name} <RoleLabel head={t.id === headId} show={trainers.length > 1 && headId != null} />
+                    </span>
                     <a href={`tel:${t.phone!.replace(/[^\d+]/g, "")}`} className="btn-secondary btn-sm">📞 {t.phone}</a>
                   </li>
                 ))}
@@ -125,18 +132,34 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
         ) : trainers.length === 0 ? (
           <Empty>Für dieses Team ist noch kein Trainer eingetragen.</Empty>
         ) : (
-          <ul className="divide-y divide-slate-100">
-            {trainers.map((t) => (
-              <li key={t.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 text-sm">
-                <span className="min-w-40 flex-1 font-medium">{t.name}</span>
-                {t.phone && (
-                  <a href={`tel:${t.phone.replace(/[^\d+]/g, "")}`} className="btn-secondary btn-sm">📞 {t.phone}</a>
-                )}
-                <a href={`mailto:${t.email}`} className="btn-secondary btn-sm">✉ E-Mail</a>
-                <a href={`/teams/${id}/kontakt/${t.id}`} className="btn-secondary btn-sm" data-umami-event="Kontakt speichern">👤 Kontakt speichern</a>
-              </li>
-            ))}
-          </ul>
+          <>
+            {head && (
+              <ul>
+                <TrainerRow t={head} teamId={id} className="font-semibold" label={trainers.length > 1 ? <RoleLabel head show /> : null} />
+              </ul>
+            )}
+            {coTrainers.length > 0 && (
+              <>
+                {head && <h3 className="mt-3 border-t border-slate-100 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Cotrainer</h3>}
+                <ul className="divide-y divide-slate-100">
+                  {coTrainers.map((t) => <TrainerRow key={t.id} t={t} teamId={id} className="text-slate-700" />)}
+                </ul>
+              </>
+            )}
+            {manage && trainers.length > 1 && (
+              <form action={setHeadTrainerAction} className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-sm">
+                <ReturnTo path={returnTo} />
+                <input type="hidden" name="teamId" value={id} />
+                {!headId && <p className="w-full rounded bg-amber-50 px-3 py-2 text-amber-800">Noch kein Haupttrainer festgelegt – die Trainer stehen deshalb alphabetisch.</p>}
+                <label htmlFor="headTrainerId" className="text-slate-600">Haupttrainer:</label>
+                <select id="headTrainerId" name="headTrainerId" defaultValue={team.headTrainerId && headId ? String(headId) : ""} className="input w-auto">
+                  <option value="">– nicht festgelegt –</option>
+                  {sorted.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+                </select>
+                <button className="btn-secondary btn-sm">Speichern</button>
+              </form>
+            )}
+          </>
         )}
       </Card>
       <Card title={`Wochenplan ${season?.name ?? ""}`}>
@@ -201,5 +224,27 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
         )}
       </div>
     </div>
+  );
+}
+
+function RoleLabel({ head, show }: { head: boolean; show: boolean }) {
+  if (!show) return null;
+  return head ? (
+    <span className="ml-1 rounded bg-brand-50 px-1.5 py-0.5 text-xs font-medium text-brand-700">Haupttrainer</span>
+  ) : (
+    <span className="ml-1 text-xs font-normal text-slate-500">Cotrainer</span>
+  );
+}
+
+function TrainerRow({ t, teamId, className, label }: { t: { id: number; name: string; email: string; phone: string | null }; teamId: number; className: string; label?: React.ReactNode }) {
+  return (
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 text-sm">
+      <span className={`min-w-40 flex-1 ${className}`}>{t.name} {label}</span>
+      {t.phone && (
+        <a href={`tel:${t.phone.replace(/[^\d+]/g, "")}`} className="btn-secondary btn-sm">📞 {t.phone}</a>
+      )}
+      <a href={`mailto:${t.email}`} className="btn-secondary btn-sm">✉ E-Mail</a>
+      <a href={`/teams/${teamId}/kontakt/${t.id}`} className="btn-secondary btn-sm" data-umami-event="Kontakt speichern">👤 Kontakt speichern</a>
+    </li>
   );
 }

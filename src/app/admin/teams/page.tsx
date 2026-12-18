@@ -3,6 +3,7 @@ import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { Card, Flash, PageHeader, ReturnTo, TabLink } from "@/components/ui";
 import { db } from "@/db";
 import { matches, teamTrainers, trainingSlots, type Team } from "@/db/schema";
+import { headMissing } from "@/lib/headTrainer";
 import { getMasterData } from "@/lib/data";
 import { readParams, type SP } from "@/lib/searchParams";
 import { deleteTeamAction, saveTeamAction } from "../../actions/admin";
@@ -60,7 +61,8 @@ export default async function TeamsAdminPage({ searchParams }: { searchParams: S
   const list = teams.filter((t) => t.clubId === clubId);
   const fdTeams = knownFdTeams(clubId);
   const slotCount = new Map(db.select({ teamId: trainingSlots.teamId, n: count() }).from(trainingSlots).groupBy(trainingSlots.teamId).all().map((r) => [r.teamId, r.n]));
-  const trainerCount = new Map(db.select({ teamId: teamTrainers.teamId, n: count() }).from(teamTrainers).groupBy(teamTrainers.teamId).all().map((r) => [r.teamId, r.n]));
+  const trainerIds = new Map<number, number[]>();
+  for (const r of db.select().from(teamTrainers).all()) trainerIds.set(r.teamId, [...(trainerIds.get(r.teamId) ?? []), r.userId]);
   const fdLabel = new Map(fdTeams);
 
   return (
@@ -83,7 +85,12 @@ export default async function TeamsAdminPage({ searchParams }: { searchParams: S
                   <td>{t.ageGroup ?? "–"}</td>
                   <td className="text-xs">{t.fussballDeTeamId ? fdLabel.get(t.fussballDeTeamId) ?? "verknüpft" : <span className="text-slate-400">–</span>}</td>
                   <td>{slotCount.get(t.id) ?? 0}</td>
-                  <td>{trainerCount.get(t.id) ?? 0}</td>
+                  <td>
+                    {trainerIds.get(t.id)?.length ?? 0}
+                    {headMissing(t.headTrainerId, trainerIds.get(t.id) ?? []) && (
+                      <a href={`/teams/${t.id}`} className="ml-2 whitespace-nowrap text-xs text-amber-700 hover:underline" title="Mehrere Trainer, aber kein Haupttrainer festgelegt">⚠ ohne Haupttrainer</a>
+                    )}
+                  </td>
                   <td className="whitespace-nowrap text-right">
                     <a className="btn-secondary btn-sm" href={`${returnTo}&bearbeiten=${t.id}#e${t.id}`}>Bearbeiten</a>{" "}
                     <form action={deleteTeamAction} className="inline">

@@ -78,6 +78,8 @@ export const teams = sqliteTable("teams", {
   /** eigene Belegungsdauer für Spiele (inkl. 30 Min. vor Anpfiff); 0 = automatisch nach Altersklasse */
   matchDurationMin: integer("match_duration_min").notNull().default(0).$defaultFn(() => 0),
   sortOrder: integer("sort_order").notNull().default(0),
+  /** Haupttrainer (nur gültig, solange er in team_trainers steht); alle anderen Trainer sind Cotrainer */
+  headTrainerId: integer("head_trainer_id").references(() => users.id, { onDelete: "set null" }),
 });
 
 export const teamTrainers = sqliteTable(

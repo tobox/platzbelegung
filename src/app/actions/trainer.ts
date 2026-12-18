@@ -4,7 +4,7 @@ import { asActor } from "@/db/audit";
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
-import { bookings, fields, slotCancellations, teams, trainingSlots } from "@/db/schema";
+import { bookings, fields, slotCancellations, teams, teamTrainers, trainingSlots } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
 import { getClosuresBetween, getOccupancy, isHallField } from "@/lib/data";
 import { isMaskAllowed, maskLabel } from "@/lib/fieldParts";
@@ -145,4 +145,19 @@ export async function deleteBookingAction(formData: FormData) {
   db.delete(bookings).where(and(eq(bookings.id, id))).run();
   revalidatePath("/", "layout");
   back(returnTo, "ok", "Buchung gelöscht.");
+}
+
+/** Haupttrainer eines Teams festlegen – dürfen die Trainer des Teams selbst und Admins. */
+export async function setHeadTrainerAction(formData: FormData) {
+  const user = asActor(await requireUser());
+  const teamId = Number(formData.get("teamId"));
+  const returnTo = safeReturnTo(formData.get("returnTo"), `/teams/${teamId}`);
+  const headId = Number(formData.get("headTrainerId")) || null;
+  if (!db.select({ id: teams.id }).from(teams).where(eq(teams.id, teamId)).get()) back(returnTo, "fehler", "Team nicht gefunden.");
+  if (!canManageTeam(user, teamId)) back(returnTo, "fehler", "Den Haupttrainer können nur die Trainer des Teams festlegen.");
+  if (headId != null && !db.select().from(teamTrainers).where(and(eq(teamTrainers.teamId, teamId), eq(teamTrainers.userId, headId))).get())
+    back(returnTo, "fehler", "Dieser Trainer ist dem Team nicht zugeordnet.");
+  db.update(teams).set({ headTrainerId: headId }).where(eq(teams.id, teamId)).run();
+  revalidatePath("/", "layout");
+  back(returnTo, "ok", headId ? "Haupttrainer gespeichert." : "Haupttrainer entfernt.");
 }

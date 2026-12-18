@@ -13,13 +13,14 @@ Die Startseite für angemeldete Trainer, oben im Menü unter **Trainer**.
 
 - **Deine Teams** – die dir zugeordneten Mannschaften. Fehlt ein Team, bitte an die Platzverwaltung wenden.
 - **Meine nächsten Trainings** – mit der Möglichkeit, ein Training **abzusagen und freizugeben**. Der Platz wird dann für andere Teams sichtbar frei. Eine Absage lässt sich wieder zurücknehmen.
-- **Freie Plätze durch Absagen anderer Teams** – frei gewordene Trainingszeiten mit **Übernehmen** für ein eigenes Team buchen.
 - **Platz für einen Zusatztermin buchen** – Datum, Zeit und Platzteil wählen. Die Buchung klappt nur, wenn der Platzteil frei ist. Eigene Buchungen lassen sich wieder löschen.
+- **Freie Plätze durch Absagen anderer Teams** – frei gewordene Trainingszeiten mit **Übernehmen** für ein eigenes Team buchen.
 
 ## Teams & Kontakte
 
 - Auf den Teamseiten werden **Namen, Telefon und E-Mail der Trainer** angezeigt.
 - **Kontakt speichern** legt den Trainer direkt im Adressbuch des Handys an.
+- **Haupttrainer:** Hat ein Team mehrere Trainer, legt ihr auf der Teamseite unter „Trainer“ selbst fest, wer Haupttrainer ist. Er steht dann überall an erster Stelle, die anderen erscheinen als Cotrainer. Ist nur ein Trainer eingetragen, ist er automatisch Haupttrainer.
 
 ## Räume & Bus
 

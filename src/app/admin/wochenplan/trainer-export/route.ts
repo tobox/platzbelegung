@@ -2,6 +2,7 @@ import ExcelJS from "exceljs";
 import { asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { clubs, teamTrainers, teams, users } from "@/db/schema";
+import { effectiveHeadId, sortTrainers } from "@/lib/headTrainer";
 import { getCurrentUser } from "@/lib/auth";
 import { formatDate, today } from "@/lib/time";
 
@@ -40,7 +41,8 @@ export async function GET() {
 
   const thin = { style: "thin" as const };
   for (const { team, club } of allTeams) {
-    const trainers = links.filter((l) => l.teamId === team.id);
+    const own = links.filter((l) => l.teamId === team.id).map((l) => ({ ...l, id: l.userId }));
+    const trainers = sortTrainers(own, effectiveHeadId(team.headTrainerId, own.map((l) => l.id)));
     const first = ws.rowCount + 1;
     if (!trainers.length) ws.addRow([club.shortName, team.name, "– kein Trainer hinterlegt –"]).getCell(3).font = { italic: true, color: { argb: "FF6B7280" } };
     for (const t of trainers) {

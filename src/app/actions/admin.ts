@@ -1,7 +1,7 @@
 "use server";
 
 import { asActor } from "@/db/audit";
-import { and, eq, isNull, ne, or } from "drizzle-orm";
+import { and, eq, isNull, ne, notInArray, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import {
@@ -73,6 +73,11 @@ export async function updateUserAction(f: FormData) {
   const teamIds = f.getAll("teamIds").map(Number).filter(Boolean);
   db.delete(teamTrainers).where(eq(teamTrainers.userId, id)).run();
   for (const teamId of teamIds) db.insert(teamTrainers).values({ teamId, userId: id }).onConflictDoNothing().run();
+  // Haupttrainer-Eintrag bei Teams entfernen, denen der Trainer nicht mehr zugeordnet ist
+  db.update(teams)
+    .set({ headTrainerId: null })
+    .where(and(eq(teams.headTrainerId, id), teamIds.length ? notInArray(teams.id, teamIds) : undefined))
+    .run();
   done(r, "Trainer gespeichert.");
 }
 
