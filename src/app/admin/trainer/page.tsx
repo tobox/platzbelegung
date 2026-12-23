@@ -78,7 +78,7 @@ export default async function TrainerAdminPage({ searchParams }: { searchParams:
                       </div>
                       <label className="flex items-center gap-2 text-sm md:col-span-4">
                         <input type="checkbox" name="canApproveReservations" defaultChecked={u.canApproveReservations} />
-                        Berechtigung <strong>„Reservierungen“</strong> – darf Wünsche für Bus und Räume zusagen/ablehnen und wird bei neuen Anfragen benachrichtigt
+                        Berechtigung <strong>„Reservierungen“</strong> – darf Wünsche für Bus und Räume zusagen/ablehnen und wird bei neuen Anfragen benachrichtigt; sieht außerdem die Seite „Position zu Spielerwechseln“
                       </label>
                       <label className="flex items-center gap-2 text-sm md:col-span-4">
                         <input type="checkbox" name="canManageHalls" defaultChecked={u.canManageHalls} />

@@ -9,6 +9,7 @@ import remarkGfm from "remark-gfm";
  * - jeder "## Abschnitt" wird eine eigene Karte (Anker = Überschrift als Slug, z. B. #neuer-spieler-tsv-auerbach)
  * - "> Zitat" wird als gelber Hinweiskasten dargestellt
  * - externe Links öffnen in neuem Tab
+ * - "<br>" wird ein Zeilenumbruch (z. B. in Tabellenzellen), sonstiges HTML wird nicht ausgewertet
  */
 export function readContent(file: string) {
   return fs.readFileSync(path.join(process.cwd(), "src/content", file), "utf8");
@@ -53,9 +54,23 @@ const components: Components = {
   hr: () => <hr className="border-slate-200" />,
 };
 
+type MdNode = { type: string; value?: string; children?: MdNode[] };
+
+const remarkBr = () => (tree: MdNode) => {
+  const visit = (node: MdNode) => {
+    for (const c of node.children ?? []) {
+      if (c.type === "html" && /^<br\s*\/?>$/i.test(c.value ?? "")) {
+        c.type = "break";
+        delete c.value;
+      } else visit(c);
+    }
+  };
+  visit(tree);
+};
+
 const Md = ({ text }: { text: string }) => (
   <div className="space-y-3">
-    <Markdown remarkPlugins={[remarkGfm]} components={components}>
+    <Markdown remarkPlugins={[remarkGfm, remarkBr]} components={components}>
       {text}
     </Markdown>
   </div>

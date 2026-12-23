@@ -1,3 +1,5 @@
+import { canApprove } from "@/lib/reservations";
+
 export const ADMIN_LINKS = [
   ["/admin", "Übersicht"],
   ["/admin/trainer", "Trainer"],
@@ -16,7 +18,7 @@ export interface NavGroup {
   items?: readonly (readonly [string, string])[];
 }
 
-export function mainNav(user: { role: string; canManageHalls?: boolean } | null, opts: { reservations?: boolean } = {}): NavGroup[] {
+export function mainNav(user: { role: string; canManageHalls?: boolean; canApproveReservations?: boolean } | null, opts: { reservations?: boolean } = {}): NavGroup[] {
   const groups: NavGroup[] = [
     {
       label: "Belegungen",
@@ -36,6 +38,8 @@ export function mainNav(user: { role: string; canManageHalls?: boolean } | null,
     items: [
       ["/funktionen", "So funktioniert's"],
       ...(user ? ([["/trainer/hilfe", "Hilfe für Trainer"], ["/trainer/leitfaden", "Leitfaden für Trainer"]] as const) : []),
+      // vorerst nur mit Berechtigung „Reservierungen“
+      ...(canApprove(user) ? ([["/trainer/spielerwechsel", "Position zu Spielerwechseln"]] as const) : []),
       ["/teams", "Teams"], ["/kreistrophy", "Kreistrophy (E-Jugend)"], ["/karte", "Plätze & Anfahrt"], ["/hallen-karte", "Hallen & Anfahrt"], ["/app", "App"], ["/neue-spieler", "Neue Spieler / Spielerwechsel"],
       ["/kooperationen", "Kooperationen"],
       ["/feedback", "Feedback"],
